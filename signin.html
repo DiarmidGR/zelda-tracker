@@ -31,10 +31,44 @@
       <input class="signin-input" id="signin-password" type="password" placeholder="Your password" autocomplete="current-password">
     </div>
     <button class="btn-signin" type="submit">Sign in</button>
+    <!-- The register trigger: a quiet link-styled control under the CTA that
+         opens the register dialog below. type="button" keeps it out of the
+         sign-in form's submission. -->
+    <button type="button" class="signin-register" id="register-open">Register new user</button>
   </form>
 
   <a class="signin-guest" href="index.html">Continue without signing in</a>
 </main>
+
+<!-- Register dialog, opened by the link under the Sign in button. The native
+     <dialog> mirrors the tracker's lightbox: focus is trapped inside, Escape
+     closes it, and a backdrop click closes it too. -->
+<dialog id="register-modal" class="register-modal" aria-labelledby="register-title">
+  <div class="register-inner">
+    <button type="button" class="register-close" id="register-close" aria-label="Close">
+      <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+    </button>
+    <h2 id="register-title" class="register-title">Create account</h2>
+    <!-- No auth backend yet: the fields carry no name attributes and the form
+         submits nowhere, so Create account simply does nothing until accounts
+         exist. -->
+    <form class="register-form" aria-label="Register">
+      <div class="signin-field">
+        <label for="register-email">Email</label>
+        <input class="signin-input" id="register-email" type="email" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div class="signin-field">
+        <label for="register-password">Password</label>
+        <input class="signin-input" id="register-password" type="password" placeholder="Choose a password" autocomplete="new-password">
+      </div>
+      <div class="signin-field">
+        <label for="register-password-confirm">Confirm password</label>
+        <input class="signin-input" id="register-password-confirm" type="password" placeholder="Repeat your password" autocomplete="new-password">
+      </div>
+      <button class="btn-signin" type="submit">Create account</button>
+    </form>
+  </div>
+</dialog>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -48,5 +82,6 @@
 </footer>
 
 <script src="assets/js/fairy.js"></script>
+<script src="assets/js/signin.js"></script>
 </body>
 </html>

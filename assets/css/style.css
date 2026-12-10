@@ -802,8 +802,122 @@ body::after {
   text-underline-offset: 0.15em;
 }
 
+/* The register trigger: the guest link's quiet gold voice, but it opens the
+ * register dialog instead of navigating. A button, so Enter/Space work and
+ * the fairy still perches gold over it; pulled tight under the CTA so the
+ * button and its secondary read as one group. */
+.signin-register {
+  align-self: center;
+  margin-top: -0.45rem;
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0.25rem 0.5rem;
+  color: var(--gold);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.signin-register:hover {
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (pointer: coarse) {
+  /* Keep the quiet trigger a comfortable touch target. */
+  .signin-register {
+    padding: 0.6rem 0.9rem;
+  }
+}
+
 @media (max-width: 480px) {
   .signin-panel {
+    padding: 1.4rem 1.2rem 1.5rem;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Register modal (signin.html) — the sign-in panel's language in a   *
+ * native <dialog>: forest-green gradient, dark inset fields, cream   *
+ * CTA, and the lightbox's backdrop and close-button treatment.       *
+ * ------------------------------------------------------------------ */
+
+.register-modal {
+  border: 1px solid var(--panel-edge);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
+  color: var(--text);
+  padding: 0;
+  width: min(460px, calc(100% - 2rem));
+  /* Short-viewport safety: the dialog itself scrolls if the form still
+   * outgrows the viewport. */
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(2, 8, 6, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.register-modal::backdrop {
+  background: rgba(4, 12, 9, 0.78);
+}
+
+.register-inner {
+  position: relative;
+  padding: 1.9rem 2rem 2rem;
+}
+
+/* The brand's italic serif voice, scaled down to a dialog heading. */
+.register-title {
+  margin: 0 0 1.3rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.45rem;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--text);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Same quiet corner close as the lightbox. */
+.register-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  padding: 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.register-close:hover {
+  color: var(--gold-bright);
+}
+
+/* The sign-in panel's field stack and cream CTA carry over unchanged —
+ * .signin-field, .signin-input, and .btn-signin are reused as-is. */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  text-align: left;
+}
+
+@media (pointer: coarse) {
+  .register-close {
+    padding: 0.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .register-inner {
     padding: 1.4rem 1.2rem 1.5rem;
   }
 }

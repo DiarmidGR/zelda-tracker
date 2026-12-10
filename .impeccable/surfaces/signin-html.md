@@ -23,7 +23,7 @@ Zelda players on their own device — the owner and other players who use the tr
 
 ## Job
 
-Enter email and password, press Sign in. No auth logic for now: the form posts straight to the tracking page (`index.html`). A "Continue without signing in" link goes to the tracking page too.
+Enter email and password, press Sign in. No auth logic for now: the form posts straight to the tracking page (`index.html`). A "Continue without signing in" link goes to the tracking page too. A "Register new user" control under the Sign in button opens a register dialog (email, password, confirm password, Create account); with no backend yet the dialog is UI only and the form is inert.
 
 ## Proof
 
