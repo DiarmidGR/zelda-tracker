@@ -53,24 +53,84 @@
     } catch (e) { /* storage unavailable */ }
   }
 
+  /* Pieces that also exist on another collection carry a "sync" reference
+   * to the matching piece there (e.g. the Items tab's "Silver Arrow" and the
+   * Upgrades tab's "Silver Arrows" are the same upgrade). Toggling either
+   * copy mirrors the change onto the other so progress stays in step across
+   * both tabs. */
+  function syncPartnerOf(piece) {
+    var ref = piece && piece.sync;
+    if (!ref) return null;
+    var g = findGame(ref.collection);
+    if (!g) return null;
+    var p = null;
+    g.heartPieces.forEach(function (x) { if (x.id === ref.id) p = x; });
+    return p ? { game: g, piece: p } : null;
+  }
+
+  // Read a collection's stored ids as a raw set (no validity filtering).
+  function readStore(g) {
+    try {
+      var raw = JSON.parse(localStorage.getItem(storeKey(g)));
+      return Array.isArray(raw) ? new Set(raw) : new Set();
+    } catch (e) { return new Set(); }
+  }
+
+  function writeStore(g, ids) {
+    try {
+      localStorage.setItem(storeKey(g), JSON.stringify(Array.from(ids)));
+    } catch (e) { /* storage unavailable (private mode etc.) */ }
+  }
+
+  // Mirror the current collection's collected state onto every partner
+  // collection it shares pieces with: each synced piece's partner id follows
+  // the same collected/not-collected state. Idempotent and cheap, so it can
+  // run after every save.
+  function mirrorSyncedIds(want) {
+    var updates = {}; // collection id -> { game, pairs: [{to, on}] }
+    PIECES.forEach(function (p) {
+      var partner = syncPartnerOf(p);
+      if (!partner) return;
+      var cid = partner.game.id;
+      if (!updates[cid]) updates[cid] = { game: partner.game, pairs: [] };
+      updates[cid].pairs.push({ to: partner.piece.id, on: want.has(p.id) });
+    });
+    Object.keys(updates).forEach(function (cid) {
+      var entry = updates[cid];
+      var store = readStore(entry.game);
+      entry.pairs.forEach(function (pair) {
+        if (pair.on) store.add(pair.to);
+        else store.delete(pair.to);
+      });
+      writeStore(entry.game, store);
+    });
+  }
+
   function loadCollected(g) {
+    var kept = new Set();
     try {
       var raw = JSON.parse(localStorage.getItem(storeKey(g)));
       if (Array.isArray(raw)) {
         var valid = {};
         g.heartPieces.forEach(function (p) { valid[p.id] = true; });
         // keep only ids that exist, drop anything stale
-        var kept = raw.filter(function (id) { return valid[id] === true; });
-        return new Set(kept);
+        raw.forEach(function (id) { if (valid[id] === true) kept.add(id); });
       }
     } catch (e) { /* corrupted storage — start fresh */ }
-    return new Set();
+    // Synced pieces inherit collected state from their partner collection so
+    // the two tabs agree even when one store predates the pairing (e.g. an
+    // upgrades save made before the Items tab existed).
+    g.heartPieces.forEach(function (p) {
+      var partner = syncPartnerOf(p);
+      if (!partner || kept.has(p.id)) return;
+      if (readStore(partner.game).has(partner.piece.id)) kept.add(p.id);
+    });
+    return kept;
   }
 
   function saveCollected() {
-    try {
-      localStorage.setItem(storeKey(game), JSON.stringify(Array.from(collected)));
-    } catch (e) { /* storage unavailable (private mode etc.) */ }
+    writeStore(game, collected);
+    mirrorSyncedIds(collected);
   }
 
   /* ------------------------------------------------------------------ *

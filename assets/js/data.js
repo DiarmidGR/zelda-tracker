@@ -1614,21 +1614,29 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Arrows",
         "description": "After Link has acquired the Fifth and Sixth Crystal, he can buy a Super Bomb at the Bomb Shop, which is the Dark World counterpart of Link's house. Buy one and it will follow you around. Walk with the Super Bomb around the overworld to the Pyramid of Power found right in the center of the map. There is a crack in the wall on the left portion of the Pyramid and the bomb can be used to blow open a hole. Inside, you'll find a Fairy, and if you throw in the Bow and Arrow, the fairy will return it to you and will give you the Silver Arrows. These are much more powerful and will kill almost every basic enemy with a single shot. They are required in order to defeat Ganon using traditional means.",
-        "sprite": true
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-items",
+          "id": 18
+        }
       },
       {
         "id": 3,
         "image": "assets/hearts/alttp-upgrades/bombs.png",
         "imageWidth": 64,
         "imageHeight": 64,
-        "location": "Bombs",
+        "location": "Bomb Capacity",
         "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades#Bombs",
         "conditions": [],
         "conditionText": "",
         "world": null,
         "category": null,
         "description": "When Link first acquires some Bombs, he can hold a maximum of 10 Bombs. This can be upgraded all the way to 50 Bombs. Go to the Pond of Happiness which is located in the cave in the middle of Lake Hylia at the southeast portion of the Overworld. You will need Flippers in order to reach the island. Go inside and you will find a lake. It will ask if you would like to throw in Rupees. Throw in the biggest amount that it allows. It will say that you will have good luck or bad luck. Wait about 20 seconds and go to the pond again and throw in some more Rupees. Once the total reaches 100 Rupees, a Fairy will come up and ask if you would like to upgrade Arrows or Bombs. It will upgrade your capacity, and you can keep upgrading until you reach a total of 50 Bombs.",
-        "sprite": true
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-items",
+          "id": 19
+        }
       },
       {
         "id": 4,
@@ -1656,7 +1664,11 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Boomerangs",
         "description": "While you walk through Hyrule Castle for the first time, you'll come across a treasure chest with the Boomerang. It can fetch items on the ground for you, as well as stun enemies.",
-        "sprite": true
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-items",
+          "id": 20
+        }
       },
       {
         "id": 6,
@@ -1670,7 +1682,11 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Boomerangs",
         "description": "You can upgrade to the Magical Boomerang at the Waterfall of Wishing, located near the northeast portion of the Overworld. After acquiring the Flippers, simply walk into the waterfall, located just before the entrance to Zora's Waterfall. Inside you will find a pond where you can toss an item inside. Drop the Boomerang and the Fairy will appear and give you the upgraded Boomerang. This one is red and sparkly, but the big change is that it keeps flying until it hits the edge of the screen. This helps a lot in later dungeons where you can use this to hit a switch in the distance and retrieve items that are further away.",
-        "sprite": true
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-items",
+          "id": 21
+        }
       },
       {
         "id": 7,
@@ -1684,7 +1700,11 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Swords",
         "description": "Link's Uncle will give you this sword at the very beginning of the quest when Link ventures to Hyrule Castle. While it functions as Link's primary weapon for the early part of the quest, it is one of the weakest weapons that he has in his arsenal.",
-        "sprite": true
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-items",
+          "id": 1
+        }
       },
       {
         "id": 8,
@@ -1698,7 +1718,11 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Swords",
         "description": "After acquiring all three Pendants of Virtue, Link can go to the northwestern corner of the Lost Woods where he can pull the Master Sword from its pedestal. This sword is twice as powerful as the Fighter's Sword and it will shoot beam blades when Link has full health. This item is required to break the barrier that leads to the Hyrule Castle Tower, where Agahnim awaits.",
-        "sprite": true
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-items",
+          "id": 2
+        }
       },
       {
         "id": 9,
@@ -1712,7 +1736,11 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Swords",
         "description": "In the Dark World, go to the area just south of the Village of Outcasts, located where the Library was in the Light World. Use the Titan's Mitt to lift the rock and you'll find the Cursed Dwarven Swordsmith here. Talk with him and he will start to follow right behind you. Return to the Light World and head to the building that is one screen east of the main portion of Kakariko Village. Inside you can reunite the Dwarven Swordsmiths. Leave the house and go back in, and ask them to temper your sword, and they will do so for 10 Rupees. They will take it from you and will tell you to return shortly. Just leave the building, walk away for one screen, and then return to get the Tempered Sword. This red sword wields double the attack power as the Master Sword.",
-        "sprite": true
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-items",
+          "id": 3
+        }
       },
       {
         "id": 10,
@@ -1726,7 +1754,11 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Swords",
         "description": "After Link has acquired the Fifth and Sixth Crystal, he can buy a Super Bomb at the Bomb Shop, which is located in the Dark World, right where Link's house was. Buy one and it will follow you around. Walk with the Super Bomb around the overworld to the Pyramid of Power found right in the center of the map. There is a crack in the wall on the left portion of the Pyramid and the bomb can be used to blow open a hole. Inside, you'll find a Fairy, and if you throw in the Tempered Sword, the fairy will return it to you and will give you the upgraded Golden Sword. This is the strongest sword in the game dealing twice the damage of the Tempered Sword and four times the damage as the Master Sword.",
-        "sprite": true
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-items",
+          "id": 4
+        }
       },
       {
         "id": 11,
@@ -1740,7 +1772,11 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Shields",
         "description": "Link's Uncle will give you this shield at the very beginning of the quest when Link ventures to Hyrule Castle. It is the weakest shield in the game and is not able to block many attacks at all.",
-        "sprite": true
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-items",
+          "id": 5
+        }
       },
       {
         "id": 12,
@@ -1754,7 +1790,11 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Shields",
         "description": "Link can get the Red Shield two different ways. It is sold in a shop in the Dark World for 500 Rupees, but the free way to get it is by getting it right after you get the Zora Flippers. Once you get the Zora Flippers and leave Zora's Waterfall. There is a small waterfall located at the top-left of the area just outside of Zora's Waterfall. Swim into the waterfall and it will take you to a fountain. It will ask you to throw something in. Throw in your Fighter's Shield and in return the fairy will give you the Red Shield. This upgrade allows Link to block weak fire attacks.",
-        "sprite": true
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-items",
+          "id": 6
+        }
       },
       {
         "id": 13,
@@ -1768,7 +1808,11 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Shields",
         "description": "The Mirror Shield is the dungeon item found in Turtle Rock. It is much stronger than any other shield in the game, and it can block strong beam attacks. While it is the dungeon item of Turtle Rock, it is a completely optional item.",
-        "sprite": true
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-items",
+          "id": 7
+        }
       },
       {
         "id": 14,
@@ -1782,7 +1826,11 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Mails",
         "description": "The Green Jerkin is the one that Link has at the very start of the game. It is Link's classic green tunic and it will be the tunic worn through the majority of Link's quest.",
-        "sprite": true
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-items",
+          "id": 8
+        }
       },
       {
         "id": 15,
@@ -1796,7 +1844,11 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Mails",
         "description": "The Blue Mail is the dungeon item found in the fifth dungeon of the Dark World, the Ice Palace. This will reduce the damage that Link takes from attacks by 1/2. This tunic is completely optional during Link's quest.",
-        "sprite": true
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-items",
+          "id": 9
+        }
       },
       {
         "id": 16,
@@ -1810,7 +1862,11 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Mails",
         "description": "The Red Mail is the final dungeon item that Link will acquire, found deep within Ganon's Tower. Link will take 1/2 the amount of damage he took with the Blue Mail, or 1/4 the amount of damage he took while wearing the Green Mail. This tunic is completely optional during Link's quest.",
-        "sprite": true
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-items",
+          "id": 10
+        }
       },
       {
         "id": 17,
@@ -1824,7 +1880,11 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Gloves",
         "description": "The Power Glove is the dungeon item of the Desert Palace. It gives Link the ability to lift up the white rocks, allowing Link to traverse new areas of the Overworld, as well as uncover new secrets.",
-        "sprite": true
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-items",
+          "id": 12
+        }
       },
       {
         "id": 18,
@@ -1838,6 +1898,623 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Gloves",
         "description": "Found as the dungeon item in Thieves' Town, the Titan's Mitt lets you lift up the black, heavy rocks found throughout the game. This item is required to navigate portions of the world, including being able to reach each of the final three crystals in the Dark World.",
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-items",
+          "id": 13
+        }
+      }
+    ]
+  },
+  {
+    "id": "alttp-items",
+    "title": "A Link to the Past — Items",
+    "titleLogo": "assets/titles/alttp.webp",
+    "navIcon": "assets/icons/alttp.png",
+    "piecesPerContainer": null,
+    "heartRow": false,
+    "gameId": "alttp",
+    "gameTitle": "A Link to the Past",
+    "labels": {
+      "item": "item",
+      "itemPlural": "items",
+      "collection": "Items"
+    },
+    "heartPieces": [
+      {
+        "id": 1,
+        "image": "assets/hearts/alttp-upgrades/fighter-s-sword.png",
+        "imageWidth": 64,
+        "imageHeight": 64,
+        "location": "Fighter's Sword",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Fighter%27s_Sword",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Equipment",
+        "description": "The Fighter's Sword is the first weapon Link possesses. He receives it from his Uncle in the basement of Hyrule Castle.",
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-upgrades",
+          "id": 7
+        }
+      },
+      {
+        "id": 2,
+        "image": "assets/hearts/alttp-upgrades/master-sword.png",
+        "imageWidth": 64,
+        "imageHeight": 64,
+        "location": "Master Sword",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Master_Sword",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Equipment",
+        "description": "The Master Sword is found in the Lost Woods and is the second sword. Link is able to draw the weapon from its resting place once he has retrieved the three pendants from the Eastern Palace, Desert Palace, and Tower of Hera.",
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-upgrades",
+          "id": 8
+        }
+      },
+      {
+        "id": 3,
+        "image": "assets/hearts/alttp-upgrades/tempered-sword.png",
+        "imageWidth": 64,
+        "imageHeight": 64,
+        "location": "Tempered Sword",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Tempered_Sword",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Equipment",
+        "description": "Reunite the Dwarven Swordsmiths and pay them 10 Rupees to temper the sword. Return later to obtain the Tempered Sword.",
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-upgrades",
+          "id": 9
+        }
+      },
+      {
+        "id": 4,
+        "image": "assets/hearts/alttp-upgrades/golden-sword.png",
+        "imageWidth": 64,
+        "imageHeight": 64,
+        "location": "Golden Sword",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Golden_Sword",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Equipment",
+        "description": "After obtaining the Tempered Sword and finding the Cursed Fairy in the Pyramid of Power, Link can throw in the Tempered Sword to receive the Golden Sword upgrade.",
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-upgrades",
+          "id": 10
+        }
+      },
+      {
+        "id": 5,
+        "image": "assets/hearts/alttp-upgrades/fighter-s-shield.png",
+        "imageWidth": 53,
+        "imageHeight": 64,
+        "location": "Fighter's Shield",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Fighter%27s_Shield",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Equipment",
+        "description": "The Fighter's Shield is the first shield acquired in the game, and is received from Link's Uncle.",
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-upgrades",
+          "id": 11
+        }
+      },
+      {
+        "id": 6,
+        "image": "assets/hearts/alttp-upgrades/red-shield.png",
+        "imageWidth": 59,
+        "imageHeight": 64,
+        "location": "Red Shield",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Red_Shield",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Equipment",
+        "description": "The Red Shield is an upgraded version of the Fighter's Shield, as it can protect Link from small fireballs fired by River Zoras and other creatures.",
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-upgrades",
+          "id": 12
+        }
+      },
+      {
+        "id": 7,
+        "image": "assets/hearts/alttp-upgrades/mirror-shield.png",
+        "imageWidth": 56,
+        "imageHeight": 64,
+        "location": "Mirror Shield",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Mirror_Shield",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Equipment",
+        "description": "The Mirror Shield is found in Turtle Rock. It is able to reflect lasers from Laser Eyes.",
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-upgrades",
+          "id": 13
+        }
+      },
+      {
+        "id": 8,
+        "image": "assets/hearts/alttp-upgrades/green-jerkin.png",
+        "imageWidth": 64,
+        "imageHeight": 56,
+        "location": "Green Jerkin",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Green_Jerkin",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Equipment",
+        "description": "The Green Jerkin is Link's starting outfit, and offers no special protection.",
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-upgrades",
+          "id": 14
+        }
+      },
+      {
+        "id": 9,
+        "image": "assets/hearts/alttp-upgrades/blue-mail.png",
+        "imageWidth": 64,
+        "imageHeight": 56,
+        "location": "Blue Mail",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Blue_Mail",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Equipment",
+        "description": "The Blue Mail is the second outfit found, and is located in the Ice Palace. It reduces the overall damage Link receives by 50%.",
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-upgrades",
+          "id": 15
+        }
+      },
+      {
+        "id": 10,
+        "image": "assets/hearts/alttp-upgrades/red-mail.png",
+        "imageWidth": 64,
+        "imageHeight": 56,
+        "location": "Red Mail",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Red_Mail",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Equipment",
+        "description": "The Red Mail is the third and final outfit, and is located in Ganon's Tower. It reduces the overall damage Link receives by 75%.",
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-upgrades",
+          "id": 16
+        }
+      },
+      {
+        "id": 11,
+        "image": "assets/hearts/alttp-items/pegasus-boots.png",
+        "imageWidth": 85,
+        "imageHeight": 125,
+        "location": "Pegasus Boots",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Pegasus_Boots",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Equipment",
+        "description": "The Pegasus Boots allow Link to charge at high speeds with his sword, as well as smash certain rocks. They are obtained from Sahasrahla after gaining the Pendant of Courage in the Eastern Palace.",
+        "sprite": true
+      },
+      {
+        "id": 12,
+        "image": "assets/hearts/alttp-upgrades/power-glove.png",
+        "imageWidth": 56,
+        "imageHeight": 64,
+        "location": "Power Glove",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Power_Glove",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Equipment",
+        "description": "The Power Gloves allow Link to lift small and large gray stones, and are found in the Desert Palace.",
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-upgrades",
+          "id": 17
+        }
+      },
+      {
+        "id": 13,
+        "image": "assets/hearts/alttp-upgrades/titan-s-mitt.png",
+        "imageWidth": 56,
+        "imageHeight": 64,
+        "location": "Titan's Mitt",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Titan%27s_Mitt",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Equipment",
+        "description": "The Titan's Mitts are the upgraded version of the Power Gloves, allowing Link to lift black rocks. They are acquired in Thieves' Town.",
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-upgrades",
+          "id": 18
+        }
+      },
+      {
+        "id": 14,
+        "image": "assets/hearts/alttp-items/zora-s-flippers.png",
+        "imageWidth": 125,
+        "imageHeight": 105,
+        "location": "Zora's Flippers",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Zora%27s_Flippers",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Equipment",
+        "description": "Zora's Flippers allow Link to swim in deeper water without drowning. They can be purchased at the hefty price of 500 Rupees at Zora's Waterfall.",
+        "sprite": true
+      },
+      {
+        "id": 15,
+        "image": "assets/hearts/alttp-items/moon-pearl.png",
+        "imageWidth": 125,
+        "imageHeight": 125,
+        "location": "Moon Pearl",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Moon_Pearl",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Equipment",
+        "description": "The Moon Pearl enables Link to keep his original form upon entering the Dark World. It is obtained in the Tower of Hera.",
+        "sprite": true
+      },
+      {
+        "id": 16,
+        "image": "assets/hearts/alttp-items/lamp.png",
+        "imageWidth": 130,
+        "imageHeight": 220,
+        "location": "Lamp",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Lamp",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "The Lamp is the first item found in A Link to the Past. Found in a chest in Link's house, it relies on magic to light candles found in various places.",
+        "sprite": true
+      },
+      {
+        "id": 17,
+        "image": "assets/hearts/alttp-items/bow.png",
+        "imageWidth": 114,
+        "imageHeight": 125,
+        "location": "Bow",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Bow",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "The Bow is a projectile weapon found in the Eastern Palace. Link starts out only being able to carry 30 arrows, but can carry as many as 70 by donating Rupees at the Pond of Happiness.",
+        "sprite": true
+      },
+      {
+        "id": 18,
+        "image": "assets/hearts/alttp-upgrades/silver-arrows.png",
+        "imageWidth": 64,
+        "imageHeight": 64,
+        "location": "Silver Arrow",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Silver_Arrow",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "The Silver Arrows can be found by tossing the bow in the fountain at the Pyramid of Power. The Silver Arrows are needed to defeat Ganon.",
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-upgrades",
+          "id": 2
+        }
+      },
+      {
+        "id": 19,
+        "image": "assets/hearts/alttp-upgrades/bombs.png",
+        "imageWidth": 64,
+        "imageHeight": 64,
+        "location": "Bomb",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Bomb",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "The Bombs are explosive items that Link can place to damage walls, enemies, and activate switches. They are available in most shops and can be found in dungeons. Link starts out only being able to carry 10 bombs at a time, but can hold a maximum of 50 by donating Rupees at the Pond of Happiness.",
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-upgrades",
+          "id": 3
+        }
+      },
+      {
+        "id": 20,
+        "image": "assets/hearts/alttp-upgrades/boomerang.png",
+        "imageWidth": 46,
+        "imageHeight": 64,
+        "location": "Boomerang",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Boomerang",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "The Boomerang is a ranged weapon that can be used to stun enemies or activate switches. It is found in Hyrule Castle on the way to rescuing Princess Zelda.",
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-upgrades",
+          "id": 5
+        }
+      },
+      {
+        "id": 21,
+        "image": "assets/hearts/alttp-upgrades/magical-boomerang.png",
+        "imageWidth": 46,
+        "imageHeight": 64,
+        "location": "Magical Boomerang",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Magical_Boomerang",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "The Magical Boomerang is an upgraded version of the previous Boomerang, having the ability to fly farther and cut down plants. It is found by throwing the normal boomerang into the Waterfall of Wishing.",
+        "sprite": true,
+        "sync": {
+          "collection": "alttp-upgrades",
+          "id": 6
+        }
+      },
+      {
+        "id": 22,
+        "image": "assets/hearts/alttp-items/bug-catching-net.png",
+        "imageWidth": 107,
+        "imageHeight": 125,
+        "location": "Bug-Catching Net",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Bug-Catching_Net",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "The Bug Catching Net is used to catch bugs and fairies. It is given to Link by the sick child in Kakariko Village.",
+        "sprite": true
+      },
+      {
+        "id": 23,
+        "image": "assets/hearts/alttp-items/hookshot.png",
+        "imageWidth": 220,
+        "imageHeight": 200,
+        "location": "Hookshot",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Hookshot",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "The Hookshot is an item used to latch on to certain things such as items and chests and draw Link to them like a mechanical Grappling Hook. It is found in the Swamp Palace.",
+        "sprite": true
+      },
+      {
+        "id": 24,
+        "image": "assets/hearts/alttp-items/mushroom.png",
+        "imageWidth": 125,
+        "imageHeight": 125,
+        "location": "Mushroom",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Mushroom",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "The Mushroom is used by Syrup to make Magic Powder. It can be found in Lost Woods.",
+        "sprite": true
+      },
+      {
+        "id": 25,
+        "image": "assets/hearts/alttp-items/magic-powder.png",
+        "imageWidth": 81,
+        "imageHeight": 80,
+        "location": "Magic Powder",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Magic_Powder",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "Magic Powder is an item used to create fires or turn enemies into something else. It is acquired by bringing the Mushroom from the Lost Woods to Syrup.",
+        "sprite": true
+      },
+      {
+        "id": 26,
+        "image": "assets/hearts/alttp-items/fire-rod.png",
+        "imageWidth": 220,
+        "imageHeight": 200,
+        "location": "Fire Rod",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Fire_Rod",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "The Fire Rod is an item that spits out balls of fire and is capable of burning most enemies. It can also be used to light torches from a distance, and is found in Skull Woods.",
+        "sprite": true
+      },
+      {
+        "id": 27,
+        "image": "assets/hearts/alttp-items/ice-rod.png",
+        "imageWidth": 220,
+        "imageHeight": 200,
+        "location": "Ice Rod",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Ice_Rod",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "The Ice Rod is an item that shoots out a blue beam to freeze enemies. It is found in a cave on the eastern shore of Lake Hylia.",
+        "sprite": true
+      },
+      {
+        "id": 28,
+        "image": "assets/hearts/alttp-items/magic-hammer.png",
+        "imageWidth": 125,
+        "imageHeight": 125,
+        "location": "Magic Hammer",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Magic_Hammer",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "The Magic Hammer is an item used for flipping over enemies, or penetrating their hard outer shells. It is also used to knock down certain fence posts blocking Link's path, and is found in the Dark Palace.",
+        "sprite": true
+      },
+      {
+        "id": 29,
+        "image": "assets/hearts/alttp-items/flute.png",
+        "imageWidth": 100,
+        "imageHeight": 76,
+        "location": "Flute",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Flute",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "The flute is an instrument used to teleport to one of eight locations via bird-travel. It is acquired by digging it up in the Haunted Grove.",
+        "sprite": true
+      },
+      {
+        "id": 30,
+        "image": "assets/hearts/alttp-items/book-of-mudora.png",
+        "imageWidth": 90,
+        "imageHeight": 88,
+        "location": "Book of Mudora",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Book_of_Mudora",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "The Book of Mudora is a book used to translate the Ancient Hyrulean Language in various places throughout the game. It is found in the House of Books south of Kakariko Village.",
+        "sprite": true
+      },
+      {
+        "id": 31,
+        "image": "assets/hearts/alttp-items/shovel.png",
+        "imageWidth": 200,
+        "imageHeight": 220,
+        "location": "Shovel",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Shovel",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "Link can use the shovel to help find Flute Boy's flute. It is replaced with the Flute afterwards.",
+        "sprite": true
+      },
+      {
+        "id": 32,
+        "image": "assets/hearts/alttp-items/cane-of-somaria.png",
+        "imageWidth": 100,
+        "imageHeight": 77,
+        "location": "Cane of Somaria",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Cane_of_Somaria",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "The Cane of Somaria is used to create blocks out of thin air, and is found in the sixth dungeon: Misery Mire.",
+        "sprite": true
+      },
+      {
+        "id": 33,
+        "image": "assets/hearts/alttp-items/cane-of-byrna.png",
+        "imageWidth": 100,
+        "imageHeight": 77,
+        "location": "Cane of Byrna",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Cane_of_Byrna",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "The Cane of Byrna is used to protect Link by rapidly spinning around him, forming a protective barrier against most enemies. It is found in a cave on Death Mountain.",
+        "sprite": true
+      },
+      {
+        "id": 34,
+        "image": "assets/hearts/alttp-items/magic-cape.png",
+        "imageWidth": 88,
+        "imageHeight": 80,
+        "location": "Magic Cape",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Magic_Cape",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "The Magic Cape is used to turn Link invisible, rendering him invincible for a short time as well as allowing him to pass through obstacles. It can be found in the Graveyard in the Light World.",
+        "sprite": true
+      },
+      {
+        "id": 35,
+        "image": "assets/hearts/alttp-items/magic-mirror.png",
+        "imageWidth": 113,
+        "imageHeight": 125,
+        "location": "Magic Mirror",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Magic_Mirror",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "The Magic Mirror is used to transport Link from the Dark World to the corresponding location in the Light World, leaving a portal for him to return if needed. It is acquired from the Lost Old Man inside Death Mountain.",
+        "sprite": true
+      },
+      {
+        "id": 36,
+        "image": "assets/hearts/alttp-items/ether-medallion.png",
+        "imageWidth": 160,
+        "imageHeight": 160,
+        "location": "Ether Medallion",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Ether_Medallion",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "The Ether Medallion calls down a strike of lightning, attacking all enemies on screen. Any enemy that is not destroyed is frozen as if hit with the Ice Rod. Ether can be found on a bridge west of the Tower of Hera. A green tablet, that needs the Book of Mudora to translate it, tells Link to raise the Master Sword to the sky. Ether is needed to clear the skies in Misery Mire.",
+        "sprite": true
+      },
+      {
+        "id": 37,
+        "image": "assets/hearts/alttp-items/quake-medallion.png",
+        "imageWidth": 160,
+        "imageHeight": 160,
+        "location": "Quake Medallion",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Quake_Medallion",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "Link slams his sword into the ground, unleashing a shockwave that will either destroy an enemy or turn them into a Slime. The Quake Medallion can be found at the Lake of Ill Omen in a circle of stones. By throwing a rock into the circle, a Catfish will appear and offer Link the medallion. Quake is needed to open Turtle Rock.",
+        "sprite": true
+      },
+      {
+        "id": 38,
+        "image": "assets/hearts/alttp-items/bombos-medallion.png",
+        "imageWidth": 160,
+        "imageHeight": 160,
+        "location": "Bombos Medallion",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Bombos_Medallion",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Inventory",
+        "description": "Link sends out a ring of fire from his sword, destroying all enemies on the screen. The Bombos Medallion can be found by going to the swamp in the Dark World, and use the Magic Mirror to end up on a cliff in the Desert of Mystery. Use the Book of Mudora to read the tablet.",
         "sprite": true
       }
     ]

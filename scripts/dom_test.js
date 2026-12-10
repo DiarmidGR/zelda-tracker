@@ -1,7 +1,8 @@
 // DOM smoke test: loads app.js against a minimal DOM shim and exercises
 // rendering, filtering, toggling, persistence, game switching, and
-// mark-all/reset for all four collections (three heart-piece games plus the
-// ALttP upgrades list).
+// mark-all/reset for all five collections (three heart-piece games, the
+// ALttP upgrades list, and the ALttP items list — including the progress
+// sync between the paired Upgrades/Items collections).
 const fs = require("fs");
 const path = require("path");
 
@@ -199,11 +200,14 @@ assert(gameButtons[2].textContent === "Ocarina of Time" &&
   gameButtons[2].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/oot.png",
   "Ocarina of Time game tab shows its label and nav icon");
 const collectionButtons = byId["collection-switch"].children;
-assert(collectionButtons.length === 2, "ALttP collection switcher shows Heart Pieces + Upgrades");
+assert(collectionButtons.length === 3,
+  "ALttP collection switcher shows Heart Pieces + Upgrades + Items");
 assert(collectionButtons[0].dataset.collection === "alttp" && collectionButtons[0].classList.contains("active"),
   "Heart Pieces tab active by default for ALttP");
 assert(collectionButtons[1].dataset.collection === "alttp-upgrades" &&
   collectionButtons[1].textContent === "Upgrades", "second ALttP tab is Upgrades");
+assert(collectionButtons[2].dataset.collection === "alttp-items" &&
+  collectionButtons[2].textContent === "Items", "third ALttP tab is Items");
 assert(cards().length === 24, "grid renders 24 cards");
 assert(byId["result-count"].textContent.includes("24"), "result count mentions 24 pieces");
 assert(byId["stats-total"].textContent === "/ 24", "stats total reads / 24");
@@ -387,10 +391,14 @@ assert(byId["stats-label"].textContent === "Upgrades", "stats label switches to 
 assert(byId["result-count"].textContent.includes("upgrades"), "result count says upgrades");
 assert(store["zelda-tracker-game"] === "alttp-upgrades", "upgrades game persisted to localStorage");
 
-// 16 of the 18 upgrades carry an equipment-category tag; Bombs and the
-// Magic Meter are standalone sections with no category.
+// 16 of the 18 upgrades carry an equipment-category tag; Bomb Capacity and
+// the Magic Meter are standalone sections with no category.
 assert(cards().filter((c) => c.querySelectorAll(".tag").length > 0).length === 16,
   "16 upgrade cards carry a category tag");
+
+// The wiki heading "Bombs" is displayed as "Bomb Capacity" on its card.
+assert(cards().find((c) => c.dataset.id === "3").querySelector(".card-loc").textContent === "Bomb Capacity",
+  "upgrades card relabels the Bombs upgrade as Bomb Capacity");
 
 // Search within upgrades
 byId["search"].value = "sword";
@@ -437,6 +445,96 @@ heartBtn.click();
 assert(byId["heart-row"].hidden === false && byId["heart-row"].children.length === 24,
   "heart-row tracker returns for the ALttP heart pieces tab");
 assert(cards().length === 24, "heart pieces tab renders 24 cards");
+
+/* ------------------------------------------------------------------ *
+  * Switch to A Link to the Past — Items (and progress sync)           *
+  * ------------------------------------------------------------------ */
+
+const ITEMS_KEY = "zelda-tracker-collected:alttp-items";
+const itemsBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "alttp-items");
+assert(itemsBtn !== undefined && itemsBtn.textContent === "Items",
+  "ALttP collection switcher offers the Items tab");
+itemsBtn.click();
+
+assert(document.title.includes("Items"), "title updates for the items collection");
+assert(logo.getAttribute("src") === "assets/titles/alttp.webp",
+  "header logo keeps ALttP artwork for its Items tab");
+assert(cards().length === 38, "items grid renders 38 cards");
+assert(byId["heart-row"].hidden === true, "heart-row tracker hidden for items");
+assert(byId["stats-total"].textContent === "/ 38", "items stats total reads / 38");
+assert(byId["stats-label"].textContent === "Items", "stats label switches to Items");
+assert(byId["result-count"].textContent.includes("items"), "result count says items");
+assert(byId["world-filter"].hidden === true, "world filter hidden for items");
+assert(store["zelda-tracker-game"] === "alttp-items", "items game persisted to localStorage");
+assert(byId["count-collected"].textContent === "0", "items progress starts empty");
+
+// Every item card carries exactly one category tag: Equipment or Inventory.
+assert(cards().every((c) => {
+  const tags = c.querySelectorAll(".tag");
+  return tags.length === 1 &&
+    (tags[0].textContent === "Equipment" || tags[0].textContent === "Inventory");
+}), "every item card carries an Equipment or Inventory category tag");
+
+// Search within items: the three medallions are the only "medallion" hits
+byId["search"].value = "medallion";
+byId["search"].dispatch("input");
+assert(cards().length === 3, "items search \"medallion\" finds 3 medallions");
+byId["search"].value = "";
+byId["search"].dispatch("input");
+
+// Lightbox: sprite styling, description, no conditions list
+cards()[0].click();
+assert(byId["lightbox-location"].textContent === "Fighter's Sword",
+  "items lightbox shows the item name");
+assert(byId["lightbox-img"].classList.contains("sprite"),
+  "items lightbox image gets the sprite class");
+assert(byId["lightbox-img"].src === "assets/hearts/alttp-upgrades/fighter-s-sword.png",
+  "overlapping item reuses the Upgrades sprite asset");
+assert(byId["lightbox-conds"].hidden === true, "items lightbox hides the conditions list");
+assert(byId["lightbox-desc"].textContent.length > 50, "items lightbox shows a description");
+byId["lightbox-close"].click();
+
+/* Progress sync: toggling a paired item mirrors onto the other tab's store.
+ * Items #18 "Silver Arrow" pairs with Upgrades #2 "Silver Arrows". */
+
+const silverHeart = cards().find((c) => c.dataset.id === "18").querySelector(".card-heart");
+silverHeart.click();
+assert(byId["count-collected"].textContent === "1", "toggling Silver Arrow collects it");
+assert(JSON.parse(store[ITEMS_KEY]).includes(18), "Silver Arrow persisted on the items tab");
+assert(JSON.parse(store[UPGRADES_KEY]).includes(2),
+  "Silver Arrows mirrored as collected on the upgrades tab");
+
+// The mirror is visible from the other tab too.
+const upgBtn2 = byId["collection-switch"].children.find((b) => b.dataset.collection === "alttp-upgrades");
+upgBtn2.click();
+assert(cards().find((c) => c.dataset.id === "2").classList.contains("collected"),
+  "upgrades tab shows the mirrored Silver Arrows as collected");
+assert(byId["count-collected"].textContent === "1", "upgrades tab counts the mirrored piece");
+
+// Un-toggling on the upgrades tab mirrors back.
+const upgSilverHeart = cards().find((c) => c.dataset.id === "2").querySelector(".card-heart");
+upgSilverHeart.click();
+assert(JSON.parse(store[UPGRADES_KEY]).length === 0, "un-toggling clears the upgrades store");
+assert(!JSON.parse(store[ITEMS_KEY]).includes(18),
+  "un-toggling mirrors back onto the items tab");
+
+// Mark all on items: the 16 paired upgrades follow, the two extras don't.
+const itemsBtn2 = byId["collection-switch"].children.find((b) => b.dataset.collection === "alttp-items");
+itemsBtn2.click();
+byId["btn-all"].click();
+assert(byId["count-collected"].textContent === "38", "mark-all sets items count to 38");
+assert(byId["complete-banner"].hidden === false, "completion banner appears at 38/38");
+assert(byId["complete-text"].textContent.includes("Items"),
+  "completion banner uses the items collection name");
+const upgStore = JSON.parse(store[UPGRADES_KEY]);
+assert(upgStore.length === 16, "mark-all mirrors the 16 paired pieces onto upgrades");
+assert(!upgStore.includes(1) && !upgStore.includes(4),
+  "Arrow Capacity and Magic Meter (no items counterpart) stay uncollected");
+
+// Reset on items clears the mirrored upgrades pieces too.
+byId["btn-reset"].click();
+assert(JSON.parse(store[ITEMS_KEY]).length === 0, "reset clears items progress");
+assert(JSON.parse(store[UPGRADES_KEY]).length === 0, "reset mirrors onto the upgrades tab");
 
 /* ------------------------------------------------------------------ *
   * Switch to Ocarina of Time (Switch 2)                               *

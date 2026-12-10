@@ -4,7 +4,7 @@ Extract collectibles from the saved Zelda Dungeon wiki pages in source/
 into assets/js/data.js (as window.ZELDA_GAMES), and copy the images into
 assets/hearts/<game-id>/.
 
-Three page layouts are supported (per-game "parser" setting):
+Four page layouts are supported (per-game "parser" setting):
   - "gallery"      — heart-piece pages: one <li class="gallerybox"> per piece
                      with "Location: ... Conditions: ... Heart Piece #N: ..." text
   - "sections"     — the Upgrades page: each upgrade is an h2/h3 heading followed
@@ -15,6 +15,12 @@ Three page layouts are supported (per-game "parser" setting):
                      composites the map and the last location shot into a single
                      side-by-side image (ALttP style) so the UI stays
                      single-image.
+  - "items"        — the Items page: h3 items under selected h2 sections, each
+                     with a sprite <figure> and description paragraphs. Items
+                     that also exist on a paired collection's page (matched by
+                     name, or via per-item aliases) reuse that collection's
+                     already-extracted sprite and gain a "sync" reference so
+                     the app keeps progress in step across both tabs.
 
 Run from the repo root:
     python3 scripts/extract_data.py
@@ -165,8 +171,52 @@ GAMES = [
             "itemPlural": "upgrades",
             "collection": "Upgrades",
         },
+        # Display-name overrides: the wiki heading stays the source of truth
+        # for anchors and image slugs, but the card label can read better.
+        "rename": {
+            "Bombs": "Bomb Capacity",
+        },
         # Upgrades have no light/dark dimension.
         "world": None,
+    },
+    {
+        "id": "alttp-items",
+        "game_id": "alttp",
+        "game_title": "A Link to the Past",
+        "html_glob": "A Link to the Past Items*.html",
+        "parser": "items",
+        "title": "A Link to the Past — Items",
+        # Same game as the other two ALttP collections, so the header keeps
+        # the same title artwork and switcher emblem.
+        "title_logo": "assets/titles/alttp.webp",
+        "nav_icon": "assets/icons/alttp.png",
+        "source": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items",
+        # Items are not grouped into heart containers, so there is no
+        # pieces-per-container math for this collection.
+        "pieces_per_container": None,
+        # No heart-piece tracker for item-style collections.
+        "heart_row": False,
+        "labels": {
+            "item": "item",
+            "itemPlural": "items",
+            "collection": "Items",
+        },
+        # Items have no light/dark dimension.
+        "world": None,
+        # Only these sections of the Items page are tracked; the page also
+        # lists Bottle, Misc, Dungeon, and Quest items, which stay out.
+        "sections": ["Equipment", "Inventory"],
+        # Items that also appear on the Upgrades page under a slightly
+        # different name (singular vs plural, or a renamed display label).
+        # Both names must resolve to a piece on the sync collection or
+        # extraction fails loudly.
+        "sync_aliases": {
+            "Silver Arrow": "Silver Arrows",
+            "Bomb": "Bomb Capacity",
+        },
+        # Overlapping items share their progress with this collection's
+        # pieces (the app mirrors toggles between the two stores).
+        "sync_collection": "alttp-upgrades",
     },
 ]
 
@@ -394,7 +444,7 @@ def parse_section_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path)
             "image": f["image"],
             "imageWidth": f["size"][0] if f["size"] else None,
             "imageHeight": f["size"][1] if f["size"] else None,
-            "location": f["name"],
+            "location": cfg.get("rename", {}).get(f["name"], f["name"]),
             "locationUrl": f["locationUrl"],
             "conditions": [],
             "conditionText": "",
@@ -405,6 +455,133 @@ def parse_section_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path)
         }
         for n, f in enumerate(found, start=1)
     ]
+
+
+def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
+                       sync_pieces: list[dict]) -> list[dict]:
+    """Items-page style collections: h2 sections introduce groups of items and
+    each h3 item is followed by a sprite <figure> and description paragraphs
+    (same shape as the Upgrades page). Only the sections named in
+    cfg["sections"] are kept — the rest of the page stays out.
+
+    Items that also exist on the paired collection's page are matched by name
+    (exact, or through cfg["sync_aliases"] for singular/plural variants). A
+    matched item reuses the paired piece's already-extracted sprite instead of
+    copying a second copy of the image, and gains a "sync" reference so the
+    app can keep the two collections' progress in step."""
+    start = raw.find('<div class="mw-content-ltr mw-parser-output"')
+    if start == -1:
+        sys.exit(f"{cfg['id']}: no parser-output div found — is this the right saved page?")
+    catlinks = raw.find('<div id="catlinks"', start)
+    body = raw[start:catlinks] if catlinks != -1 else raw[start:]
+
+    # Headings may carry extra anchor spans before the mw-headline span
+    # (e.g. "Fighter's Sword"), so allow anything between <hN> and the span.
+    head_re = re.compile(
+        r'<h([23])>(?:(?!</h)[\s\S])*?<span class="mw-headline" id="([^"]+)">([\s\S]*?)</span>')
+    heads = []
+    for m in head_re.finditer(body):
+        heads.append({
+            "level": int(m.group(1)),
+            "anchor": m.group(2),
+            "title": strip_tags(m.group(3)),
+            "pos": m.start(),
+            "end": m.end(),
+        })
+    if not heads:
+        sys.exit(f"{cfg['id']}: no section headings found — parser needs updating?")
+
+    wanted = cfg["sections"]
+    seen_sections = {h["title"] for h in heads if h["level"] == 2}
+    missing = [s for s in wanted if s not in seen_sections]
+    if missing:
+        sys.exit(f"{cfg['id']}: page is missing tracked section(s): {', '.join(missing)}")
+
+    # Items: every h3 under a tracked h2; the h2s themselves are never items.
+    items = []
+    current = None
+    for h in heads:
+        if h["level"] == 2:
+            current = h["title"] if h["title"] in wanted else None
+        elif current:
+            items.append({"name": h["title"], "anchor": h["anchor"],
+                          "category": current, "pos": h["pos"], "end": h["end"]})
+    if not items:
+        sys.exit(f"{cfg['id']}: no items found under {wanted} — parser needs updating?")
+
+    starts = [h["pos"] for h in heads]
+    aliases = cfg.get("sync_aliases", {})
+    found = []
+    seen_slugs: set[str] = set()
+    for it in items:
+        after = [p for p in starts if p > it["end"]]
+        chunk = body[it["end"]:after[0] if after else len(body)]
+
+        img_m = re.search(r'<img[^>]+src="([^"]+)"', chunk)
+        src_name = unquote(img_m.group(1)).split("/")[-1] if img_m else None
+        src_img = files_dir / src_name if src_name else None
+        if src_img is None or not src_img.exists():
+            print(f"WARN: {cfg['id']}: image not saved locally for {it['name']!r}",
+                  file=sys.stderr)
+            continue
+
+        paras = re.findall(r"<p>([\s\S]*?)</p>", chunk)
+        description = " ".join(strip_tags(p) for p in paras)
+        if not description:
+            print(f"WARN: {cfg['id']}: no description for {it['name']!r}",
+                  file=sys.stderr)
+            continue
+
+        # Pair with the same item on the sync collection's page, if present.
+        name = it["name"]
+        if name in aliases:
+            partner = next((p for p in sync_pieces if p["location"] == aliases[name]), None)
+            if partner is None:
+                sys.exit(f"{cfg['id']}: alias {name!r} -> {aliases[name]!r} matches "
+                         f"nothing in {cfg['sync_collection']!r} — fix the aliases")
+        else:
+            partner = next((p for p in sync_pieces if p["location"] == name), None)
+
+        if partner:
+            # Overlapping item: reuse the existing sprite asset rather than
+            # saving a second copy of the same picture.
+            image = partner["image"]
+            width = partner["imageWidth"]
+            height = partner["imageHeight"]
+        else:
+            slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+            if not slug or slug in seen_slugs:
+                sys.exit(f"{cfg['id']}: cannot build a unique image slug for {name!r}")
+            seen_slugs.add(slug)
+            ext = src_img.suffix.lower()
+            dest_img = hearts_dir / f"{slug}{ext}"
+            shutil.copyfile(src_img, dest_img)
+            size = image_size(dest_img)
+            image = f"assets/hearts/{cfg['id']}/{slug}{ext}"
+            width = size[0] if size else None
+            height = size[1] if size else None
+
+        piece = {
+            "id": 0,  # assigned in page order once every item is kept
+            "image": image,
+            "imageWidth": width,
+            "imageHeight": height,
+            "location": name,
+            "locationUrl": cfg["source"] + "#" + quote(it["anchor"]),
+            "conditions": [],
+            "conditionText": "",
+            "world": None,
+            "category": it["category"],
+            "description": description,
+            "sprite": True,
+        }
+        if partner:
+            piece["sync"] = {"collection": cfg["sync_collection"], "id": partner["id"]}
+        found.append(piece)
+
+    for n, piece in enumerate(found, start=1):
+        piece["id"] = n
+    return found
 
 
 def compose_pair(map_img: Path, shot_img: Path, dest: Path) -> None:
@@ -518,7 +695,7 @@ def parse_oot_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path) -> 
     return pieces
 
 
-def extract_game(cfg: dict) -> dict:
+def extract_game(cfg: dict, registry: dict) -> dict:
     html_files = sorted(SRC.glob(cfg["html_glob"]))
     if len(html_files) != 1:
         sys.exit(f"{cfg['id']}: expected 1 html file matching {cfg['html_glob']!r}, "
@@ -539,6 +716,10 @@ def extract_game(cfg: dict) -> dict:
         pieces = parse_section_pieces(cfg, raw, files_dir, hearts_dir)
     elif parser == "oot-sections":
         pieces = parse_oot_pieces(cfg, raw, files_dir, hearts_dir)
+    elif parser == "items":
+        sync_cfg = cfg.get("sync_collection")
+        sync_pieces = registry[sync_cfg]["heartPieces"] if sync_cfg else []
+        pieces = parse_items_pieces(cfg, raw, files_dir, hearts_dir, sync_pieces)
     else:
         sys.exit(f"{cfg['id']}: unknown parser {parser!r}")
 
@@ -568,7 +749,30 @@ def extract_game(cfg: dict) -> dict:
 
 
 def main() -> None:
-    games = [extract_game(cfg) for cfg in GAMES]
+    # Extract in GAMES order, registering each finished game so later
+    # "items" collections can look up pieces on their sync collection.
+    registry: dict[str, dict] = {}
+    games = []
+    for cfg in GAMES:
+        game = extract_game(cfg, registry)
+        registry[cfg["id"]] = game
+        games.append(game)
+
+    # Mirror sync references both ways: the items parser points each
+    # overlapping item at its Upgrades counterpart, and every counterpart
+    # gets a pointer back so the app can sync progress from either tab.
+    for g in games:
+        by_id = {p["id"]: p for p in g["heartPieces"]}
+        for other in games:
+            for p in other["heartPieces"]:
+                ref = p.get("sync")
+                if not ref or ref["collection"] != g["id"]:
+                    continue
+                target = by_id.get(ref["id"])
+                if target is None:
+                    sys.exit(f"{g['id']}: sync reference #{ref['id']} matches "
+                             f"nothing in {g['id']} — fix the aliases")
+                target.setdefault("sync", {"collection": other["id"], "id": p["id"]})
 
     # Remove stale flat heart images from the old single-game layout.
     old_hearts = ASSETS / "hearts"
