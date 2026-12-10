@@ -120,6 +120,7 @@ body::after {
  * ------------------------------------------------------------------ */
 
 .site-header {
+  position: relative; /* anchors the sign-out corner utility */
   background:
     radial-gradient(70% 90% at 50% -20%, rgba(58, 122, 88, 0.3), transparent 70%),
     linear-gradient(180deg, #16402f, #0d241a);
@@ -255,6 +256,27 @@ body::after {
 .collection-switch button {
   padding: 0.4rem 0.9rem;
   font-size: 0.85rem;
+}
+
+/* Sign out — the header's corner utility, one step quieter than the .btn
+ * chip in the toolbar: smaller type and tighter padding so it hugs the
+ * corner without competing with the identity band. Hover and focus come
+ * from .btn and the global focus ring. (.btn.signout outranks .btn, which
+ * is defined further down, so the quiet sizing actually wins.) */
+.btn.signout {
+  position: absolute;
+  top: 0.8rem;
+  left: 1rem;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+@media (pointer: coarse) {
+  /* Keep the corner chip a comfortable touch target on coarse pointers. */
+  .btn.signout {
+    padding: 0.5rem 0.9rem;
+  }
 }
 
 /* First element of <main>: full-width progress strip above the toolbar,

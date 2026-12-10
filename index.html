@@ -12,6 +12,11 @@
 <body>
 
 <header class="site-header" id="site-header">
+  <!-- The tracker's way back to the sign-in page. Auth isn't wired up yet,
+       so this walks every visitor to the door; once accounts exist it is
+       the signed-in exit. Kept as a quiet corner utility so the identity
+       band stays the hero. -->
+  <a class="btn signout" href="signin.html">Sign out</a>
   <div class="wrap">
     <!-- The selected game's title artwork; hidden until app.js finds a logo
          for the current game (games without artwork keep the text title). -->
