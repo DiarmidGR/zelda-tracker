@@ -803,6 +803,162 @@ a.tag.link:hover {
   }
 }
 
+/* ------------------------------------------------------------------ *
+ * Cursor fairy — a small winged light that keeps the pointer company  *
+ * (built by assets/js/fairy.js; mouse only, never under reduced       *
+ * motion). Blue on its own, gold over what can be pressed: the two    *
+ * bodies lie on each other and cross-fade. Everything is drawn in     *
+ * code — SVG wings over gradients, a radial glow, CSS spark          *
+ * particles — there are no image files.                               *
+ * ------------------------------------------------------------------ */
+
+.fay {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s;
+  will-change: transform;
+}
+
+.fay.on {
+  opacity: 1;
+}
+
+/* The two bodies (blue, then gold) stacked on each other; the .hot class
+ * on .fay cross-fades them when the fairy perches over a pressable. */
+.fay .b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: opacity 0.28s;
+}
+
+.fay .b2,
+.fay.hot .b1 {
+  opacity: 0;
+}
+
+.fay.hot .b2 {
+  opacity: 1;
+}
+
+/* Soft breathing halo behind the wings. */
+.fay .glow {
+  position: absolute;
+  left: -52px;
+  top: -52px;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(var(--c), 0.44), rgba(var(--c), 0.13) 42%, transparent 70%);
+  animation: fay-breathe 2.2s ease-in-out infinite;
+}
+
+/* Wings, centred on the fairy's origin (viewBox -42 -34 84 64 puts the
+ * body at user-space 0,0); they flap by squashing towards that point. */
+.fay svg {
+  position: absolute;
+  left: -42px;
+  top: -34px;
+  overflow: visible;
+  filter: drop-shadow(0 0 4px rgba(var(--c), 0.85));
+}
+
+.fay .flap {
+  transform-origin: 0 0;
+  animation: fay-flap 0.14s ease-in-out infinite alternate;
+}
+
+.fay .flap.lo {
+  animation-delay: -0.07s;
+}
+
+/* The body itself: a small bright core with a wide halo. */
+.fay .core {
+  position: absolute;
+  left: -6.5px;
+  top: -6.5px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 42%, rgb(var(--c)) 78%);
+  box-shadow: 0 0 9px 3px rgba(var(--c), 0.95), 0 0 24px 9px rgba(var(--c), 0.5);
+}
+
+/* A bright streak glinting across the body. */
+.fay .glint {
+  position: absolute;
+  left: -25px;
+  top: -0.75px;
+  width: 50px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+  animation: fay-glint 2.2s ease-in-out infinite;
+}
+
+/* The trail: sparks the fairy sheds, in a fixed full-viewport layer. */
+.fay-trail {
+  position: fixed;
+  inset: 0;
+  z-index: 89;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fay-trail i {
+  position: absolute;
+  border-radius: 50%;
+  margin: -2px 0 0 -2px;
+  background: rgb(var(--c));
+  box-shadow: 0 0 7px 2px rgba(var(--c), 0.75);
+  animation: fay-spark var(--t) ease-out forwards;
+}
+
+@keyframes fay-breathe {
+  50% {
+    transform: scale(1.15);
+    opacity: 0.76;
+  }
+}
+
+@keyframes fay-flap {
+  from {
+    transform: scaleX(1) rotate(0deg);
+  }
+  to {
+    transform: scaleX(0.36) rotate(-7deg);
+  }
+}
+
+@keyframes fay-glint {
+  0%,
+  100% {
+    transform: scaleX(0.5);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+}
+
+@keyframes fay-spark {
+  from {
+    opacity: 0.95;
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.15);
+  }
+}
+
 /* Respect reduced-motion preferences: no smooth scrolling, no lingering
  * transitions. State changes still happen, just instantly. */
 @media (prefers-reduced-motion: reduce) {
