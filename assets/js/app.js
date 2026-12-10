@@ -541,7 +541,9 @@
     var total = PIECES.length;
 
     document.title = game.title + " Tracker";
-    elSubtitle.textContent = game.title + " \u2014 collectible tracker";
+    // Subtitle names the game, not the collection, so switching between
+    // a game's Heart Pieces and Upgrades tabs keeps it stable.
+    elSubtitle.textContent = game.gameTitle + " \u2014 collectible tracker";
     elStatsTotal.textContent = "/ " + total;
     elProgressBar.setAttribute("aria-valuemax", String(total));
     elBtnAll.setAttribute("title", "Mark all " + total + " " + LBL.itemPlural + " as collected");
