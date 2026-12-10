@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pieces of Heart — Zelda Collectible Tracker</title>
+<meta name="description" content="Track your collection of Pieces of Heart across The Legend of Zelda games, including A Link to the Past and Twilight Princess.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cpath fill='%23e04a5e' d='M16 28.4 4.4 16.8C2.9 15.3 2 13.2 2 11 2 6.9 5.1 3.6 9 3.6c2.2 0 4.2 1.1 5.5 2.8l1.5 2 1.5-2c1.3-1.7 3.3-2.8 5.5-2.8 3.9 0 7 3.3 7 7.4 0 2.2-.9 4.3-2.4 5.8Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">The Legend of Zelda</p>
+    <h1>Pieces of <span class="gold">Heart</span></h1>
+    <p class="subtitle" id="game-subtitle">Collectible tracker</p>
+
+    <div class="segmented game-switch" id="game-switch" role="group" aria-label="Choose a game"></div>
+
+    <div class="stats panel">
+      <div class="stats-hearts" id="heart-row" aria-label="Heart containers earned"></div>
+      <div class="stats-meta">
+        <div class="stats-count">
+          <span id="count-collected">0</span><span class="stats-total" id="stats-total">/ 0</span>
+          <span class="stats-label">Pieces of Heart</span>
+        </div>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="stats-note" id="stats-note"></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="toolbar panel" id="toolbar">
+    <input type="search" id="search" class="search" placeholder="Search locations, items, descriptions&hellip;" aria-label="Search heart pieces">
+
+    <div class="segmented" id="world-filter" role="group" aria-label="Filter by world">
+      <button type="button" data-world="all" class="active" aria-pressed="true">All</button>
+      <button type="button" data-world="light" aria-pressed="false">Light World</button>
+      <button type="button" data-world="dark" aria-pressed="false">Dark World</button>
+    </div>
+
+    <div class="segmented" role="group" aria-label="Filter by status">
+      <button type="button" data-status="all" class="active" aria-pressed="true">All</button>
+      <button type="button" data-status="collected" aria-pressed="false">Collected</button>
+      <button type="button" data-status="remaining" aria-pressed="false">Remaining</button>
+    </div>
+
+    <div class="toolbar-actions">
+      <button type="button" id="btn-all" class="btn" title="Mark every piece as collected">Mark all</button>
+      <button type="button" id="btn-reset" class="btn btn-danger" title="Clear all progress">Reset</button>
+      <button type="button" id="btn-export" class="btn" title="Download your progress as a JSON file">Export</button>
+      <button type="button" id="btn-import" class="btn" title="Load progress from a JSON file">Import</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+    </div>
+  </div>
+
+  <p class="result-count" id="result-count" aria-live="polite"></p>
+
+  <div id="complete-banner" class="complete-banner panel" hidden>
+    <span class="complete-heart" aria-hidden="true">&#10084;</span>
+    <span id="complete-text"></span>
+  </div>
+
+  <section id="grid" class="grid" aria-label="Pieces of Heart"></section>
+
+  <p id="no-results" class="no-results" hidden>No heart pieces match your filters.</p>
+
+  <details class="about panel">
+    <summary>About this tracker</summary>
+    <div class="about-body">
+      <p id="intro-text"></p>
+      <div class="about-maps" id="about-maps" hidden></div>
+      <p class="about-credit">
+        Data<span id="credit-maps-part"></span> from the
+        <a href="https://www.zeldadungeon.net/wiki/" id="credit-link" rel="noopener">Zelda Dungeon Wiki</a>
+        (retrieved <span id="credit-date"></span>).
+        <span id="credit-note"></span>
+        Your progress is saved only in this browser
+        (localStorage) &mdash; use Export for a backup.
+      </p>
+    </div>
+  </details>
+
+</main>
+
+<dialog id="lightbox" class="lightbox">
+  <div class="lightbox-inner">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-body">
+      <p class="lightbox-num" id="lightbox-num"></p>
+      <h2 id="lightbox-location"></h2>
+      <div class="tags" id="lightbox-tags"></div>
+      <ul class="conds" id="lightbox-conds"></ul>
+      <p class="desc" id="lightbox-desc"></p>
+      <button type="button" class="btn btn-toggle" id="lightbox-toggle"></button>
+    </div>
+  </div>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Fan-made tracker &middot; not affiliated with Nintendo. The Legend of Zelda &copy; Nintendo.</p>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
