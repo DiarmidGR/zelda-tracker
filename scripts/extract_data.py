@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Extract collectibles from the saved Zelda Dungeon wiki pages in source/
-into assets/js/data.js (as window.ZELDA_GAMES), and copy the images into
-assets/hearts/<game-id>/.
+into frontend/assets/js/data.js (as window.ZELDA_GAMES), and copy the
+images into frontend/assets/hearts/<game-id>/.
 
 Four page layouts are supported (per-game "parser" setting):
   - "gallery"      — heart-piece pages: one <li class="gallerybox"> per piece
@@ -39,7 +39,11 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "source"
-ASSETS = ROOT / "assets"
+# Web root: the pages and assets live under frontend/. Asset paths written
+# into data.js stay relative to this root ("assets/..."), because the pages
+# that load them live there too.
+WEB = ROOT / "frontend"
+ASSETS = WEB / "assets"
 
 # Per-game configuration. `world` maps piece number -> light/dark pickup side
 # for games that have that dimension (A Link to the Past); games set to None
@@ -727,11 +731,11 @@ def extract_game(cfg: dict, registry: dict) -> dict:
         sys.exit(f"{cfg['id']}: extracted 0 pieces — parser needs updating?")
 
     logo = cfg.get("title_logo")
-    if logo and not (ROOT / logo).exists():
+    if logo and not (WEB / logo).exists():
         sys.exit(f"{cfg['id']}: title logo missing on disk: {logo}")
 
     nav_icon = cfg.get("nav_icon")
-    if nav_icon and not (ROOT / nav_icon).exists():
+    if nav_icon and not (WEB / nav_icon).exists():
         sys.exit(f"{cfg['id']}: nav icon missing on disk: {nav_icon}")
 
     return {

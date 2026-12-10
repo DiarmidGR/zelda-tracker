@@ -1,7 +1,7 @@
 ---
 version: 1
 slug: "signin-html"
-primary_target: "signin.html"
+primary_target: "frontend/signin.html"
 related_targets: []
 ---
 
@@ -11,7 +11,7 @@ related_targets: []
 
 ## Scope
 
-A new standalone sign-in page (`signin.html`) inside the established forest-and-sand world. The tracker stays at `index.html`; nothing on the tracker changes.
+A new standalone sign-in page (`frontend/signin.html`) inside the established forest-and-sand world. The tracker stays at `frontend/index.html`; nothing on the tracker changes.
 
 ## Mode
 
@@ -31,7 +31,7 @@ No accounts exist yet; the page promises them. It must read as part of the track
 
 ## Constraints
 
-- Inherit the incumbent visual world from `assets/css/style.css`: tokens, panels, ridgelines, italic serif brand with gold "Zelda", cream CTA, gold accents.
+- Inherit the incumbent visual world from `frontend/assets/css/style.css`: tokens, panels, ridgelines, italic serif brand with gold "Zelda", cream CTA, gold accents.
 - Plain static HTML/CSS; no framework, no auth JS.
 - Keep the site footer (fan-made / not-affiliated note and Zelda Dungeon credit).
 - Responsive, keyboard accessible, palette focus rings, reduced-motion safe.

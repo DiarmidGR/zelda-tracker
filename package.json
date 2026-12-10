@@ -6,6 +6,6 @@
   "scripts": {
     "test": "node scripts/smoke_test.js && node scripts/dom_test.js",
     "extract": "python3 scripts/extract_data.py",
-    "serve": "python3 -m http.server 8000"
+    "serve": "python3 -m http.server 8000 --directory frontend"
   }
 }

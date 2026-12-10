@@ -3,8 +3,10 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "..");
-const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-const app = fs.readFileSync(path.join(root, "assets/js/app.js"), "utf8");
+// Web root: the pages and assets live under frontend/.
+const web = path.join(root, "frontend");
+const html = fs.readFileSync(path.join(web, "index.html"), "utf8");
+const app = fs.readFileSync(path.join(web, "assets/js/app.js"), "utf8");
 
 let failures = 0;
 const fail = (msg) => { failures++; console.error("FAIL: " + msg); };
@@ -23,7 +25,7 @@ ok(`checked ${appIds.size} element ids used by app.js`);
 
 // 2. data.js loads in a fake window; check schema + image files.
 const window = {};
-new Function("window", fs.readFileSync(path.join(root, "assets/js/data.js"), "utf8"))(window);
+new Function("window", fs.readFileSync(path.join(web, "assets/js/data.js"), "utf8"))(window);
 const games = window.ZELDA_GAMES;
 if (!Array.isArray(games) || games.length < 2) fail("window.ZELDA_GAMES missing or malformed");
 
@@ -60,7 +62,7 @@ for (const g of games || []) {
     fail(`game group "${g.gameId}" has inconsistent nav icons (${prevIcon} vs ${g.navIcon || null})`);
   }
   groupIcons.set(g.gameId, g.navIcon || null);
-  if (g.navIcon && !fs.existsSync(path.join(root, g.navIcon))) {
+  if (g.navIcon && !fs.existsSync(path.join(web, g.navIcon))) {
     fail(`game ${g.id}: nav icon missing on disk: ${g.navIcon}`);
   }
   for (const f of ["item", "itemPlural", "collection"]) {
@@ -91,7 +93,7 @@ for (const g of games || []) {
     }
     if (seenIds.has(p.id)) fail(`${g.id}: duplicate piece id ${p.id}`);
     seenIds.add(p.id);
-    const img = path.join(root, p.image);
+    const img = path.join(web, p.image);
     if (!fs.existsSync(img)) fail(`${g.id} piece ${p.id}: image missing on disk: ${p.image}`);
   }
 
@@ -101,7 +103,7 @@ for (const g of games || []) {
 
 // 3. All files referenced by index.html exist.
 for (const m of html.matchAll(/(?:href|src)="(assets\/[^"]+)"/g)) {
-  if (!fs.existsSync(path.join(root, m[1]))) fail(`index.html references missing file: ${m[1]}`);
+  if (!fs.existsSync(path.join(web, m[1]))) fail(`index.html references missing file: ${m[1]}`);
 }
 ok("all assets referenced by index.html exist");
 

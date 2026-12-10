@@ -7,6 +7,8 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "..");
+// Web root: the pages and assets live under frontend/.
+const web = path.join(root, "frontend");
 let failures = 0;
 const assert = (cond, msg) => {
   if (cond) console.log("ok: " + msg);
@@ -156,9 +158,9 @@ const urlStub = { createObjectURL: () => "blob:x", revokeObjectURL: () => {} };
  * Load the real scripts                                                *
  * ------------------------------------------------------------------ */
 
-new Function("window", fs.readFileSync(path.join(root, "assets/js/data.js"), "utf8"))(windowStub);
+new Function("window", fs.readFileSync(path.join(web, "assets/js/data.js"), "utf8"))(windowStub);
 
-const appCode = fs.readFileSync(path.join(root, "assets/js/app.js"), "utf8");
+const appCode = fs.readFileSync(path.join(web, "assets/js/app.js"), "utf8");
 const loadApp = () =>
   new Function("window", "document", "localStorage", "URL", appCode)(
     windowStub, document, localStorage, urlStub
