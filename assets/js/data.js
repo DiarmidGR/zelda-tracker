@@ -3,10 +3,6 @@ window.ZELDA_GAMES = [
   {
     "id": "alttp",
     "title": "A Link to the Past",
-    "source": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Heart_Pieces",
-    "retrieved": "2026-12-08",
-    "intro": "A Link to the Past is the first game in The Legend of Zelda series to implement Pieces of Heart. Link starts his quest with 3 full Heart Containers, and the overworld is filled with 24 Pieces of Heart. Every 4 Pieces of Heart collected add a full Heart Container to Link's health.",
-    "creditNote": "World tags mark where each piece is picked up; some light-world pickups still require Dark World travel.",
     "piecesPerContainer": 4,
     "heartRow": true,
     "gameId": "alttp",
@@ -16,18 +12,6 @@ window.ZELDA_GAMES = [
       "itemPlural": "heart pieces",
       "collection": "Heart Pieces"
     },
-    "maps": [
-      {
-        "src": "assets/world/LightWorldHearts.gif",
-        "alt": "Map of Light World heart piece locations",
-        "caption": "Light World"
-      },
-      {
-        "src": "assets/world/DarkWorldHearts.gif",
-        "alt": "Map of Dark World heart piece locations",
-        "caption": "Dark World"
-      }
-    ],
     "heartPieces": [
       {
         "id": 1,
@@ -402,10 +386,6 @@ window.ZELDA_GAMES = [
   {
     "id": "tp",
     "title": "Twilight Princess",
-    "source": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Heart_Pieces",
-    "retrieved": "2026-12-09",
-    "intro": "Twilight Princess scatters 45 Pieces of Heart across Hyrule, from familiar fields like Ordon Village and Lake Hylia to the depths of dungeons like Goron Mines and the Palace of Twilight. Unlike other Zelda games, it takes 5 Pieces of Heart to form a Heart Container, so all 45 pieces add 9 full containers — a maximum of 20 hearts. Many pieces hide behind side quests, mini-games, and items you will only find later in the adventure.",
-    "creditNote": "Directions follow the GameCube / HD orientation — if you play the Wii version or Hero Mode, reverse them (east becomes west).",
     "piecesPerContainer": 5,
     "heartRow": true,
     "gameId": "tp",
@@ -415,7 +395,6 @@ window.ZELDA_GAMES = [
       "itemPlural": "heart pieces",
       "collection": "Heart Pieces"
     },
-    "maps": [],
     "heartPieces": [
       {
         "id": 1,
@@ -1108,10 +1087,6 @@ window.ZELDA_GAMES = [
   {
     "id": "alttp-upgrades",
     "title": "A Link to the Past — Upgrades",
-    "source": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades",
-    "retrieved": "2026-12-10",
-    "intro": "Beyond the Pieces of Heart, A Link to the Past has 18 equipment upgrades to collect: a wider arrow quota and Silver Arrows, a bigger bomb carry, the double magic meter, upgraded boomerangs, four swords, three shields, three mails, and the gloves that let Link lift heavy rocks. Tick them off as you find them.",
-    "creditNote": "Each card links to the upgrade's section on the Zelda Dungeon wiki page for full details.",
     "piecesPerContainer": null,
     "heartRow": false,
     "gameId": "alttp",
@@ -1121,7 +1096,6 @@ window.ZELDA_GAMES = [
       "itemPlural": "upgrades",
       "collection": "Upgrades"
     },
-    "maps": [],
     "heartPieces": [
       {
         "id": 1,

@@ -561,68 +561,6 @@ body::after {
 }
 
 /* ------------------------------------------------------------------ *
- * About                                                               *
- * ------------------------------------------------------------------ */
-
-.about {
-  margin: 0 0 2.5rem;
-  padding: 0.9rem 1.2rem;
-}
-
-.about summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--gold-bright);
-}
-
-.about-body {
-  padding-top: 0.75rem;
-}
-
-/* Keep prose on a readable measure instead of spanning the full panel. */
-.about-body p {
-  max-width: 70ch;
-}
-
-.about-maps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  margin: 1rem 0;
-}
-
-.about-maps figure {
-  margin: 0;
-  flex: 1 1 240px;
-  text-align: center;
-}
-
-.about-maps img {
-  width: 100%;
-  max-width: 320px;
-  height: auto;
-  border-radius: var(--radius);
-  border: 1px solid var(--panel-edge);
-  image-rendering: pixelated;
-}
-
-.about-maps figcaption {
-  margin-top: 0.4rem;
-  color: var(--text-dim);
-  font-size: 0.9rem;
-}
-
-.about-credit {
-  color: var(--text-dim);
-  font-size: 0.85rem;
-}
-
-.about a {
-  color: var(--gold);
-  text-underline-offset: 0.15em;
-}
-
-/* ------------------------------------------------------------------ *
  * Footer                                                              *
  * ------------------------------------------------------------------ */
 
@@ -634,6 +572,11 @@ body::after {
   text-align: center;
   color: var(--text-dim);
   font-size: 0.85rem;
+}
+
+.site-footer a {
+  color: var(--gold);
+  text-underline-offset: 0.15em;
 }
 
 /* ------------------------------------------------------------------ *
@@ -856,10 +799,6 @@ a.tag.link:hover {
 
   .lightbox-close {
     padding: 0.6rem;
-  }
-
-  .about summary {
-    padding: 0.6rem 0;
   }
 }
 

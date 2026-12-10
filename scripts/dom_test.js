@@ -106,8 +106,7 @@ const ids = [
   "stats-total",
   "stats-label", "progress-bar", "progress-fill", "stats-note", "search",
   "world-filter", "result-count", "complete-banner", "complete-text", "grid",
-  "no-results", "intro-text", "about-maps", "credit-link", "credit-date",
-  "credit-note", "credit-maps-part", "btn-all", "btn-reset", "btn-export",
+  "no-results", "btn-all", "btn-reset", "btn-export",
   "btn-import", "import-file", "lightbox", "lightbox-close", "lightbox-img",
   "lightbox-num", "lightbox-location", "lightbox-tags", "lightbox-conds",
   "lightbox-desc", "lightbox-toggle",
@@ -191,10 +190,8 @@ assert(collectionButtons[1].dataset.collection === "alttp-upgrades" &&
 assert(cards().length === 24, "grid renders 24 cards");
 assert(byId["result-count"].textContent.includes("24"), "result count mentions 24 pieces");
 assert(byId["stats-total"].textContent === "/ 24", "stats total reads / 24");
-assert(byId["intro-text"].textContent.length > 50, "intro text populated");
 assert(byId["count-collected"].textContent === "0", "collected count starts at 0");
 assert(byId["world-filter"].hidden === false, "world filter visible for ALttP");
-assert(byId["about-maps"].children.length === 2, "about section shows 2 overview maps");
 
 // Filter: dark world
 worldBtns[2].click(); // dark
@@ -287,8 +284,6 @@ assert(byId["heart-row"].style.gridTemplateColumns === "repeat(9, auto)",
   "TP heart row lays out in 9 even columns (45 divides evenly)");
 assert(byId["stats-total"].textContent === "/ 45", "TP stats total reads / 45");
 assert(byId["world-filter"].hidden === true, "world filter hidden for TP");
-assert(byId["about-maps"].hidden === true && byId["about-maps"].children.length === 0,
-  "TP has no overview maps");
 assert(byId["count-collected"].textContent === "0", "TP progress starts empty");
 assert(store["zelda-tracker-game"] === "tp", "selected game persisted to localStorage");
 assert(cards().every((c) => c.querySelectorAll(".tag").length === 0),
@@ -371,8 +366,6 @@ assert(byId["stats-total"].textContent === "/ 18", "upgrades stats total reads /
 assert(byId["world-filter"].hidden === true, "world filter hidden for upgrades");
 assert(byId["stats-label"].textContent === "Upgrades", "stats label switches to Upgrades");
 assert(byId["result-count"].textContent.includes("upgrades"), "result count says upgrades");
-assert(byId["about-maps"].hidden === true && byId["about-maps"].children.length === 0,
-  "upgrades list has no overview maps");
 assert(store["zelda-tracker-game"] === "alttp-upgrades", "upgrades game persisted to localStorage");
 
 // 16 of the 18 upgrades carry an equipment-category tag; Bombs and the

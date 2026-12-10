@@ -41,14 +41,8 @@ GAMES = [
         "html_glob": "A Link to the Past Heart Pieces*.html",
         "parser": "gallery",
         "title": "A Link to the Past",
+        # Wiki source page; used to build per-piece location links.
         "source": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Heart_Pieces",
-        "retrieved": "2026-12-08",
-        "intro": (
-            "A Link to the Past is the first game in The Legend of Zelda series to "
-            "implement Pieces of Heart. Link starts his quest with 3 full Heart "
-            "Containers, and the overworld is filled with 24 Pieces of Heart. Every "
-            "4 Pieces of Heart collected add a full Heart Container to Link's health."
-        ),
         "pieces_per_container": 4,
         # The mini heart tracker only makes sense for heart-piece collections.
         "heart_row": True,
@@ -57,24 +51,6 @@ GAMES = [
             "itemPlural": "heart pieces",
             "collection": "Heart Pieces",
         },
-        "credit_note": (
-            "World tags mark where each piece is picked up; some light-world "
-            "pickups still require Dark World travel."
-        ),
-        "maps": [
-            {
-                "src_file": "LightWorldHearts_VOj4.gif",
-                "dest": "LightWorldHearts.gif",
-                "alt": "Map of Light World heart piece locations",
-                "caption": "Light World",
-            },
-            {
-                "src_file": "DarkWorldHearts_VOj4.gif",
-                "dest": "DarkWorldHearts.gif",
-                "alt": "Map of Dark World heart piece locations",
-                "caption": "Dark World",
-            },
-        ],
         # Where each piece is physically picked up (light world vs dark world).
         # Pieces marked "light" may still involve Dark World travel (e.g.
         # warping), but the Piece of Heart itself is collected on the Light
@@ -114,16 +90,6 @@ GAMES = [
         "parser": "gallery",
         "title": "Twilight Princess",
         "source": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Heart_Pieces",
-        "retrieved": "2026-12-09",
-        "intro": (
-            "Twilight Princess scatters 45 Pieces of Heart across Hyrule, from "
-            "familiar fields like Ordon Village and Lake Hylia to the depths of "
-            "dungeons like Goron Mines and the Palace of Twilight. Unlike other "
-            "Zelda games, it takes 5 Pieces of Heart to form a Heart Container, "
-            "so all 45 pieces add 9 full containers — a maximum of 20 hearts. "
-            "Many pieces hide behind side quests, mini-games, and items you "
-            "will only find later in the adventure."
-        ),
         "pieces_per_container": 5,
         "heart_row": True,
         "labels": {
@@ -131,11 +97,6 @@ GAMES = [
             "itemPlural": "heart pieces",
             "collection": "Heart Pieces",
         },
-        "credit_note": (
-            "Directions follow the GameCube / HD orientation — if you play the "
-            "Wii version or Hero Mode, reverse them (east becomes west)."
-        ),
-        "maps": [],
         # Twilight Princess pieces are not split across two worlds; the game
         # has no world filter dimension.
         "world": None,
@@ -148,14 +109,6 @@ GAMES = [
         "parser": "sections",
         "title": "A Link to the Past — Upgrades",
         "source": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades",
-        "retrieved": "2026-12-10",
-        "intro": (
-            "Beyond the Pieces of Heart, A Link to the Past has 18 equipment "
-            "upgrades to collect: a wider arrow quota and Silver Arrows, a bigger "
-            "bomb carry, the double magic meter, upgraded boomerangs, four "
-            "swords, three shields, three mails, and the gloves that let Link "
-            "lift heavy rocks. Tick them off as you find them."
-        ),
         # Upgrades are not grouped into heart containers, so there is no
         # pieces-per-container math for this collection.
         "pieces_per_container": None,
@@ -166,11 +119,6 @@ GAMES = [
             "itemPlural": "upgrades",
             "collection": "Upgrades",
         },
-        "credit_note": (
-            "Each card links to the upgrade's section on the Zelda Dungeon "
-            "wiki page for full details."
-        ),
-        "maps": [],
         # Upgrades have no light/dark dimension.
         "world": None,
     },
@@ -438,37 +386,14 @@ def extract_game(cfg: dict) -> dict:
     if not pieces:
         sys.exit(f"{cfg['id']}: extracted 0 pieces — parser needs updating?")
 
-    # Overview maps (if the game has any) live in assets/world/.
-    maps_out = []
-    world_dir = ASSETS / "world"
-    if cfg["maps"]:
-        world_dir.mkdir(parents=True, exist_ok=True)
-    for mp in cfg["maps"]:
-        src = files_dir / mp["src_file"]
-        if src.exists():
-            shutil.copyfile(src, world_dir / mp["dest"])
-            maps_out.append({
-                "src": f"assets/world/{mp['dest']}",
-                "alt": mp["alt"],
-                "caption": mp["caption"],
-            })
-        else:
-            print(f"WARN: {cfg['id']}: map not saved locally: {mp['src_file']}",
-                  file=sys.stderr)
-
     return {
         "id": cfg["id"],
         "title": cfg["title"],
-        "source": cfg["source"],
-        "retrieved": cfg["retrieved"],
-        "intro": cfg["intro"],
-        "creditNote": cfg["credit_note"],
         "piecesPerContainer": cfg["pieces_per_container"],
         "heartRow": cfg["heart_row"],
         "gameId": cfg["game_id"],
         "gameTitle": cfg["game_title"],
         "labels": cfg["labels"],
-        "maps": maps_out,
         "heartPieces": pieces,
     }
 

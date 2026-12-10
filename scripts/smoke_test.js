@@ -35,8 +35,8 @@ for (const g of games || []) {
   if (gameIds.has(g.id)) fail(`duplicate game id "${g.id}"`);
   gameIds.add(g.id);
 
-  for (const f of ["id", "title", "source", "retrieved", "intro", "creditNote", "piecesPerContainer",
-    "heartRow", "gameId", "gameTitle", "labels", "maps", "heartPieces"]) {
+  for (const f of ["id", "title", "piecesPerContainer",
+    "heartRow", "gameId", "gameTitle", "labels", "heartPieces"]) {
     if (!(f in g)) fail(`game ${g.id}: missing field "${f}"`);
   }
   const expectedGameId = { alttp: "alttp", tp: "tp", "alttp-upgrades": "alttp" };
@@ -82,10 +82,6 @@ for (const g of games || []) {
     seenIds.add(p.id);
     const img = path.join(root, p.image);
     if (!fs.existsSync(img)) fail(`${g.id} piece ${p.id}: image missing on disk: ${p.image}`);
-  }
-
-  for (const m of g.maps || []) {
-    if (!fs.existsSync(path.join(root, m.src))) fail(`${g.id}: map missing on disk: ${m.src}`);
   }
 
   const counts = g.heartPieces.reduce((a, p) => (a[p.world] = (a[p.world] || 0) + 1, a), {});

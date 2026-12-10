@@ -37,8 +37,8 @@ Players use it in a web browser while playing, checking off items as they find t
 
 ## Evidence on Hand
 
-- `README.md`, `index.html`, `assets/` (CSS, JS, heart/upgrade sprites, world maps), `source/` (saved Zelda Dungeon wiki pages), `scripts/` (extract_data.py, dom_test.js).
-- Data retrieved from zeldadungeon.net on 2026-12-08, credited in the app's About panel.
+- `README.md`, `index.html`, `assets/` (CSS, JS, heart/upgrade sprites), `source/` (saved Zelda Dungeon wiki pages), `scripts/` (extract_data.py, dom_test.js).
+- Data retrieved from zeldadungeon.net, credited in the site footer.
 
 ## Product Principles
 

@@ -96,12 +96,6 @@
   var elCompleteText = $("complete-text");
   var elGrid = $("grid");
   var elNoResults = $("no-results");
-  var elIntro = $("intro-text");
-  var elAboutMaps = $("about-maps");
-  var elCreditLink = $("credit-link");
-  var elCreditDate = $("credit-date");
-  var elCreditNote = $("credit-note");
-  var elCreditMapsPart = $("credit-maps-part");
   var elBtnAll = $("btn-all");
   var elImportFile = $("import-file");
 
@@ -536,7 +530,7 @@
     });
   }
 
-  // Header / stats / about text that depends on the selected game.
+  // Header / stats text that depends on the selected game.
   function applyGameChrome() {
     var total = PIECES.length;
 
@@ -549,34 +543,11 @@
     elBtnAll.setAttribute("title", "Mark all " + total + " " + LBL.itemPlural + " as collected");
     elCompleteText.textContent =
       "All " + total + " " + LBL.collection + " collected \u2014 every last one is yours!";
-    elIntro.textContent = game.intro;
     elWorldFilter.hidden = !hasWorld;
     // The mini heart tracker is only meaningful for heart-piece collections.
     elHeartRow.hidden = !game.heartRow;
     elGrid.setAttribute("aria-label", LBL.collection);
     elSearch.setAttribute("aria-label", "Search " + LBL.itemPlural);
-
-    elAboutMaps.textContent = "";
-    game.maps.forEach(function (m) {
-      var figure = document.createElement("figure");
-      var img = document.createElement("img");
-      img.src = m.src;
-      img.alt = m.alt;
-      img.setAttribute("width", "256");
-      img.setAttribute("height", "224");
-      var cap = document.createElement("figcaption");
-      cap.textContent = m.caption;
-      figure.appendChild(img);
-      figure.appendChild(cap);
-      elAboutMaps.appendChild(figure);
-    });
-    elAboutMaps.hidden = game.maps.length === 0;
-
-    elCreditLink.href = game.source;
-    elCreditDate.textContent = game.retrieved;
-    elCreditNote.textContent = game.creditNote || "";
-    elCreditMapsPart.textContent =
-      game.maps.length ? ", map screenshots and overview maps" : "";
   }
 
   function syncFilterButtons() {
