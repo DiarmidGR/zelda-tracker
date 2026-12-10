@@ -12,7 +12,7 @@ Primary users are the owner and other Zelda players: personal use on one's own d
 
 ## Product Purpose
 
-"Pieces of Heart" is a collectible tracker for Zelda games. It records heart pieces and equipment upgrades across multiple games — currently A Link to the Past (24 heart pieces) and Twilight Princess, plus the ALttP upgrades list — and shows progress at a glance (collected count, progress bar, completion banner). Success means a player can quickly check, search, and update their collection while playing, and trust that their progress is saved.
+"Pieces of Heart" is a collectible tracker for Zelda games. It records heart pieces and equipment upgrades across multiple games — currently A Link to the Past (24 heart pieces), Twilight Princess (45), Ocarina of Time on the Switch 2 remake (36), plus the ALttP upgrades list — and shows progress at a glance (collected count, progress bar, completion banner). Success means a player can quickly check, search, and update their collection while playing, and trust that their progress is saved.
 
 ## Positioning
 

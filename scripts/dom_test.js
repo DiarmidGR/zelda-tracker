@@ -1,6 +1,6 @@
 // DOM smoke test: loads app.js against a minimal DOM shim and exercises
 // rendering, filtering, toggling, persistence, game switching, and
-// mark-all/reset for all three collections (two heart-piece games plus the
+// mark-all/reset for all four collections (three heart-piece games plus the
 // ALttP upgrades list).
 const fs = require("fs");
 const path = require("path");
@@ -186,15 +186,18 @@ assert(byId["heart-row"].hidden === false, "heart row visible for a heart-piece 
 assert(byId["heart-row"].style.gridTemplateColumns === "repeat(12, auto)",
   "ALttP heart row lays out in 12 even columns (24 divides evenly)");
 
-// Two-tier switcher: 2 games, and ALttP offers Heart Pieces + Upgrades
+// Two-tier switcher: 3 games, and ALttP offers Heart Pieces + Upgrades
 const gameButtons = byId["game-switch"].children;
-assert(gameButtons.length === 2, "game switcher renders one button per game (2)");
+assert(gameButtons.length === 3, "game switcher renders one button per game (3)");
 assert(gameButtons[0].textContent === "A Link to the Past",
   "ALttP game tab keeps its text label alongside the icon");
 assert(gameButtons[0].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/alttp.png",
   "ALttP game tab shows its Zelda Dungeon nav icon");
 assert(gameButtons[1].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/tp.png",
   "Twilight Princess game tab shows its Zelda Dungeon nav icon");
+assert(gameButtons[2].textContent === "Ocarina of Time" &&
+  gameButtons[2].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/oot.png",
+  "Ocarina of Time game tab shows its label and nav icon");
 const collectionButtons = byId["collection-switch"].children;
 assert(collectionButtons.length === 2, "ALttP collection switcher shows Heart Pieces + Upgrades");
 assert(collectionButtons[0].dataset.collection === "alttp" && collectionButtons[0].classList.contains("active"),
@@ -368,7 +371,7 @@ assert(byId["count-collected"].textContent === "1", "reload reads persisted TP p
 const UPGRADES_KEY = "zelda-tracker-collected:alttp-upgrades";
 // The reload restored TP; pick ALttP in the game row, then the Upgrades tab.
 const gameBtns = byId["game-switch"].children;
-assert(gameBtns.length === 2, "game row still offers both games after reload");
+assert(gameBtns.length === 3, "game row still offers all three games after reload");
 gameBtns[0].click(); // A Link to the Past
 const upgBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "alttp-upgrades");
 assert(upgBtn !== undefined, "collection switcher includes the upgrades tab");
@@ -434,6 +437,65 @@ heartBtn.click();
 assert(byId["heart-row"].hidden === false && byId["heart-row"].children.length === 24,
   "heart-row tracker returns for the ALttP heart pieces tab");
 assert(cards().length === 24, "heart pieces tab renders 24 cards");
+
+/* ------------------------------------------------------------------ *
+  * Switch to Ocarina of Time (Switch 2)                               *
+  * ------------------------------------------------------------------ */
+
+const OOT_KEY = "zelda-tracker-collected:oot";
+gameBtns[2].click(); // Ocarina of Time
+
+assert(byId["collection-switch"].children.length === 1 &&
+  byId["collection-switch"].children[0].dataset.collection === "oot",
+  "OoT collection switcher shows only the Heart Pieces tab");
+
+assert(document.title.includes("Ocarina of Time"), "title updates for Ocarina of Time");
+assert(logo.getAttribute("src") === "assets/titles/oot.webp", "header logo switches to OoT artwork");
+assert(cards().length === 36, "OoT grid renders 36 cards");
+assert(byId["heart-row"].children.length === 36, "OoT heart row renders 36 mini-hearts");
+assert(byId["heart-row"].style.gridTemplateColumns === "repeat(12, auto)",
+  "OoT heart row lays out in 12 even columns (36 divides evenly)");
+assert(byId["stats-total"].textContent === "/ 36", "OoT stats total reads / 36");
+assert(byId["world-filter"].hidden === true, "world filter hidden for OoT");
+assert(byId["count-collected"].textContent === "0", "OoT progress starts empty");
+assert(store["zelda-tracker-game"] === "oot", "OoT game persisted to localStorage");
+assert(cards().every((c) => c.querySelectorAll(".tag").length === 0),
+  "OoT cards carry no world tags");
+
+// Search within OoT: five pieces mention Kakariko (four locations, one description)
+byId["search"].value = "kakariko";
+byId["search"].dispatch("input");
+assert(cards().length === 5, "OoT search \"kakariko\" finds 5 pieces");
+byId["search"].value = "";
+byId["search"].dispatch("input");
+
+// Lightbox: composite image, no conditions, walkthrough as description
+cards()[0].click();
+assert(byId["lightbox-location"].textContent === "Kakariko Village - Man on a Roof",
+  "OoT lightbox shows the piece location");
+assert(byId["lightbox-num"].textContent === "#01 of 36", "OoT lightbox number uses the 36-piece total");
+assert(byId["lightbox-img"].getAttribute("width") === "640",
+  "OoT lightbox image carries the composite's intrinsic width");
+assert(byId["lightbox-conds"].hidden === true,
+  "OoT lightbox hides the conditions list (the wiki page has none)");
+assert(byId["lightbox-desc"].textContent.length > 50,
+  "OoT lightbox shows the instruction text as description");
+byId["lightbox-toggle"].click();
+assert(JSON.parse(store[OOT_KEY]).includes(1), "OoT progress persisted under its own key");
+assert(JSON.parse(store[TP_KEY]).length === 1, "TP progress untouched by OoT toggle");
+assert(JSON.parse(store[ALttp_KEY]).length === 0, "ALttP progress untouched by OoT toggle");
+byId["lightbox-close"].click();
+
+// Container math: four pieces per heart container
+assert(byId["stats-note"].textContent.includes("1 of 4 pieces"),
+  "OoT progress note counts 4 pieces per container");
+byId["btn-all"].click();
+assert(byId["count-collected"].textContent === "36", "mark-all sets OoT count to 36");
+assert(byId["stats-note"].textContent.includes("9 extra heart containers"),
+  "36 OoT pieces make 9 heart containers");
+assert(byId["complete-banner"].hidden === false, "completion banner appears at 36/36");
+byId["btn-reset"].click();
+assert(byId["count-collected"].textContent === "0", "reset clears OoT progress");
 
 if (failures) { console.error(`\n${failures} failure(s)`); process.exit(1); }
 console.log("\nAll DOM tests passed.");

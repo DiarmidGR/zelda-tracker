@@ -4,11 +4,17 @@ Extract collectibles from the saved Zelda Dungeon wiki pages in source/
 into assets/js/data.js (as window.ZELDA_GAMES), and copy the images into
 assets/hearts/<game-id>/.
 
-Two page layouts are supported (per-game "parser" setting):
-  - "gallery"  — heart-piece pages: one <li class="gallerybox"> per piece
-                 with "Location: ... Conditions: ... Heart Piece #N: ..." text
-  - "sections" — the Upgrades page: each upgrade is an h2/h3 heading followed
-                 by a sprite <figure> and description paragraphs
+Three page layouts are supported (per-game "parser" setting):
+  - "gallery"      — heart-piece pages: one <li class="gallerybox"> per piece
+                     with "Location: ... Conditions: ... Heart Piece #N: ..." text
+  - "sections"     — the Upgrades page: each upgrade is an h2/h3 heading followed
+                     by a sprite <figure> and description paragraphs
+  - "oot-sections" — the OoT (Switch 2) heart-piece page: one h3 "Heart Piece
+                     NN: ..." section per piece with an instruction list and a
+                     gallery of numbered location shots plus a map. The parser
+                     composites the map and the last location shot into a single
+                     side-by-side image (ALttP style) so the UI stays
+                     single-image.
 
 Run from the repo root:
     python3 scripts/extract_data.py
@@ -22,6 +28,8 @@ import struct
 import sys
 from pathlib import Path
 from urllib.parse import quote, unquote
+
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "source"
@@ -107,6 +115,30 @@ GAMES = [
         },
         # Twilight Princess pieces are not split across two worlds; the game
         # has no world filter dimension.
+        "world": None,
+    },
+    {
+        "id": "oot",
+        "game_id": "oot",
+        "game_title": "Ocarina of Time",
+        "html_glob": "Ocarina of Time Heart Pieces*.html",
+        "parser": "oot-sections",
+        "title": "Ocarina of Time",
+        # Title artwork shown in the header while this game is selected.
+        "title_logo": "assets/titles/oot.webp",
+        # Emblem shown beside the game tab in the switcher — the wiki's
+        # Ocarina of Time menu icon, matching the other game emblems.
+        "nav_icon": "assets/icons/oot.png",
+        "source": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces",
+        # Four pieces form a heart container in the Switch 2 remake.
+        "pieces_per_container": 4,
+        "heart_row": True,
+        "labels": {
+            "item": "heart piece",
+            "itemPlural": "heart pieces",
+            "collection": "Heart Pieces",
+        },
+        # The Switch 2 remake has no light/dark world split.
         "world": None,
     },
     {
@@ -375,6 +407,117 @@ def parse_section_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path)
     ]
 
 
+def compose_pair(map_img: Path, shot_img: Path, dest: Path) -> None:
+    """Side-by-side composite in the ALttP style: map on the left, location
+    screenshot on the right, on a transparent canvas sized to the shot's
+    height. The map is scaled to fit a 300px-wide column and never upscaled;
+    the shots are all the same size, so the composite height is uniform."""
+    shot = Image.open(shot_img).convert("RGBA")
+    mp = Image.open(map_img).convert("RGBA")
+    scale = min(300 / mp.width, shot.height / mp.height, 1.0)
+    mw, mh = max(1, round(mp.width * scale)), max(1, round(mp.height * scale))
+    mp = mp.resize((mw, mh), Image.LANCZOS)
+    gap = 8
+    canvas = Image.new("RGBA", (mw + gap + shot.width, shot.height), (0, 0, 0, 0))
+    canvas.paste(mp, (0, (shot.height - mh) // 2), mp)
+    canvas.paste(shot, (mw + gap, 0))
+    canvas.save(dest)
+
+
+def parse_oot_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path) -> list[dict]:
+    """OoT (Switch 2) heart-piece page: one h3 "Heart Piece NN: ..." section
+    per piece, an instruction <ul>, and a gallery of numbered location shots
+    plus a map. The map and the third location shot (falling back to an
+    earlier shot when the third is missing, e.g. piece #05) are composited
+    into a single side-by-side image, matching the single-image pieces the
+    other games ship."""
+    start = raw.find('<div class="mw-content-ltr mw-parser-output"')
+    if start == -1:
+        sys.exit(f"{cfg['id']}: no parser-output div found — is this the right saved page?")
+    catlinks = raw.find('<div id="catlinks"', start)
+    body = raw[start:catlinks] if catlinks != -1 else raw[start:]
+
+    heads = []
+    for m in re.finditer(r"<h3[^>]*>([\s\S]*?)</h3>", body):
+        inner = m.group(1)
+        title = re.sub(r"\[edit\]\s*$", "", strip_tags(inner)).strip()
+        hm = re.match(r"Heart Piece (\d+):\s*(.+)$", title)
+        if not hm:
+            continue
+        am = re.search(r'<span class="mw-headline" id="([^"]+)"', inner)
+        heads.append({
+            "num": int(hm.group(1)),
+            "location": hm.group(2).strip(),
+            "anchor": am.group(1) if am else None,
+            "pos": m.start(),
+            "end": m.end(),
+        })
+    if not heads:
+        sys.exit(f"{cfg['id']}: no heart-piece headings found — parser needs updating?")
+
+    pieces = []
+    for i, h in enumerate(heads):
+        after = [x["pos"] for x in heads[i + 1:]]
+        chunk = body[h["end"]:after[0] if after else len(body)]
+
+        # Instructions: the first plain <ul> after the heading (the gallery
+        # <ul> carries a class, so it never matches).
+        ul_m = re.search(r"<ul>([\s\S]*?)</ul>", chunk)
+        description = ""
+        if ul_m:
+            items = [strip_tags(li) for li in re.findall(r"<li[^>]*>([\s\S]*?)</li>", ul_m.group(1))]
+            description = " ".join(t for t in items if t)
+
+        # Gallery: the numbered location shots plus the map for this piece.
+        shots: dict[int, Path] = {}
+        map_img = None
+        for im in re.finditer(r'<img[^>]+src="([^"]+)"', chunk):
+            name = unquote(im.group(1)).split("/")[-1]
+            gm = re.search(r"OoTNS2-Heart-Piece-(\d+)-(\d+|Map)", name)
+            if not gm or int(gm.group(1)) != h["num"]:
+                continue
+            path = files_dir / name
+            if not path.exists():
+                print(f"WARN: {cfg['id']}: image not saved locally: {name}", file=sys.stderr)
+                continue
+            if gm.group(2) == "Map":
+                map_img = path
+            else:
+                shots[int(gm.group(2))] = path
+
+        # Piece #05 has no third shot; fall back to the last one we have.
+        shot_img = shots.get(3) or shots.get(2) or shots.get(1)
+        if shot_img is None or map_img is None:
+            print(f"WARN: {cfg['id']}: piece #{h['num']:02d} is missing a shot or "
+                  f"map — skipped", file=sys.stderr)
+            continue
+
+        dest_img = hearts_dir / f"heart-{h['num']:02d}.png"
+        compose_pair(map_img, shot_img, dest_img)
+        size = image_size(dest_img)
+        pieces.append({
+            "id": h["num"],
+            "image": f"assets/hearts/{cfg['id']}/heart-{h['num']:02d}.png",
+            "imageWidth": size[0] if size else None,
+            "imageHeight": size[1] if size else None,
+            "location": h["location"],
+            "locationUrl": (cfg["source"] + "#" + quote(h["anchor"])) if h["anchor"] else None,
+            # The OoT page has no Conditions field; the instruction list is
+            # the whole walkthrough for the piece.
+            "conditions": [],
+            "conditionText": "",
+            "world": None,
+            "category": None,
+            "description": description,
+        })
+
+    pieces.sort(key=lambda p: p["id"])
+    if len(pieces) != len(heads):
+        print(f"WARN: {cfg['id']}: extracted {len(pieces)} of {len(heads)} headings",
+              file=sys.stderr)
+    return pieces
+
+
 def extract_game(cfg: dict) -> dict:
     html_files = sorted(SRC.glob(cfg["html_glob"]))
     if len(html_files) != 1:
@@ -394,6 +537,8 @@ def extract_game(cfg: dict) -> dict:
         pieces = parse_gallery_pieces(cfg, raw, files_dir, hearts_dir)
     elif parser == "sections":
         pieces = parse_section_pieces(cfg, raw, files_dir, hearts_dir)
+    elif parser == "oot-sections":
+        pieces = parse_oot_pieces(cfg, raw, files_dir, hearts_dir)
     else:
         sys.exit(f"{cfg['id']}: unknown parser {parser!r}")
 
