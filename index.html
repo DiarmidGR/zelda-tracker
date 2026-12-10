@@ -22,24 +22,26 @@
     <div class="switch-line">
       <div class="segmented collection-switch" id="collection-switch" role="group" aria-label="Choose a collection"></div>
     </div>
-
-    <div class="stats panel">
-      <div class="stats-hearts" id="heart-row" aria-label="Heart containers earned"></div>
-      <div class="stats-meta">
-        <div class="stats-count">
-          <span id="count-collected">0</span><span class="stats-total" id="stats-total">/ 0</span>
-          <span class="stats-label" id="stats-label">Pieces of Heart</span>
-        </div>
-        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" id="progress-bar">
-          <div class="progress-fill" id="progress-fill"></div>
-        </div>
-        <p class="stats-note" id="stats-note"></p>
-      </div>
-    </div>
   </div>
 </header>
 
 <main class="wrap">
+
+  <!-- Progress strip: collection state, so it leads <main> rather than sitting
+       in the site header — the header stays pure identity + navigation. -->
+  <div class="stats panel">
+    <div class="stats-hearts" id="heart-row" aria-label="Heart containers earned"></div>
+    <div class="stats-meta">
+      <div class="stats-count">
+        <span id="count-collected">0</span><span class="stats-total" id="stats-total">/ 0</span>
+        <span class="stats-label" id="stats-label">Pieces of Heart</span>
+      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <p class="stats-note" id="stats-note"></p>
+    </div>
+  </div>
 
   <div class="toolbar panel" id="toolbar">
     <input type="search" id="search" class="search" placeholder="Search locations, items, descriptions&hellip;" aria-label="Search heart pieces">

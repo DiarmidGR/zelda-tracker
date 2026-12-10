@@ -123,7 +123,7 @@ body::after {
     radial-gradient(70% 90% at 50% -20%, rgba(58, 122, 88, 0.3), transparent 70%),
     linear-gradient(180deg, #16402f, #0d241a);
   border-bottom: 2px solid rgba(211, 186, 126, 0.5);
-  padding: 2.5rem 0 2rem;
+  padding: 1.5rem 0;
   text-align: center;
 }
 
@@ -132,7 +132,7 @@ body::after {
   font-family: Georgia, "Times New Roman", serif;
   font-style: italic;
   font-weight: 600;
-  font-size: clamp(1.9rem, 5vw, 2.9rem);
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
   letter-spacing: 0.02em;
   color: var(--text);
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5), 0 0 24px rgba(76, 150, 112, 0.35);
@@ -174,10 +174,11 @@ body::after {
   font-size: 0.85rem;
 }
 
+/* First element of <main>: full-width progress strip above the toolbar,
+ * the same panel width the filters below it use. */
 .stats {
-  margin: 1.4rem auto 0;
+  margin: 1.25rem 0 0;
   padding: 1rem 1.25rem;
-  max-width: 640px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
