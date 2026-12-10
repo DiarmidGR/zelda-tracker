@@ -598,13 +598,15 @@ body::after {
 
 .lightbox-inner {
   position: relative;
-  padding: 1.5rem;
+  /* Extra top padding reserves a clear band for the close button so it never
+   * sits on top of the full-bleed screenshot. */
+  padding: 3rem 1.5rem 1.5rem;
   text-align: center;
 }
 
 .lightbox-close {
   position: absolute;
-  top: 0.4rem;
+  top: 0.6rem;
   right: 0.6rem;
   appearance: none;
   border: none;
@@ -621,9 +623,12 @@ body::after {
 }
 
 .lightbox-inner > img {
-  width: 160px;
-  height: 160px;
-  object-fit: contain;
+  /* Same full-bleed treatment as the card thumbnails: the screenshot spans
+   * the modal width and sets its own height, so no dead space around it. */
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0.25rem 0 1rem;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
 }
 
