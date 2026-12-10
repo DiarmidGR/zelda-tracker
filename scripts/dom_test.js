@@ -1,6 +1,7 @@
 // DOM smoke test: loads app.js against a minimal DOM shim and exercises
 // rendering, filtering, toggling, persistence, game switching, and
-// mark-all/reset for both games.
+// mark-all/reset for all three collections (two heart-piece games plus the
+// ALttP upgrades list).
 const fs = require("fs");
 const path = require("path");
 
@@ -101,14 +102,15 @@ class El {
 }
 
 const ids = [
-  "game-switch", "game-subtitle", "heart-row", "count-collected", "stats-total",
-  "progress-bar", "progress-fill", "stats-note", "search", "world-filter",
-  "result-count", "complete-banner", "complete-text", "grid", "no-results",
-  "intro-text", "about-maps", "credit-link", "credit-date", "credit-note",
-  "credit-maps-part", "btn-all", "btn-reset", "btn-export", "btn-import",
-  "import-file", "lightbox", "lightbox-close", "lightbox-img", "lightbox-num",
-  "lightbox-location", "lightbox-tags", "lightbox-conds", "lightbox-desc",
-  "lightbox-toggle",
+  "game-switch", "collection-switch", "game-subtitle", "heart-row", "count-collected",
+  "stats-total",
+  "stats-label", "progress-bar", "progress-fill", "stats-note", "search",
+  "world-filter", "result-count", "complete-banner", "complete-text", "grid",
+  "no-results", "intro-text", "about-maps", "credit-link", "credit-date",
+  "credit-note", "credit-maps-part", "btn-all", "btn-reset", "btn-export",
+  "btn-import", "import-file", "lightbox", "lightbox-close", "lightbox-img",
+  "lightbox-num", "lightbox-location", "lightbox-tags", "lightbox-conds",
+  "lightbox-desc", "lightbox-toggle",
 ];
 const byId = {};
 ids.forEach((id) => (byId[id] = new El("div")));
@@ -173,6 +175,19 @@ const TP_KEY = "zelda-tracker-collected:tp";
 
 assert(document.title.includes("A Link to the Past"), "document title names the default game");
 assert(byId["heart-row"].children.length === 24, "heart row renders 24 mini-hearts");
+assert(byId["heart-row"].hidden === false, "heart row visible for a heart-piece collection");
+assert(byId["heart-row"].style.gridTemplateColumns === "repeat(12, auto)",
+  "ALttP heart row lays out in 12 even columns (24 divides evenly)");
+
+// Two-tier switcher: 2 games, and ALttP offers Heart Pieces + Upgrades
+const gameButtons = byId["game-switch"].children;
+assert(gameButtons.length === 2, "game switcher renders one button per game (2)");
+const collectionButtons = byId["collection-switch"].children;
+assert(collectionButtons.length === 2, "ALttP collection switcher shows Heart Pieces + Upgrades");
+assert(collectionButtons[0].dataset.collection === "alttp" && collectionButtons[0].classList.contains("active"),
+  "Heart Pieces tab active by default for ALttP");
+assert(collectionButtons[1].dataset.collection === "alttp-upgrades" &&
+  collectionButtons[1].textContent === "Upgrades", "second ALttP tab is Upgrades");
 assert(cards().length === 24, "grid renders 24 cards");
 assert(byId["result-count"].textContent.includes("24"), "result count mentions 24 pieces");
 assert(byId["stats-total"].textContent === "/ 24", "stats total reads / 24");
@@ -208,11 +223,19 @@ cards()[0].click(); // opens lightbox for piece #1
 assert(byId["lightbox"]._shown === true, "clicking a card opens the lightbox");
 assert(byId["lightbox-location"].textContent === "Lost Woods", "lightbox shows piece location");
 assert(byId["lightbox-num"].textContent === "#01 of 24", "lightbox number uses per-game total");
-assert(byId["lightbox-conds"].children.length === 1, "lightbox conditions render as list items");
+assert(byId["lightbox-conds"].hidden === true && byId["lightbox-conds"].children.length === 0,
+  "piece #1 has no wiki conditions, so no conditions list is shown");
 byId["lightbox-toggle"].click();
 assert(byId["count-collected"].textContent === "1", "toggling in lightbox marks piece collected");
 assert(byId["lightbox"]._shown === true, "lightbox stays open after toggle");
 assert(JSON.parse(store[ALttp_KEY]).includes(1), "ALttP progress persisted under namespaced key");
+byId["lightbox-close"].click();
+
+// A piece with a requirement renders its conditions as list items
+cards()[1].click(); // piece #2 requires bombs
+assert(byId["lightbox-conds"].hidden === false &&
+  byId["lightbox-conds"].children.length === 1,
+  "conditions render as list items when the piece has them");
 byId["lightbox-close"].click();
 
 // Quick-toggle heart button on the card (piece #1 is collected at this point)
@@ -233,6 +256,8 @@ assert(JSON.parse(store[ALttp_KEY]).includes(1), "quick-toggle persists to local
 // Clicking the card body (not the heart) still opens the lightbox
 firstCard.click();
 assert(byId["lightbox"]._shown === true, "clicking the card body still opens the lightbox");
+assert(byId["lightbox-img"].getAttribute("width") === "500",
+  "lightbox image carries the piece's intrinsic width");
 byId["lightbox-close"].click();
 
 // Mark all / reset
@@ -249,13 +274,17 @@ assert(byId["complete-banner"].hidden === true, "banner hidden after reset");
  * Switch to Twilight Princess                                          *
  * ------------------------------------------------------------------ */
 
-const gameButtons = byId["game-switch"].children;
-assert(gameButtons.length === 2, "game switcher renders one button per game");
 gameButtons[1].click(); // Twilight Princess
+
+assert(byId["collection-switch"].children.length === 1 &&
+  byId["collection-switch"].children[0].dataset.collection === "tp",
+  "TP collection switcher shows only the Heart Pieces tab");
 
 assert(document.title.includes("Twilight Princess"), "title updates after switching game");
 assert(cards().length === 45, "TP grid renders 45 cards");
 assert(byId["heart-row"].children.length === 45, "TP heart row renders 45 mini-hearts");
+assert(byId["heart-row"].style.gridTemplateColumns === "repeat(9, auto)",
+  "TP heart row lays out in 9 even columns (45 divides evenly)");
 assert(byId["stats-total"].textContent === "/ 45", "TP stats total reads / 45");
 assert(byId["world-filter"].hidden === true, "world filter hidden for TP");
 assert(byId["about-maps"].hidden === true && byId["about-maps"].children.length === 0,
@@ -307,11 +336,95 @@ assert(byId["count-collected"].textContent === "1", "TP re-seeded with 1 piece f
 
 // A leftover legacy single-game key should be migrated away on load.
 store["zelda-tracker-collected"] = "[3, 7]";
+// Model a real page reload: the browser recreates every element, so drop the
+// previous app instance's listeners and its generated markup before loading
+// the app again — otherwise stale handlers and switcher buttons linger and
+// two app instances end up fighting over the same elements.
+ids.forEach((id) => { byId[id].handlers = {}; });
+worldBtns.forEach((el) => { el.handlers = {}; });
+statusBtns.forEach((el) => { el.handlers = {}; });
+byId["game-switch"].children = [];
+byId["collection-switch"].children = [];
 loadApp();
 assert(store["zelda-tracker-collected"] === undefined, "legacy storage key removed on load");
 assert(store["zelda-tracker-game"] === "tp", "reload restores last selected game");
 assert(cards().length === 45, "reload renders TP grid");
 assert(byId["count-collected"].textContent === "1", "reload reads persisted TP progress");
+
+/* ------------------------------------------------------------------ *
+  * Switch to A Link to the Past — Upgrades                            *
+  * ------------------------------------------------------------------ */
+
+const UPGRADES_KEY = "zelda-tracker-collected:alttp-upgrades";
+// The reload restored TP; pick ALttP in the game row, then the Upgrades tab.
+const gameBtns = byId["game-switch"].children;
+assert(gameBtns.length === 2, "game row still offers both games after reload");
+gameBtns[0].click(); // A Link to the Past
+const upgBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "alttp-upgrades");
+assert(upgBtn !== undefined, "collection switcher includes the upgrades tab");
+upgBtn.click();
+
+assert(document.title.includes("Upgrades"), "title updates for the upgrades game");
+assert(cards().length === 18, "upgrades grid renders 18 cards");
+assert(byId["heart-row"].hidden === true, "heart-row tracker hidden for upgrades");
+assert(byId["stats-total"].textContent === "/ 18", "upgrades stats total reads / 18");
+assert(byId["world-filter"].hidden === true, "world filter hidden for upgrades");
+assert(byId["stats-label"].textContent === "Upgrades", "stats label switches to Upgrades");
+assert(byId["result-count"].textContent.includes("upgrades"), "result count says upgrades");
+assert(byId["about-maps"].hidden === true && byId["about-maps"].children.length === 0,
+  "upgrades list has no overview maps");
+assert(store["zelda-tracker-game"] === "alttp-upgrades", "upgrades game persisted to localStorage");
+
+// 16 of the 18 upgrades carry an equipment-category tag; Bombs and the
+// Magic Meter are standalone sections with no category.
+assert(cards().filter((c) => c.querySelectorAll(".tag").length > 0).length === 16,
+  "16 upgrade cards carry a category tag");
+
+// Search within upgrades
+byId["search"].value = "sword";
+byId["search"].dispatch("input");
+const swordCount = cards().length;
+assert(swordCount >= 4 && swordCount < 18, `upgrades search "sword" narrows results (${swordCount} cards)`);
+byId["search"].value = "";
+byId["search"].dispatch("input");
+
+// Lightbox: upgrade name as location, sprite image, no conditions list
+cards()[0].click();
+assert(byId["lightbox-location"].textContent === "Arrow Capacity",
+  "upgrades lightbox shows the upgrade name");
+assert(byId["lightbox-img"].classList.contains("sprite"),
+  "upgrades lightbox image gets the sprite class");
+assert(byId["lightbox-conds"].hidden === true,
+  "upgrades lightbox hides the conditions list");
+assert(byId["lightbox-desc"].textContent.length > 50,
+  "upgrades lightbox shows a description");
+byId["lightbox-toggle"].click();
+assert(JSON.parse(store[UPGRADES_KEY]).includes(1),
+  "upgrades progress persisted under its own key");
+assert(JSON.parse(store[TP_KEY]).length === 1, "TP progress untouched by upgrades toggle");
+assert(JSON.parse(store[ALttp_KEY]).length === 0, "ALttP heart progress untouched by upgrades toggle");
+byId["lightbox-close"].click();
+
+// No heart-container math: a plain progress note instead
+assert(byId["stats-note"].textContent.includes("1 of 18 collected"),
+  "upgrades progress note is a plain count (no heart containers)");
+byId["btn-all"].click();
+assert(byId["stats-note"].textContent.includes("18 of 18 collected"),
+  "upgrades note at full progress");
+assert(byId["complete-banner"].hidden === false, "completion banner appears at 18/18 upgrades");
+assert(byId["complete-text"].textContent.includes("Upgrades"),
+  "completion banner uses the upgrades collection name");
+byId["btn-reset"].click();
+assert(byId["count-collected"].textContent === "0", "reset clears upgrades progress");
+
+// Switching back to the Heart Pieces tab restores the heart-row tracker
+const heartBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "alttp");
+assert(heartBtn !== undefined && heartBtn.textContent === "Heart Pieces",
+  "ALttP collection switcher still offers the Heart Pieces tab");
+heartBtn.click();
+assert(byId["heart-row"].hidden === false && byId["heart-row"].children.length === 24,
+  "heart-row tracker returns for the ALttP heart pieces tab");
+assert(cards().length === 24, "heart pieces tab renders 24 cards");
 
 if (failures) { console.error(`\n${failures} failure(s)`); process.exit(1); }
 console.log("\nAll DOM tests passed.");

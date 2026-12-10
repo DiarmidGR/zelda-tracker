@@ -10,6 +10,13 @@ desktop.ini
 *.swp
 *.swo
 
+# Agent / tooling (local config, caches, screenshots)
+.opencode/
+.impeccable/shots/
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/hook.pending.json
+
 # Python (scripts/extract_data.py)
 __pycache__/
 *.py[cod]

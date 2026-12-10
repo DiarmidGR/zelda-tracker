@@ -1,9 +1,13 @@
 /* Hyrule Heart Tracker — app logic.
  *
- * Multi-game tracker: renders the heart pieces for the selected game from
- * window.ZELDA_GAMES, wires up search / world / status filters, and persists
- * "collected" state per game in localStorage. Games without a light/dark
- * world dimension (e.g. Twilight Princess) simply hide the world filter.
+ * Multi-game tracker: renders the collectibles (heart pieces or upgrades)
+ * for the selected collection from window.ZELDA_GAMES, wires up search /
+ * world / status filters, and persists "collected" state per collection in
+ * localStorage. The switcher is two-tier: the first row picks a game, the
+ * second picks one of that game's collections (Heart Pieces / Upgrades).
+ * Games without a light/dark world dimension (e.g. Twilight Princess) simply
+ * hide the world filter; collections without heart containers (e.g. the
+ * Upgrades list) hide the heart-piece tracker and use a plain progress note.
  */
 (function () {
   "use strict";
@@ -18,11 +22,16 @@
    * ------------------------------------------------------------------ */
 
   var game = null;        // current game object
-  var PIECES = [];        // heart pieces of the current game
+  var PIECES = [];        // collectibles of the current game
   var pieceById = new Map(); // piece id -> piece, for the current game
   var hasWorld = false;   // does the current game have a light/dark dimension?
   var collected = new Set();
   var filters = { query: "", world: "all", status: "all" };
+  // Nouns for the current game's collectibles ("heart pieces" vs "upgrades");
+  // refreshed from game.labels in switchGame().
+  var LBL = { item: "heart piece", itemPlural: "heart pieces", collection: "Pieces of Heart" };
+
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
   function storeKey(g) { return STORE_PREFIX + g.id; }
 
@@ -71,10 +80,12 @@
   var $ = function (id) { return document.getElementById(id); };
 
   var elGameSwitch = $("game-switch");
+  var elCollectionSwitch = $("collection-switch");
   var elSubtitle = $("game-subtitle");
   var elHeartRow = $("heart-row");
   var elCount = $("count-collected");
   var elStatsTotal = $("stats-total");
+  var elStatsLabel = $("stats-label");
   var elProgressBar = $("progress-bar");
   var elProgressFill = $("progress-fill");
   var elStatsNote = $("stats-note");
@@ -105,6 +116,7 @@
 
   var lightboxPiece = null;
   var gameButtons = [];
+  var collectionButtons = [];
   var worldButtons = [];
   var statusButtons = [];
 
@@ -119,6 +131,10 @@
     return count + " " + noun + (count === 1 ? "" : "s");
   }
 
+  function pct(count, total) {
+    return Math.round((count / total) * 100);
+  }
+
   // Light/dark world tag; shared by the card and lightbox renderers.
   // Returns null for games without a world dimension.
   function worldTag(piece) {
@@ -129,9 +145,28 @@
     return span;
   }
 
-  // Heart row: one little heart per piece, filled as you collect.
+  // Equipment-category tag (Arrows, Swords, Mails…); only upgrade-style
+  // pieces carry one. Returns null otherwise.
+  function categoryTag(piece) {
+    if (!piece.category) return null;
+    var span = document.createElement("span");
+    span.className = "tag category";
+    span.textContent = piece.category;
+    return span;
+  }
+
+  // Heart row: one little heart per piece, filled as you collect. The column
+  // count is chosen to divide the piece count evenly (fewest rows first,
+  // capped at 12 so the row stays inside the stats panel), so every row comes
+  // out full and the tracker reads as a deliberate heart grid rather than a
+  // ragged wrap. If nothing divides evenly, 12 columns is a sane fallback.
   function buildHeartRow() {
     elHeartRow.textContent = "";
+    var cols = 12;
+    for (var c = 12; c >= 4; c--) {
+      if (PIECES.length % c === 0) { cols = c; break; }
+    }
+    elHeartRow.style.gridTemplateColumns = "repeat(" + cols + ", auto)";
     for (var i = 0; i < PIECES.length; i++) {
       var span = document.createElement("span");
       span.className = "mini-heart";
@@ -143,7 +178,7 @@
 
   // Accessible label for the quick-toggle heart button on a card.
   function heartLabel(piece, isCollected) {
-    return "Heart piece " + piece.id + " (" + piece.location + "): " +
+    return cap(LBL.item) + " " + piece.id + " (" + piece.location + "): " +
       (isCollected
         ? "collected — activate to mark as not collected"
         : "not collected — activate to mark as collected");
@@ -156,7 +191,7 @@
     var isCollected = collected.has(piece.id);
     card.classList.toggle("collected", isCollected);
     card.setAttribute("aria-label",
-      "Heart piece " + piece.id + ": " + piece.location +
+      cap(LBL.item) + " " + piece.id + ": " + piece.location +
       (isCollected ? " (collected)" : " (not collected)") +
       ". Press Enter for details.");
 
@@ -186,8 +221,15 @@
     thumbWrap.className = "card-thumb";
     var img = document.createElement("img");
     img.src = piece.image;
-    img.alt = "Heart piece " + piece.id + " thumbnail";
+    img.alt = cap(LBL.item) + " " + piece.id + " thumbnail";
     img.loading = "lazy";
+    // Intrinsic dimensions so the browser reserves the image's box up front —
+    // the grid does not shift as thumbnails load.
+    if (piece.imageWidth && piece.imageHeight) {
+      img.setAttribute("width", String(piece.imageWidth));
+      img.setAttribute("height", String(piece.imageHeight));
+    }
+    if (piece.sprite) thumbWrap.classList.add("sprite");
     thumbWrap.appendChild(img);
 
     // Quick-toggle heart in the corner: marks the piece collected without
@@ -216,6 +258,8 @@
 
     var tag = worldTag(piece);
     if (tag) head.appendChild(tag);
+    var catTag = categoryTag(piece);
+    if (catTag) head.appendChild(catTag);
 
     var loc = document.createElement("p");
     loc.className = "card-loc";
@@ -224,6 +268,7 @@
     var conds = document.createElement("p");
     conds.className = "card-cond";
     conds.textContent = piece.conditionText;
+    if (!piece.conditionText) conds.hidden = true;
 
     body.appendChild(head);
     body.appendChild(loc);
@@ -258,6 +303,7 @@
       var haystack = (
         piece.location + " " +
         piece.conditionText + " " +
+        (piece.category || "") + " " +
         (piece.description || "") + " " +
         (piece.world || "")
       ).toLowerCase();
@@ -280,14 +326,23 @@
 
     elGrid.appendChild(frag);
     elNoResults.hidden = visible !== 0;
+    elNoResults.textContent = "No " + LBL.itemPlural + " match your filters.";
     elResultCount.textContent = visible === PIECES.length
-      ? "Showing all " + PIECES.length + " heart pieces"
-      : "Showing " + visible + " of " + PIECES.length + " heart pieces";
+      ? "Showing all " + PIECES.length + " " + LBL.itemPlural
+      : "Showing " + visible + " of " + PIECES.length + " " + LBL.itemPlural;
   }
 
   // Pure description of progress: full heart containers plus leftover pieces.
   // Twilight Princess needs 5 pieces per container; most games need 4.
+  // Games with no container math (piecesPerContainer null, e.g. the Upgrades
+  // list) get a simple "X of Y collected" note instead.
   function containerNote(count, total, per) {
+    if (!per) {
+      if (count === 0) return "Nothing collected yet \u2014 get going!";
+      return count + " of " + total + " collected \u2014 " + pct(count, total) +
+        "% done" + (count === total ? ". You are a hero!" : ".");
+    }
+
     var containers = Math.floor(count / per);
     var leftover = count % per;
 
@@ -317,14 +372,17 @@
     elProgressFill.style.width = pct + "%";
     elProgressBar.setAttribute("aria-valuenow", String(count));
     elProgressBar.setAttribute("aria-valuetext",
-      count + " of " + total + " heart pieces collected (" + pct + "%)");
+      count + " of " + total + " " + LBL.itemPlural + " collected (" + pct + "%)");
 
     var hearts = elHeartRow.children;
     for (var i = 0; i < hearts.length; i++) {
       hearts[i].classList.toggle("full", i < count);
     }
 
-    elStatsNote.textContent = containerNote(count, total, game.piecesPerContainer || 4);
+    elStatsLabel.textContent = LBL.collection;
+    // null piecesPerContainer (upgrade-style collections) means "no heart
+    // container math" — containerNote renders a plain count for that.
+    elStatsNote.textContent = containerNote(count, total, game.piecesPerContainer);
     elBanner.hidden = count !== total;
   }
 
@@ -348,13 +406,22 @@
     lightboxPiece = piece;
 
     elLbImg.src = piece.image;
-    elLbImg.alt = "Heart piece " + piece.id + " thumbnail";
+    elLbImg.alt = cap(LBL.item) + " " + piece.id + " thumbnail";
+    elLbImg.classList.toggle("sprite", !!piece.sprite);
+    // Same intrinsic-size reservation as the cards, so opening the lightbox
+    // does not reflow while the image decodes.
+    if (piece.imageWidth && piece.imageHeight) {
+      elLbImg.setAttribute("width", String(piece.imageWidth));
+      elLbImg.setAttribute("height", String(piece.imageHeight));
+    }
     elLbNum.textContent = "#" + String(piece.id).padStart(2, "0") + " of " + PIECES.length;
     elLbLocation.textContent = piece.location;
 
     elLbTags.textContent = "";
     var tag = worldTag(piece);
     if (tag) elLbTags.appendChild(tag);
+    var catTag = categoryTag(piece);
+    if (catTag) elLbTags.appendChild(catTag);
 
     if (piece.locationUrl) {
       var link = document.createElement("a");
@@ -367,12 +434,23 @@
     }
 
     elLbConds.textContent = "";
-    (piece.conditions && piece.conditions.length ? piece.conditions : [piece.conditionText || "None"])
-      .forEach(function (cond) {
+    // Upgrade-style pieces have no conditions list — hide the section entirely
+    // instead of claiming "None".
+    if (piece.conditions && piece.conditions.length) {
+      piece.conditions.forEach(function (cond) {
         var li = document.createElement("li");
         li.textContent = cond;
         elLbConds.appendChild(li);
       });
+      elLbConds.hidden = false;
+    } else if (piece.conditionText) {
+      var li = document.createElement("li");
+      li.textContent = piece.conditionText;
+      elLbConds.appendChild(li);
+      elLbConds.hidden = false;
+    } else {
+      elLbConds.hidden = true;
+    }
     elLbDesc.textContent = piece.description || "";
     elLbDesc.hidden = !piece.description;
 
@@ -401,24 +479,58 @@
   });
 
   /* ------------------------------------------------------------------ *
-   * Game switching                                                     *
+   * Game / collection switching                                       *
    * ------------------------------------------------------------------ */
 
+  // First switcher row: one button per game group, in first-appearance
+  // order. Clicking a game selects its first collection.
   function buildGameSwitch() {
+    var groups = [];
     GAMES.forEach(function (g) {
+      if (!groups.some(function (x) { return x.id === g.gameId; })) {
+        groups.push({ id: g.gameId, title: g.gameTitle });
+      }
+    });
+    groups.forEach(function (grp) {
       var b = document.createElement("button");
       b.type = "button";
-      b.textContent = g.title;
-      b.dataset.game = g.id;
-      b.addEventListener("click", function () { switchGame(g.id); });
+      b.textContent = grp.title;
+      b.dataset.game = grp.id;
+      b.addEventListener("click", function () {
+        var first = GAMES.find(function (g) { return g.gameId === grp.id; });
+        if (first) switchGame(first.id);
+      });
       elGameSwitch.appendChild(b);
       gameButtons.push(b);
     });
   }
 
+  // Second switcher row: the collections belonging to the current game
+  // group. Rebuilt on every switch because its contents depend on the
+  // selected game.
+  function buildCollectionSwitch(current) {
+    elCollectionSwitch.textContent = "";
+    collectionButtons = [];
+    GAMES.forEach(function (g) {
+      if (g.gameId !== current.gameId) return;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = g.labels ? g.labels.collection : g.title;
+      b.dataset.collection = g.id;
+      b.addEventListener("click", function () { switchGame(g.id); });
+      elCollectionSwitch.appendChild(b);
+      collectionButtons.push(b);
+    });
+  }
+
   function syncGameSwitch() {
     gameButtons.forEach(function (b) {
-      var active = b.dataset.game === game.id;
+      var active = b.dataset.game === game.gameId;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    collectionButtons.forEach(function (b) {
+      var active = b.dataset.collection === game.id;
       b.classList.toggle("active", active);
       b.setAttribute("aria-pressed", String(active));
     });
@@ -428,15 +540,19 @@
   function applyGameChrome() {
     var total = PIECES.length;
 
-    document.title = "Pieces of Heart \u2014 " + game.title + " Tracker";
+    document.title = game.title + " Tracker";
     elSubtitle.textContent = game.title + " \u2014 collectible tracker";
     elStatsTotal.textContent = "/ " + total;
     elProgressBar.setAttribute("aria-valuemax", String(total));
-    elBtnAll.setAttribute("title", "Mark all " + total + " pieces as collected");
+    elBtnAll.setAttribute("title", "Mark all " + total + " " + LBL.itemPlural + " as collected");
     elCompleteText.textContent =
-      "All " + total + " Pieces of Heart collected \u2014 every last one is yours!";
+      "All " + total + " " + LBL.collection + " collected \u2014 every last one is yours!";
     elIntro.textContent = game.intro;
     elWorldFilter.hidden = !hasWorld;
+    // The mini heart tracker is only meaningful for heart-piece collections.
+    elHeartRow.hidden = !game.heartRow;
+    elGrid.setAttribute("aria-label", LBL.collection);
+    elSearch.setAttribute("aria-label", "Search " + LBL.itemPlural);
 
     elAboutMaps.textContent = "";
     game.maps.forEach(function (m) {
@@ -481,6 +597,7 @@
     PIECES = game.heartPieces;
     pieceById = new Map(PIECES.map(function (p) { return [p.id, p]; }));
     hasWorld = PIECES.some(function (p) { return !!p.world; });
+    LBL = game.labels || { item: "heart piece", itemPlural: "heart pieces", collection: "Pieces of Heart" };
 
     try { localStorage.setItem(GAME_STORE_KEY, game.id); } catch (e) { /* ignore */ }
 
@@ -488,6 +605,7 @@
     filters = { query: "", world: "all", status: "all" };
     elSearch.value = "";
 
+    buildCollectionSwitch(game);
     syncGameSwitch();
     syncFilterButtons();
     applyGameChrome();
@@ -530,7 +648,7 @@
 
   $("btn-reset").addEventListener("click", function () {
     if (!window.confirm("Clear all progress for " + game.title +
-        "? Every heart piece will be marked as not collected.")) return;
+        "? Every " + LBL.item + " will be marked as not collected.")) return;
     collected.clear();
     saveCollected();
     renderStats();

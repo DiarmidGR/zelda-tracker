@@ -27,17 +27,37 @@ new Function("window", fs.readFileSync(path.join(root, "assets/js/data.js"), "ut
 const games = window.ZELDA_GAMES;
 if (!Array.isArray(games) || games.length < 2) fail("window.ZELDA_GAMES missing or malformed");
 
-const expectedCounts = { alttp: 24, tp: 45 };
+const expectedCounts = { alttp: 24, tp: 45, "alttp-upgrades": 18 };
 const gameIds = new Set();
+const groupTitles = new Map();
 
 for (const g of games || []) {
   if (gameIds.has(g.id)) fail(`duplicate game id "${g.id}"`);
   gameIds.add(g.id);
 
-  for (const f of ["id", "title", "source", "retrieved", "intro", "creditNote", "piecesPerContainer", "maps", "heartPieces"]) {
+  for (const f of ["id", "title", "source", "retrieved", "intro", "creditNote", "piecesPerContainer",
+    "heartRow", "gameId", "gameTitle", "labels", "maps", "heartPieces"]) {
     if (!(f in g)) fail(`game ${g.id}: missing field "${f}"`);
   }
-  const expectedPer = { alttp: 4, tp: 5 };
+  const expectedGameId = { alttp: "alttp", tp: "tp", "alttp-upgrades": "alttp" };
+  if (expectedGameId[g.id] !== undefined && g.gameId !== expectedGameId[g.id]) {
+    fail(`game ${g.id}: expected game group "${expectedGameId[g.id]}", got "${g.gameId}"`);
+  }
+  const expectedHeartRow = { alttp: true, tp: true, "alttp-upgrades": false };
+  if (expectedHeartRow[g.id] !== undefined && g.heartRow !== expectedHeartRow[g.id]) {
+    fail(`game ${g.id}: expected heartRow ${expectedHeartRow[g.id]}, got ${g.heartRow}`);
+  }
+  const prevTitle = groupTitles.get(g.gameId);
+  if (prevTitle && prevTitle !== g.gameTitle) {
+    fail(`game group "${g.gameId}" has inconsistent titles (${prevTitle} vs ${g.gameTitle})`);
+  }
+  groupTitles.set(g.gameId, g.gameTitle);
+  for (const f of ["item", "itemPlural", "collection"]) {
+    if (!g.labels || !(f in g.labels) || !g.labels[f]) {
+      fail(`game ${g.id}: missing label "${f}"`);
+    }
+  }
+  const expectedPer = { alttp: 4, tp: 5, "alttp-upgrades": null };
   if (expectedPer[g.id] !== undefined && g.piecesPerContainer !== expectedPer[g.id]) {
     fail(`game ${g.id}: expected ${expectedPer[g.id]} pieces per container, got ${g.piecesPerContainer}`);
   }
@@ -49,11 +69,14 @@ for (const g of games || []) {
 
   const seenIds = new Set();
   for (const p of g.heartPieces) {
-    for (const f of ["id", "image", "location", "conditions", "conditionText", "world", "description"]) {
+    for (const f of ["id", "image", "location", "conditions", "conditionText", "world", "category", "description"]) {
       if (!(f in p)) fail(`${g.id} piece ${p.id}: missing field "${f}"`);
     }
     if (p.world !== null && !["light", "dark"].includes(p.world)) {
       fail(`${g.id} piece ${p.id}: bad world "${p.world}"`);
+    }
+    if (p.category !== null && typeof p.category !== "string") {
+      fail(`${g.id} piece ${p.id}: bad category ${JSON.stringify(p.category)}`);
     }
     if (seenIds.has(p.id)) fail(`${g.id}: duplicate piece id ${p.id}`);
     seenIds.add(p.id);

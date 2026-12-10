@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pieces of Heart — Zelda Collectible Tracker</title>
-<meta name="description" content="Track your collection of Pieces of Heart across The Legend of Zelda games, including A Link to the Past and Twilight Princess.">
+<meta name="description" content="Track your collection of Pieces of Heart and equipment upgrades across The Legend of Zelda games, including A Link to the Past and Twilight Princess.">
+<meta name="theme-color" content="#0b1626">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cpath fill='%23e04a5e' d='M16 28.4 4.4 16.8C2.9 15.3 2 13.2 2 11 2 6.9 5.1 3.6 9 3.6c2.2 0 4.2 1.1 5.5 2.8l1.5 2 1.5-2c1.3-1.7 3.3-2.8 5.5-2.8 3.9 0 7 3.3 7 7.4 0 2.2-.9 4.3-2.4 5.8Z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -12,18 +13,22 @@
 
 <header class="site-header">
   <div class="wrap">
-    <p class="eyebrow">The Legend of Zelda</p>
     <h1>Pieces of <span class="gold">Heart</span></h1>
     <p class="subtitle" id="game-subtitle">Collectible tracker</p>
 
-    <div class="segmented game-switch" id="game-switch" role="group" aria-label="Choose a game"></div>
+    <div class="switch-line">
+      <div class="segmented game-switch" id="game-switch" role="group" aria-label="Choose a game"></div>
+    </div>
+    <div class="switch-line">
+      <div class="segmented collection-switch" id="collection-switch" role="group" aria-label="Choose a collection"></div>
+    </div>
 
     <div class="stats panel">
       <div class="stats-hearts" id="heart-row" aria-label="Heart containers earned"></div>
       <div class="stats-meta">
         <div class="stats-count">
           <span id="count-collected">0</span><span class="stats-total" id="stats-total">/ 0</span>
-          <span class="stats-label">Pieces of Heart</span>
+          <span class="stats-label" id="stats-label">Pieces of Heart</span>
         </div>
         <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" id="progress-bar">
           <div class="progress-fill" id="progress-fill"></div>
@@ -91,8 +96,12 @@
 
 <dialog id="lightbox" class="lightbox">
   <div class="lightbox-inner">
-    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
-    <img id="lightbox-img" src="" alt="">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">
+      <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+    </button>
+    <!-- No src until the lightbox opens: an empty src would resolve to the
+         page URL and fire a failed image request on every load. -->
+    <img id="lightbox-img" alt="">
     <div class="lightbox-body">
       <p class="lightbox-num" id="lightbox-num"></p>
       <h2 id="lightbox-location"></h2>
