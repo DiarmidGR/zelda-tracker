@@ -1,0 +1,5 @@
+var DISQUSWIDGETS;
+
+if (typeof DISQUSWIDGETS != 'undefined') {
+    DISQUSWIDGETS.displayCount({"text":{"and":"and","comments":{"zero":"0 Comments &#187;","multiple":"{num} Comments &#187;","one":"1 Comment &#187;"}},"counts":[{"id":"242115 https:\/\/www.zeldadungeon.net\/?p=242115","comments":10},{"id":"242143 https:\/\/www.zeldadungeon.net\/?p=242143","comments":12},{"id":"242127 https:\/\/www.zeldadungeon.net\/?p=242127","comments":25},{"id":"242151 https:\/\/www.zeldadungeon.net\/?p=242151","comments":0},{"id":"242135 https:\/\/www.zeldadungeon.net\/?p=242135","comments":5},{"id":"242052 https:\/\/www.zeldadungeon.net\/?p=242052","comments":14},{"id":"242177 https:\/\/www.zeldadungeon.net\/?p=242177","comments":0},{"id":"242141 https:\/\/www.zeldadungeon.net\/?p=242141","comments":17},{"id":"242205 https:\/\/www.zeldadungeon.net\/?p=242205","comments":12},{"id":"242124 https:\/\/www.zeldadungeon.net\/?p=242124","comments":2}]});
+}
