@@ -3,6 +3,7 @@ window.ZELDA_GAMES = [
   {
     "id": "alttp",
     "title": "A Link to the Past",
+    "titleLogo": "assets/titles/alttp.webp",
     "piecesPerContainer": 4,
     "heartRow": true,
     "gameId": "alttp",
@@ -386,6 +387,7 @@ window.ZELDA_GAMES = [
   {
     "id": "tp",
     "title": "Twilight Princess",
+    "titleLogo": "assets/titles/tp.webp",
     "piecesPerContainer": 5,
     "heartRow": true,
     "gameId": "tp",
@@ -1087,6 +1089,7 @@ window.ZELDA_GAMES = [
   {
     "id": "alttp-upgrades",
     "title": "A Link to the Past — Upgrades",
+    "titleLogo": "assets/titles/alttp.webp",
     "piecesPerContainer": null,
     "heartRow": false,
     "gameId": "alttp",

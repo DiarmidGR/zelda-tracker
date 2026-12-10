@@ -102,7 +102,7 @@ class El {
 }
 
 const ids = [
-  "game-switch", "collection-switch", "game-subtitle", "heart-row", "count-collected",
+  "site-header", "game-switch", "collection-switch", "game-subtitle", "game-logo", "heart-row", "count-collected",
   "stats-total",
   "stats-label", "progress-bar", "progress-fill", "stats-note", "search",
   "world-filter", "result-count", "complete-banner", "complete-text", "grid",
@@ -173,6 +173,13 @@ const ALttp_KEY = "zelda-tracker-collected:alttp";
 const TP_KEY = "zelda-tracker-collected:tp";
 
 assert(document.title.includes("A Link to the Past"), "document title names the default game");
+// Header logo: ALttP artwork is the centrepiece, subtitle simplifies to match
+const logo = byId["game-logo"];
+assert(logo.getAttribute("src") === "assets/titles/alttp.webp", "header logo shows ALttP artwork");
+assert(logo.hidden === false && logo.alt === "A Link to the Past", "header logo visible and labelled for ALttP");
+assert(logo.classList.contains("in"), "header logo plays its entrance animation");
+assert(byId["site-header"].classList.contains("has-logo"), "header gets has-logo class for games with artwork");
+assert(byId["game-subtitle"].textContent === "Collectible tracker", "subtitle simplifies when artwork is shown");
 assert(byId["heart-row"].children.length === 24, "heart row renders 24 mini-hearts");
 assert(byId["heart-row"].hidden === false, "heart row visible for a heart-piece collection");
 assert(byId["heart-row"].style.gridTemplateColumns === "repeat(12, auto)",
@@ -278,6 +285,7 @@ assert(byId["collection-switch"].children.length === 1 &&
   "TP collection switcher shows only the Heart Pieces tab");
 
 assert(document.title.includes("Twilight Princess"), "title updates after switching game");
+assert(logo.getAttribute("src") === "assets/titles/tp.webp", "header logo switches to TP artwork");
 assert(cards().length === 45, "TP grid renders 45 cards");
 assert(byId["heart-row"].children.length === 45, "TP heart row renders 45 mini-hearts");
 assert(byId["heart-row"].style.gridTemplateColumns === "repeat(9, auto)",
@@ -360,6 +368,7 @@ assert(upgBtn !== undefined, "collection switcher includes the upgrades tab");
 upgBtn.click();
 
 assert(document.title.includes("Upgrades"), "title updates for the upgrades game");
+assert(logo.getAttribute("src") === "assets/titles/alttp.webp", "header logo keeps ALttP artwork for its Upgrades tab");
 assert(cards().length === 18, "upgrades grid renders 18 cards");
 assert(byId["heart-row"].hidden === true, "heart-row tracker hidden for upgrades");
 assert(byId["stats-total"].textContent === "/ 18", "upgrades stats total reads / 18");

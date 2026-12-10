@@ -41,6 +41,8 @@ GAMES = [
         "html_glob": "A Link to the Past Heart Pieces*.html",
         "parser": "gallery",
         "title": "A Link to the Past",
+        # Title artwork shown in the header while this game is selected.
+        "title_logo": "assets/titles/alttp.webp",
         # Wiki source page; used to build per-piece location links.
         "source": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Heart_Pieces",
         "pieces_per_container": 4,
@@ -89,6 +91,7 @@ GAMES = [
         "html_glob": "Twilight Princess*.html",
         "parser": "gallery",
         "title": "Twilight Princess",
+        "title_logo": "assets/titles/tp.webp",
         "source": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Heart_Pieces",
         "pieces_per_container": 5,
         "heart_row": True,
@@ -108,6 +111,9 @@ GAMES = [
         "html_glob": "A Link to the Past Upgrades*.html",
         "parser": "sections",
         "title": "A Link to the Past — Upgrades",
+        # Same game as the heart-pieces collection, so the header keeps the
+        # same title artwork when switching between its collections.
+        "title_logo": "assets/titles/alttp.webp",
         "source": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades",
         # Upgrades are not grouped into heart containers, so there is no
         # pieces-per-container math for this collection.
@@ -386,9 +392,14 @@ def extract_game(cfg: dict) -> dict:
     if not pieces:
         sys.exit(f"{cfg['id']}: extracted 0 pieces — parser needs updating?")
 
+    logo = cfg.get("title_logo")
+    if logo and not (ROOT / logo).exists():
+        sys.exit(f"{cfg['id']}: title logo missing on disk: {logo}")
+
     return {
         "id": cfg["id"],
         "title": cfg["title"],
+        "titleLogo": logo,
         "piecesPerContainer": cfg["pieces_per_container"],
         "heartRow": cfg["heart_row"],
         "gameId": cfg["game_id"],

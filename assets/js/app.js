@@ -82,6 +82,8 @@
   var elGameSwitch = $("game-switch");
   var elCollectionSwitch = $("collection-switch");
   var elSubtitle = $("game-subtitle");
+  var elLogo = $("game-logo");
+  var elHeader = $("site-header");
   var elHeartRow = $("heart-row");
   var elCount = $("count-collected");
   var elStatsTotal = $("stats-total");
@@ -535,9 +537,29 @@
     var total = PIECES.length;
 
     document.title = game.title + " Tracker";
-    // Subtitle names the game, not the collection, so switching between
-    // a game's Heart Pieces and Upgrades tabs keeps it stable.
-    elSubtitle.textContent = game.gameTitle + " \u2014 collectible tracker";
+
+    // Header identity: the game's title artwork is the centrepiece when one
+    // exists (the active switcher tab already names the game, so the subtitle
+    // only needs to say what this page is). Without artwork the subtitle
+    // carries the game name instead, keeping the header informative.
+    // `has-logo` lets CSS lay the artwork out beside the text on wide screens.
+    elHeader.classList.toggle("has-logo", !!game.titleLogo);
+    if (game.titleLogo) {
+      if (elLogo.getAttribute("src") !== game.titleLogo) {
+        elLogo.setAttribute("src", game.titleLogo);
+      }
+      elLogo.alt = game.gameTitle;
+      elLogo.hidden = false;
+      // Replay the entrance fade each time the game changes.
+      elLogo.classList.remove("in");
+      void elLogo.offsetWidth;
+      elLogo.classList.add("in");
+      elSubtitle.textContent = "Collectible tracker";
+    } else {
+      elLogo.hidden = true;
+      elLogo.classList.remove("in");
+      elSubtitle.textContent = game.gameTitle + " \u2014 collectible tracker";
+    }
     elStatsTotal.textContent = "/ " + total;
     elProgressBar.setAttribute("aria-valuemax", String(total));
     elBtnAll.setAttribute("title", "Mark all " + total + " " + LBL.itemPlural + " as collected");

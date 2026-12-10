@@ -12,6 +12,7 @@ desktop.ini
 
 # Agent / tooling (local config, caches, screenshots)
 .opencode/
+.playwright-mcp/
 .impeccable/shots/
 .impeccable/config.local.json
 .impeccable/hook.cache.json

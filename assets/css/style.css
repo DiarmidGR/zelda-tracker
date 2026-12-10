@@ -127,6 +127,14 @@ body::after {
   text-align: center;
 }
 
+/* Stacked by default (narrow screens); on wide screens the artwork moves
+ * beside the identity text so the header stays a single compact row. */
+.site-header .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .site-header h1 {
   margin: 0.3rem 0 0;
   font-family: Georgia, "Times New Roman", serif;
@@ -147,6 +155,68 @@ body::after {
   margin: 0.35rem 0 0;
   color: var(--text-dim);
   font-size: 1.05rem;
+}
+
+/* Title artwork for the selected game — the header centrepiece whenever the
+ * game has a logo. Games without artwork keep the text-only header. */
+.game-logo {
+  display: block;
+  margin: 0.75rem auto 0;
+  max-width: min(420px, 82%);
+  max-height: 140px;
+  width: auto;
+  height: auto;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.55));
+}
+
+.game-logo[hidden] {
+  display: none;
+}
+
+/* Entrance fade, replayed on each game switch by toggling the class.
+ * `both` fill keeps it invisible until the animation starts and visible
+ * afterwards; reduced-motion users get an instant swap. */
+.game-logo.in {
+  animation: logo-in 650ms ease-out both;
+}
+
+@keyframes logo-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Wide screens with artwork: logo and identity text sit side by side as a
+ * compact centred row. The logo occupies a fixed 220×150 box (artwork is
+ * letterboxed inside it with object-fit), so swapping to a wider or narrower
+ * logo never reflows the row — the text to the right of the icon stays put
+ * between game changes. */
+@media (min-width: 700px) {
+  .site-header.has-logo .wrap {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 2.25rem;
+  }
+
+  .site-header.has-logo .game-logo {
+    margin: 0;
+    width: 220px;
+    height: 150px;
+    max-width: none;
+    max-height: 150px;
+    object-fit: contain;
+  }
+
+  .site-header.has-logo .header-text,
+  .site-header.has-logo .switch-line {
+    text-align: left;
+  }
 }
 
 .game-switch {
