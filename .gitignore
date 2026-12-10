@@ -17,6 +17,7 @@ desktop.ini
 .impeccable/config.local.json
 .impeccable/hook.cache.json
 .impeccable/hook.pending.json
+.impeccable/decision-payload.json
 
 # Python (scripts/extract_data.py)
 __pycache__/
