@@ -484,13 +484,24 @@
     var groups = [];
     GAMES.forEach(function (g) {
       if (!groups.some(function (x) { return x.id === g.gameId; })) {
-        groups.push({ id: g.gameId, title: g.gameTitle });
+        groups.push({ id: g.gameId, title: g.gameTitle, icon: g.navIcon || null });
       }
     });
     groups.forEach(function (grp) {
       var b = document.createElement("button");
       b.type = "button";
-      b.textContent = grp.title;
+      // Game emblem to the left of the name, cropped from the game-nav
+      // icons on the Zelda Dungeon homepage. Decorative: the button text
+      // already names the game, so the icon carries no alt text. The CSS
+      // gives it a fixed box, so the layout never shifts while it loads.
+      if (grp.icon) {
+        var icon = document.createElement("img");
+        icon.className = "game-icon";
+        icon.setAttribute("src", grp.icon);
+        icon.setAttribute("alt", "");
+        b.appendChild(icon);
+      }
+      b.appendChild(document.createTextNode(grp.title));
       b.dataset.game = grp.id;
       b.addEventListener("click", function () {
         var first = GAMES.find(function (g) { return g.gameId === grp.id; });

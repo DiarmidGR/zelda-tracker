@@ -30,6 +30,7 @@ if (!Array.isArray(games) || games.length < 2) fail("window.ZELDA_GAMES missing 
 const expectedCounts = { alttp: 24, tp: 45, "alttp-upgrades": 18 };
 const gameIds = new Set();
 const groupTitles = new Map();
+const groupIcons = new Map();
 
 for (const g of games || []) {
   if (gameIds.has(g.id)) fail(`duplicate game id "${g.id}"`);
@@ -52,6 +53,16 @@ for (const g of games || []) {
     fail(`game group "${g.gameId}" has inconsistent titles (${prevTitle} vs ${g.gameTitle})`);
   }
   groupTitles.set(g.gameId, g.gameTitle);
+  // Optional per-game emblem for the switcher tab; must be consistent
+  // across a game's collections and present on disk when declared.
+  const prevIcon = groupIcons.get(g.gameId);
+  if (prevIcon !== undefined && prevIcon !== (g.navIcon || null)) {
+    fail(`game group "${g.gameId}" has inconsistent nav icons (${prevIcon} vs ${g.navIcon || null})`);
+  }
+  groupIcons.set(g.gameId, g.navIcon || null);
+  if (g.navIcon && !fs.existsSync(path.join(root, g.navIcon))) {
+    fail(`game ${g.id}: nav icon missing on disk: ${g.navIcon}`);
+  }
   for (const f of ["item", "itemPlural", "collection"]) {
     if (!g.labels || !(f in g.labels) || !g.labels[f]) {
       fail(`game ${g.id}: missing label "${f}"`);

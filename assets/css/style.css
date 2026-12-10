@@ -224,8 +224,20 @@ body::after {
 }
 
 .game-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   padding: 0.55rem 1.1rem;
   font-size: 0.95rem;
+}
+
+/* Zelda Dungeon game-nav emblem beside the game name. Fixed square box so
+ * every tab keeps the same shape whether or not a game has artwork. */
+.game-switch .game-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex: none;
 }
 
 /* Each switcher row sits in its own centred line so the two tiers never

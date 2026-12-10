@@ -125,6 +125,7 @@ const statusBtns = ["all", "collected", "remaining"].map((s) => {
 const document = {
   title: "",
   createElement: (t) => new El(t),
+  createTextNode: (t) => { const n = new El("#text"); n._text = String(t); return n; },
   createDocumentFragment: () => { const f = new El("fragment"); f.tagName = "#FRAGMENT"; return f; },
   getElementById: (id) => byId[id] ?? null,
   querySelectorAll: (sel) => {
@@ -188,6 +189,12 @@ assert(byId["heart-row"].style.gridTemplateColumns === "repeat(12, auto)",
 // Two-tier switcher: 2 games, and ALttP offers Heart Pieces + Upgrades
 const gameButtons = byId["game-switch"].children;
 assert(gameButtons.length === 2, "game switcher renders one button per game (2)");
+assert(gameButtons[0].textContent === "A Link to the Past",
+  "ALttP game tab keeps its text label alongside the icon");
+assert(gameButtons[0].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/alttp.png",
+  "ALttP game tab shows its Zelda Dungeon nav icon");
+assert(gameButtons[1].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/tp.png",
+  "Twilight Princess game tab shows its Zelda Dungeon nav icon");
 const collectionButtons = byId["collection-switch"].children;
 assert(collectionButtons.length === 2, "ALttP collection switcher shows Heart Pieces + Upgrades");
 assert(collectionButtons[0].dataset.collection === "alttp" && collectionButtons[0].classList.contains("active"),
