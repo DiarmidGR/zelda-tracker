@@ -2,7 +2,7 @@
   "name": "zelda-tracker-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "Pieces of Heart backend — Express + MySQL API and static frontend serving",
+  "description": "Zelda Tracker backend — Express + MySQL API and static frontend serving",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",

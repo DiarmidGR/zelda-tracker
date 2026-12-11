@@ -1,4 +1,4 @@
-# Pieces of Heart — Zelda Collectible Tracker
+# Zelda Tracker
 
 A web app for tracking collectibles across The Legend of Zelda games —
 heart pieces for *A Link to the Past*, *Twilight Princess*, and *Ocarina of
@@ -35,28 +35,36 @@ works:
 
 ## Deploy
 
-Production runs as a Docker Compose stack — `compose.prod.yaml` at the repo
-root: the app image (Express serving the bundled frontend, built from the root
-`Dockerfile`) plus a bundled MySQL 8.4. It's meant to sit behind a reverse
-proxy on the host that terminates TLS and forwards to the app's loopback port.
+Production runs as a Docker Compose stack — `compose.prod.yaml` at the repo root:
+the app image (Express serving the bundled frontend) plus a bundled MySQL 8.4.
+The image is **built and pushed from the dev machine** to the self-hosted registry
+(`registry.local.diarmid.ca`), and the target VM only **pulls** it — the repo is
+never checked out on the VM and nothing is built there. NPM runs on a separate VM
+and forwards to the app over the Proxmox bridge.
 
-    cp .env.prod.example .env    # fill in DB_PASSWORD, DB_ROOT_PASSWORD, JWT_SECRET
-    docker compose -f compose.prod.yaml up -d --build
+**1. Build + push the image** (from the dev machine; one-time `docker login` and
+certificate trust — see the script header):
+
+    scripts/push_image.sh            # tags :latest and :<git-sha>, pushes both
+
+**2. Deploy in Portainer.** Create the stack from `compose.prod.yaml`, set the
+variables from `.env.prod.example` under the stack's environment, and deploy —
+Portainer pulls the image. To update later, run `scripts/push_image.sh` again and
+redeploy the stack (if a cached `:latest` is reused, pull first).
+
+**3. Migrate** (once on first run, and after schema changes):
+
     docker compose -f compose.prod.yaml run --rm app node backend/scripts/migrate.js
 
-The migrate command creates the `users` + `progress` tables (idempotent, safe
-to re-run after schema changes). The app binds to `127.0.0.1` only, so point
-your proxy at `http://127.0.0.1:3000` (or `$APP_PORT`) and let it handle HTTPS —
-`COOKIE_SECURE` is already `true`, so the session cookie is sent over TLS only.
+The migrate command creates the `users` + `progress` tables (idempotent, safe to
+re-run). The app binds to `0.0.0.0` by default so NPM on another VM can reach it —
+point the proxy at `http://<app-VM-IP>:3000` (or `$APP_PORT`) and let it handle
+HTTPS; `COOKIE_SECURE` is already `true`, so the session cookie is sent over TLS
+only. Set `APP_BIND_ADDRESS=127.0.0.1` if the proxy ever runs on the same VM.
 MySQL is not published; only the app reaches it, over the internal network. The
 optional phpMyAdmin UI (loopback-bound) comes via the `admin` profile:
 
     docker compose -f compose.prod.yaml --profile admin up -d   # http://127.0.0.1:8080
-
-In Portainer: create the stack from `compose.prod.yaml`, set the variables from
-`.env.prod.example` under the stack's environment, deploy, then run the migrate
-command once from the stack's container console. The header of `compose.prod.yaml`
-repeats these steps.
 
 ## Test
 

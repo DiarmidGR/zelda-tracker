@@ -1,4 +1,4 @@
--- Pieces of Heart backend schema. Applied by `npm run migrate`; every
+-- Zelda Tracker backend schema. Applied by `npm run migrate`; every
 -- statement is idempotent, so re-running the migration is safe.
 
 CREATE TABLE IF NOT EXISTS users (

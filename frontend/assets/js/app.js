@@ -1,4 +1,4 @@
-/* Hyrule Heart Tracker — app logic.
+/* Zelda Tracker — app logic.
  *
  * Multi-game tracker: renders the collectibles (heart pieces or upgrades)
  * for the selected collection from window.ZELDA_GAMES, wires up search /

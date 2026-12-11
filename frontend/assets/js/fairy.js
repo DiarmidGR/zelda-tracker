@@ -1,4 +1,4 @@
-/* Hyrule Heart Tracker — the cursor fairy.
+/* Zelda Tracker — the cursor fairy.
  *
  * A small winged light that keeps the mouse pointer company, ported from
  * triforceproject.com. It flies a step behind the pointer on a spring,

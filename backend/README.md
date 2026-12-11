@@ -1,4 +1,4 @@
-# Pieces of Heart — backend
+# Zelda Tracker — backend
 
 Express + MySQL API for the tracker, plus static serving of `../frontend`.
 Sessions are JWTs in an httpOnly cookie; passwords are bcrypt hashes. The

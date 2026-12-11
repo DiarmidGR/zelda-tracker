@@ -1,4 +1,4 @@
-/* Pieces of Heart — account corner.
+/* Zelda Tracker — account corner.
  *
  * Asks the backend who is signed in (GET /api/auth/me). The corner utility
  * ships labelled "Sign in" — the honest default for guests and for any

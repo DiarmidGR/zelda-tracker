@@ -4,7 +4,7 @@ const config = require("./config");
 const pool = require("./db");
 
 const server = app.listen(config.port, () => {
-  console.log(`Pieces of Heart backend listening on http://localhost:${config.port}`);
+  console.log(`Zelda Tracker backend listening on http://localhost:${config.port}`);
 });
 
 for (const signal of ["SIGINT", "SIGTERM"]) {

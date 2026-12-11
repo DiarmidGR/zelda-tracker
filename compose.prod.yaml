@@ -1,28 +1,35 @@
-# Pieces of Heart — production stack.
+# Zelda Tracker — production stack.
 #
-# App (Express serving the bundled frontend) + MySQL, built from the root
-# Dockerfile. Meant to sit behind a reverse proxy on the host that terminates
-# TLS and forwards to the app's loopback port.
+# App (Express serving the bundled frontend) + MySQL. The app image is built and
+# published from the dev machine with scripts/push_image.sh, then pulled from the
+# self-hosted registry — the repo is NOT needed on the target VM, and nothing is
+# built here. Meant to sit behind a reverse proxy (NPM) that terminates TLS and
+# forwards to the app's port.
 #
 # First run:
-#   1. cp .env.prod.example .env      # then fill in the secrets (see below)
-#   2. docker compose -f compose.prod.yaml up -d --build
-#   3. docker compose -f compose.prod.yaml run --rm app node backend/scripts/migrate.js
+#   1. Build + push the image from the dev machine:  scripts/push_image.sh
+#      (the registry must be up; see the script header for login/trust notes)
+#   2. In Portainer, create the stack from this file and set the environment
+#      variables (same names as .env.prod.example), then deploy — it pulls the image.
+#   3. Run the migrate command once:
+#      docker compose -f compose.prod.yaml run --rm app node backend/scripts/migrate.js
 #      (creates the users + progress tables; idempotent, safe to re-run)
 #
-# In Portainer: create the stack from this file, set the environment variables
-# in the stack's "Environment variables" section (same names as .env.prod.example),
-# then deploy. Run the migrate command once from the stack's container console.
+# Updating: push a new image (scripts/push_image.sh), then redeploy the stack in
+# Portainer. Because the tag stays ":latest", a redeploy can reuse a cached image;
+# if the new code doesn't show up, pull first (Portainer → the stack's pull action,
+# or `docker compose -f compose.prod.yaml pull` on the VM). For a guaranteed-fresh
+# pull and easy rollback, pin APP_IMAGE to an immutable tag (see .env.prod.example).
 #
 # Secrets use ${VAR:?message} so the stack refuses to start with a clear error
 # if a required value is missing, instead of silently running misconfigured.
 
 services:
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: pieces-of-heart:latest
+    # Pulled from the self-hosted registry — built and pushed from the dev
+    # machine with scripts/push_image.sh. Override APP_IMAGE to pin an
+    # immutable tag (e.g. a git SHA) for a guaranteed-fresh pull / rollback.
+    image: ${APP_IMAGE:-registry.local.diarmid.ca/zelda-tracker/app:latest}
     restart: unless-stopped
     environment:
       NODE_ENV: production
@@ -42,9 +49,12 @@ services:
       # cookie Secure so browsers only send it over TLS.
       COOKIE_SECURE: "true"
     ports:
-      # Loopback only: the host's reverse proxy can reach the app, but the LAN
-      # cannot. Widen the bind address only if you truly want direct access.
-      - "127.0.0.1:${APP_PORT:-3000}:3000"
+      # NPM runs on a DIFFERENT VM, so it reaches the app over the Proxmox bridge
+      # by this VM's IP — a 127.0.0.1 bind would be unreachable from there. The
+      # default 0.0.0.0 makes it reachable on the (private) bridge; point NPM at
+      # http://<this-VM-IP>:APP_PORT. Lock it down with a host firewall, or set
+      # APP_BIND_ADDRESS=127.0.0.1 if the proxy ever runs on this same VM.
+      - "${APP_BIND_ADDRESS:-0.0.0.0}:${APP_PORT:-3000}:3000"
     depends_on:
       mysql:
         condition: service_healthy

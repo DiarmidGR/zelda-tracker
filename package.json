@@ -2,7 +2,7 @@
   "name": "zelda-tracker",
   "version": "1.0.0",
   "private": true,
-  "description": "Pieces of Heart — a collectible tracker for The Legend of Zelda games",
+  "description": "Zelda Tracker — a collectible tracker for The Legend of Zelda games",
   "scripts": {
     "test": "node scripts/smoke_test.js && node scripts/dom_test.js",
     "extract": "python3 scripts/extract_data.py",

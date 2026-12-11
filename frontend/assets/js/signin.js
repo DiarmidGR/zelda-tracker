@@ -1,4 +1,4 @@
-/* Hyrule Heart Tracker — sign-in page.
+/* Zelda Tracker — sign-in page.
  *
  * Wires the sign-in form and the register dialog to the backend auth API
  * (POST /api/auth/login, POST /api/auth/register). Success lands on the

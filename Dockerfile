@@ -1,10 +1,10 @@
-# Pieces of Heart — production app image.
+# Zelda Tracker — production app image.
 #
 # The Express backend serves the static frontend from ../frontend, so BOTH
 # directories must travel in the image as siblings under /app. Build from the
 # repo root (the compose stack does this for you):
 #
-#   docker build -t pieces-of-heart .
+#   docker build -t zelda-tracker .
 #
 # Secrets are never baked in — .env is excluded via .dockerignore and the
 # runtime config comes entirely from compose environment variables.
