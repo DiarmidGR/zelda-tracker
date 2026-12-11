@@ -6,6 +6,7 @@ const express = require("express");
 const cookieParser = require("cookie-parser");
 const pool = require("./db");
 const authRoutes = require("./routes/auth");
+const progressRoutes = require("./routes/progress");
 
 const app = express();
 
@@ -23,6 +24,7 @@ app.get("/api/health", async (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/progress", progressRoutes);
 
 // Unknown API routes answer in JSON, the shape the frontend expects.
 app.use("/api", (req, res) => {

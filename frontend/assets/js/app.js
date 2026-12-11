@@ -131,6 +131,187 @@
   function saveCollected() {
     writeStore(game, collected);
     mirrorSyncedIds(collected);
+    queueSyncDiff(); // no-op for guests; queues the deltas a signed-in visitor just made
+    flushQueue();
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Account sync                                                       *
+   *                                                                    *
+   * When a visitor is signed in (account.js dispatches "auth:signed-  *
+   * in"), the server holds their collection and localStorage becomes  *
+   * a cache of it. The rules:                                         *
+   *  - on load the server's state wins, except for collections the   *
+   *    account has never touched, where guest progress uploads       *
+   *    instead of being overwritten                                  *
+   *  - every local change is queued as a per-item delta and flushed  *
+   *    immediately; unsent deltas survive reloads in SYNC_QUEUE_KEY, *
+   *    so offline edits are never lost                               *
+   *  - lastSynced records what the client believes the server holds, *
+   *    so diffs only ever queue real changes                         *
+   * ------------------------------------------------------------------ */
+
+  var SYNC_QUEUE_KEY = "zelda-tracker-sync-queue";
+  var signedIn = false;
+  var lastSynced = null; // collection id -> Set of item ids believed to be on the server
+  var flushInFlight = false;
+
+  function readQueue() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY));
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) { return []; }
+  }
+
+  function writeQueue(queue) {
+    try {
+      if (queue.length) localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(queue));
+      else localStorage.removeItem(SYNC_QUEUE_KEY);
+    } catch (e) { /* storage unavailable */ }
+  }
+
+  // Queue one delta, superseding any pending delta for the same item — the
+  // visitor's latest intent wins — and record it in lastSynced so the next
+  // diff won't queue it again.
+  function queueDelta(collectionId, itemId, on) {
+    var queue = readQueue().filter(function (c) {
+      return !(c.collection === collectionId && c.item === itemId);
+    });
+    queue.push({ collection: collectionId, item: itemId, collected: on });
+    writeQueue(queue);
+    if (lastSynced) {
+      var set = lastSynced.get(collectionId);
+      if (!set) { set = new Set(); lastSynced.set(collectionId, set); }
+      if (on) set.add(itemId); else set.delete(itemId);
+    }
+  }
+
+  // Send the queued deltas. On success the queue empties; on failure it
+  // stays and retries on the next change or page load.
+  function flushQueue() {
+    if (!signedIn || flushInFlight) return;
+    var queue = readQueue();
+    if (!queue.length) return;
+    flushInFlight = true;
+    fetch("/api/progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ changes: queue }),
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error("sync rejected: " + res.status);
+        writeQueue([]);
+      })
+      .catch(function () {
+        /* offline or rejected — the queue stands and retries later */
+      })
+      .finally(function () { flushInFlight = false; });
+  }
+
+  // Diff every collection's local store against what the client believes the
+  // server holds, queueing the differences. Runs after every save, so the
+  // mirrored partner collections (ALttP upgrades <-> items) are covered too.
+  function queueSyncDiff() {
+    if (!signedIn || !lastSynced) return;
+    GAMES.forEach(function (g) {
+      var now = new Set();
+      readStore(g).forEach(function (id) { now.add(String(id)); });
+      var before = lastSynced.get(g.id) || new Set();
+      now.forEach(function (id) {
+        if (!before.has(id)) queueDelta(g.id, id, true);
+      });
+      before.forEach(function (id) {
+        if (!now.has(id)) queueDelta(g.id, id, false);
+      });
+    });
+  }
+
+  // Wire-format ids are strings; the local stores carry the piece ids as
+  // data.js declares them (numbers today). Convert back for storage,
+  // dropping anything that doesn't belong to the collection.
+  function toNativeIds(g, stringSet) {
+    var byString = new Map();
+    g.heartPieces.forEach(function (p) { byString.set(String(p.id), p.id); });
+    var out = new Set();
+    stringSet.forEach(function (s) {
+      if (byString.has(s)) out.add(byString.get(s));
+    });
+    return out;
+  }
+
+  // Re-read the current collection from (possibly sync-updated) storage and
+  // repaint — without disturbing search or filters the visitor may have set
+  // while the sync was in flight.
+  function refreshFromStore() {
+    collected = loadCollected(game);
+    buildHeartRow();
+    renderStats();
+    renderGrid();
+    if (lightboxPiece) updateLightboxToggle();
+  }
+
+  // One-time reconciliation when the session is confirmed: pull the server's
+  // state, apply it over the browser's cache, and upload guest progress into
+  // collections the account has never touched.
+  function startSync() {
+    signedIn = true;
+    // Baseline: what the visitor sees locally is what we believe the server
+    // holds until the pull says otherwise — keeps edits made while the pull
+    // is in flight diffable instead of lost.
+    lastSynced = new Map();
+    GAMES.forEach(function (g) {
+      var set = new Set();
+      readStore(g).forEach(function (id) { set.add(String(id)); });
+      lastSynced.set(g.id, set);
+    });
+
+    fetch("/api/progress")
+      .then(function (res) {
+        if (!res.ok) throw new Error("progress pull failed: " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var server = (data && data.progress && typeof data.progress === "object")
+          ? data.progress : {};
+        var queue = readQueue();
+        var changed = false;
+
+        GAMES.forEach(function (g) {
+          var serverSet = new Set(Array.isArray(server[g.id]) ? server[g.id].map(String) : []);
+          // Deltas the queue still holds are the visitor's most recent
+          // intent — they land on top of the server's state.
+          var believed = new Set(serverSet);
+          queue.forEach(function (c) {
+            if (c.collection !== g.id) return;
+            if (c.collected) believed.add(c.item); else believed.delete(c.item);
+          });
+          lastSynced.set(g.id, believed);
+
+          var local = readStore(g);
+          if (serverSet.size === 0 && local.size > 0) {
+            // The account has never touched this collection: guest progress
+            // uploads instead of being overwritten.
+            local.forEach(function (id) { queueDelta(g.id, String(id), true); });
+            return;
+          }
+          var localStr = new Set();
+          local.forEach(function (id) { localStr.add(String(id)); });
+          var differs = localStr.size !== believed.size;
+          if (!differs) {
+            localStr.forEach(function (id) { if (!believed.has(id)) differs = true; });
+          }
+          if (differs) {
+            writeStore(g, toNativeIds(g, believed));
+            changed = true;
+          }
+        });
+
+        if (changed) refreshFromStore();
+        flushQueue();
+      })
+      .catch(function () {
+        /* offline: the local cache stands; the queue retries later */
+      });
   }
 
   /* ------------------------------------------------------------------ *
@@ -795,4 +976,9 @@
   try { savedGameId = localStorage.getItem(GAME_STORE_KEY); } catch (e) { /* ignore */ }
 
   switchGame(savedGameId); // falls back to the first game when unset or stale
+
+  // account.js (loaded after this file) announces a confirmed session; the
+  // tracker then reconciles with the server. Guests never reach startSync,
+  // and the DOM test never fires the event — no network in either.
+  window.addEventListener("auth:signed-in", startSync);
 })();

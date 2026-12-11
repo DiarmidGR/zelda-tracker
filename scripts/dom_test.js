@@ -150,6 +150,9 @@ const alerts = [];
 const windowStub = {
   confirm: () => true,
   alert: (m) => alerts.push(m),
+  // app.js registers its account-sync listener here; the test never fires
+  // the event, so the sync code stays offline in this suite.
+  addEventListener: () => {},
   Blob: class { constructor(parts) { this.parts = parts; } },
 };
 const urlStub = { createObjectURL: () => "blob:x", revokeObjectURL: () => {} };

@@ -21,6 +21,11 @@
       if (!data || !data.user) return; // guest or no backend — keep the door
       signout.textContent = "Sign out";
       signout.title = "Signed in as " + data.user.email;
+      // Tell the tracker there is a session to reconcile with: app.js
+      // listens for this event and pulls/pushes the player's collection.
+      window.dispatchEvent(new CustomEvent("auth:signed-in", {
+        detail: { user: data.user },
+      }));
       signout.addEventListener("click", function (ev) {
         ev.preventDefault();
         fetch("/api/auth/logout", { method: "POST" }).finally(function () {

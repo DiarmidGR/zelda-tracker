@@ -3,8 +3,10 @@
 A web app for tracking collectibles across The Legend of Zelda games —
 heart pieces for *A Link to the Past*, *Twilight Princess*, and *Ocarina of
 Time* (Switch 2), plus the ALttP Upgrades and Items lists. Progress lives in
-the browser (localStorage), with JSON export/import for backups. Accounts and
-a session-backed API live in `backend/` (Express + MySQL).
+the browser (localStorage); signed-in players have it synced to their account
+so a collection follows them across browsers, with JSON export/import for
+manual backups. Accounts and the session-backed API live in `backend/`
+(Express + MySQL).
 
 Fan-made project, not affiliated with Nintendo. The Legend of Zelda &copy;
 Nintendo. Collectible data from the

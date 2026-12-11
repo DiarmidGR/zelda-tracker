@@ -59,9 +59,21 @@ template):
 | POST   | `/api/auth/login`    | —    | check credentials, sign in             |
 | POST   | `/api/auth/logout`   | —    | clear the session cookie               |
 | GET    | `/api/auth/me`       | cookie | the signed-in user, or 401           |
+| GET    | `/api/progress`      | cookie | every collected item, per collection |
+| POST   | `/api/progress`      | cookie | apply a batch of delta changes       |
 
 JSON in and out: `{"email": "...", "password": "..."}` for register/login.
-Errors are `{"error": "message"}` with a fitting status (400 / 401 / 409).
+Progress is exchanged as deltas, never whole-set overwrites, so two devices
+never clobber each other:
+
+    GET  /api/progress  ->  {"progress": {"alttp": ["1", "2"], "tp": ["5"]}}
+    POST /api/progress  <-  {"changes": [{"collection": "alttp", "item": "3", "collected": true}]}
+
+`collected: true` inserts the row (idempotent), `false` deletes it; the whole
+batch applies in one transaction. Ids are opaque strings — collection ids are
+the game ids from the frontend's `data.js`, item ids the pieces within it, so
+a new game is a data change, never a schema one. Errors are `{"error":
+"message"}` with a fitting status (400 / 401 / 409).
 
 ## Layout
 
@@ -71,12 +83,11 @@ Errors are `{"error": "message"}` with a fitting status (400 / 401 / 409).
     src/db.js        mysql2 pool
     src/middleware/auth.js   JWT + cookie helpers, requireAuth
     src/routes/auth.js       register / login / logout / me
+    src/routes/progress.js   get / post collected-item deltas
     scripts/migrate.js       applies schema.sql
-    schema.sql                users table (idempotent)
+    schema.sql                users + progress tables (idempotent)
     compose.yaml              local MySQL 8.4 (+ optional phpMyAdmin)
 
 ## Not here yet
 
-- Server-side progress sync (the tracker still keeps progress in
-  localStorage; export/import covers backups meanwhile)
 - Rate limiting on the auth endpoints, password reset, account deletion
