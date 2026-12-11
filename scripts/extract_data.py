@@ -202,6 +202,8 @@ GAMES = [
         # same title artwork and switcher emblem.
         "title_logo": "assets/titles/oot.webp",
         "nav_icon": "assets/icons/oot.png",
+        # Pouch emblem beside the Upgrades collection tab.
+        "collection_icon": "assets/icons/upgrades.png",
         "source": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades",
         # Upgrades are not grouped into heart containers, so there is no
         # pieces-per-container math for this collection.
@@ -238,6 +240,8 @@ GAMES = [
         # Same game group as the heart-pieces collection, so the switcher
         # tab keeps the same emblem.
         "nav_icon": "assets/icons/alttp.png",
+        # Pouch emblem beside the Upgrades collection tab.
+        "collection_icon": "assets/icons/upgrades.png",
         "source": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades",
         # Upgrades are not grouped into heart containers, so there is no
         # pieces-per-container math for this collection.
@@ -270,6 +274,8 @@ GAMES = [
         # the same title artwork and switcher emblem.
         "title_logo": "assets/titles/alttp.webp",
         "nav_icon": "assets/icons/alttp.png",
+        # Slingshot emblem beside the Items collection tab.
+        "collection_icon": "assets/icons/items.png",
         "source": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items",
         # Items are not grouped into heart containers, so there is no
         # pieces-per-container math for this collection.

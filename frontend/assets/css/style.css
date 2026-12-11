@@ -224,9 +224,10 @@ body {
   font-size: 0.85rem;
 }
 
-/* Heart-container emblem beside the Heart Pieces collection name — the
- * same fixed-square treatment as the game-nav emblem above, one step
- * smaller to match the quieter second switcher row. */
+/* Collection emblem beside the collection name on the second switcher row
+ * (heart container for Heart Pieces, pouch for Upgrades, slingshot for
+ * Items) — the same fixed-square treatment as the game-nav emblem above,
+ * one step smaller to match the quieter second switcher row. */
 .collection-switch .collection-icon {
   width: 22px;
   height: 22px;

@@ -65,6 +65,9 @@ for (const g of games || []) {
   if (g.navIcon && !fs.existsSync(path.join(web, g.navIcon))) {
     fail(`game ${g.id}: nav icon missing on disk: ${g.navIcon}`);
   }
+  if (g.collectionIcon && !fs.existsSync(path.join(web, g.collectionIcon))) {
+    fail(`game ${g.id}: collection icon missing on disk: ${g.collectionIcon}`);
+  }
   for (const f of ["item", "itemPlural", "collection"]) {
     if (!g.labels || !(f in g.labels) || !g.labels[f]) {
       fail(`game ${g.id}: missing label "${f}"`);

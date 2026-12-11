@@ -225,8 +225,8 @@ assert(collectionButtons[2].dataset.collection === "alttp-items" &&
   "third ALttP tab is Items");
 assert(collectionButtons[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
   "ALttP Heart Pieces tab shows the heart-container emblem");
-assert(collectionButtons[1].querySelectorAll(".collection-icon").length === 0,
-  "Upgrades tab shows no collection emblem");
+assert(collectionButtons[1].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/upgrades.png",
+  "ALttP Upgrades tab shows the pouch emblem");
 assert(cards().length === 24, "grid renders 24 cards");
 assert(byId["result-count"].textContent.includes("24"), "result count mentions 24 pieces");
 assert(byId["stats-total"].textContent === "/ 24", "stats total reads / 24");
@@ -486,6 +486,9 @@ assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker for t
 assert(logo.getAttribute("src") === "assets/titles/alttp.webp",
   "header logo keeps ALttP artwork for its Items tab");
 assert(cards().length === 38, "items grid renders 38 cards");
+const itemsIcon = itemsBtn.querySelector(".collection-icon");
+assert(itemsIcon && itemsIcon.getAttribute("src") === "assets/icons/items.png",
+  "Items tab shows the slingshot emblem");
 assert(byId["heart-row"].hidden === true, "heart-row tracker hidden for items");
 assert(byId["stats-total"].textContent === "/ 38", "items stats total reads / 38");
 assert(byId["stats-label"].textContent === "Items", "stats label switches to Items");
@@ -575,8 +578,8 @@ assert(byId["collection-switch"].children.length === 3 &&
   byId["collection-switch"].children[2].dataset.collection === "oot-upgrades",
   "OoT collection switcher shows Heart Pieces + Gold Skulltulas + Upgrades");
 assert(byId["collection-switch"].children[2].querySelector(".tab-label").textContent === "Upgrades" &&
-  byId["collection-switch"].children[2].querySelectorAll(".collection-icon").length === 0,
-  "third OoT tab is Upgrades with no collection emblem");
+  byId["collection-switch"].children[2].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/upgrades.png",
+  "third OoT tab is Upgrades with the pouch emblem");
 assert(byId["collection-switch"].children[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
   "OoT Heart Pieces tab shows the heart-container emblem");
 assert(byId["collection-switch"].children[1].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/skulltula.png",
