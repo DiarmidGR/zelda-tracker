@@ -40,7 +40,32 @@ template):
 | `JWT_SECRET`        | **required**             | generate: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"` |
 | `COOKIE_SECURE`     | `false`                  | set `true` when serving over HTTPS      |
 
-## Deploying against the hosted database
+## Deployment
+
+Production runs from the repo root, not this directory: `compose.prod.yaml`
+bundles the app (image built from the root `Dockerfile`, serving `../frontend`)
+with MySQL 8.4 on a named volume. Secrets come from `.env` / the stack
+environment — `.env.prod.example` is the template — and the stack refuses to
+start if a required one is missing.
+
+    # from the repo root
+    cp .env.prod.example .env    # fill in DB_PASSWORD, DB_ROOT_PASSWORD, JWT_SECRET
+    docker compose -f compose.prod.yaml up -d --build
+    docker compose -f compose.prod.yaml run --rm app node backend/scripts/migrate.js
+
+The migrate command is idempotent — re-run it after schema changes. The app
+binds to `127.0.0.1` only, so a reverse proxy on the host should forward to
+`http://127.0.0.1:3000` (or `$APP_PORT`) and terminate TLS; `COOKIE_SECURE` is
+already `true` in the stack. MySQL is not published — only the app reaches it,
+over the internal network.
+
+In Portainer: create the stack from `compose.prod.yaml` (build context is the
+repo root, Dockerfile is `Dockerfile`), set the `.env.prod.example` variables
+under the stack's environment, deploy, then run the migrate command once from
+the stack's container console. The root README's "Deploy" section repeats
+these steps.
+
+### Alternative: a hosted database
 
 1. Point `DB_HOST` / `DB_PORT` / `DB_NAME` / `DB_USER` / `DB_PASSWORD` at the
    hosted MySQL (the one you browse in phpMyAdmin), set a fresh

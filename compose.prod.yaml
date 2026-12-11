@@ -1,0 +1,91 @@
+# Pieces of Heart — production stack.
+#
+# App (Express serving the bundled frontend) + MySQL, built from the root
+# Dockerfile. Meant to sit behind a reverse proxy on the host that terminates
+# TLS and forwards to the app's loopback port.
+#
+# First run:
+#   1. cp .env.prod.example .env      # then fill in the secrets (see below)
+#   2. docker compose -f compose.prod.yaml up -d --build
+#   3. docker compose -f compose.prod.yaml run --rm app node backend/scripts/migrate.js
+#      (creates the users + progress tables; idempotent, safe to re-run)
+#
+# In Portainer: create the stack from this file, set the environment variables
+# in the stack's "Environment variables" section (same names as .env.prod.example),
+# then deploy. Run the migrate command once from the stack's container console.
+#
+# Secrets use ${VAR:?message} so the stack refuses to start with a clear error
+# if a required value is missing, instead of silently running misconfigured.
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pieces-of-heart:latest
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      # Reach the bundled MySQL over the compose network by service name.
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:-zelda_tracker}
+      DB_USER: ${DB_USER:-zelda}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env / stack environment}
+      # MySQL 8's caching_sha2_password needs the server's RSA public key on
+      # first auth over a non-TLS connection — same reason the dev container
+      # uses it. The Docker network is local, so this is safe here.
+      DB_ALLOW_PUBLIC_KEY_RETRIEVAL: "true"
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env / stack environment}
+      # The site is served over HTTPS by the reverse proxy — mark the session
+      # cookie Secure so browsers only send it over TLS.
+      COOKIE_SECURE: "true"
+    ports:
+      # Loopback only: the host's reverse proxy can reach the app, but the LAN
+      # cannot. Widen the bind address only if you truly want direct access.
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-zelda_tracker}
+      MYSQL_USER: ${DB_USER:-zelda}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env / stack environment}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env / stack environment}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      # CMD-SHELL so the shell expands the root password from the container's
+      # environment ($$ keeps compose from interpolating it away).
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    # Deliberately not published — only the app talks to MySQL, over the
+    # internal compose network. Add a 127.0.0.1 port map if you ever need to
+    # reach it from the host.
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    profiles: ["admin"]
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: "3306"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    # Optional DB admin UI — the same tool you use against a hosted database.
+    # Enable with: docker compose -f compose.prod.yaml --profile admin up -d
+    # Bound to loopback; reach it through your reverse proxy or SSH tunnel, and
+    # don't leave it exposed to the LAN.
+    ports:
+      - "127.0.0.1:8080:80"
+
+volumes:
+  mysql-data:

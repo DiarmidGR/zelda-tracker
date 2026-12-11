@@ -1,0 +1,26 @@
+# Keep the build context lean and, more importantly, keep secrets out of the
+# image. Everything here is excluded from what the Dockerfile can COPY.
+
+# Dependencies are reinstalled inside the image — never ship the host's copy.
+**/node_modules
+
+# Secrets and local config must never be baked into an image (real and template
+# env files alike — the running container gets its config from compose instead).
+**/.env
+**/.env.*
+
+# Version control and local tooling.
+.git
+.gitignore
+.playwright-mcp
+*.log
+.DS_Store
+
+# Dev/build-only files that aren't needed at runtime. NOTE: backend/scripts/
+# and backend/schema.sql are deliberately NOT excluded, so `npm run migrate`
+# (or the migrate command in compose.prod.yaml) works inside the container.
+Dockerfile
+.dockerignore
+compose.yaml
+compose.prod.yaml
+backend/compose.yaml

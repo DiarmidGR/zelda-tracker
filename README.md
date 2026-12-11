@@ -33,6 +33,31 @@ works:
 
     npm run serve    # or: python3 -m http.server 8000 --directory frontend
 
+## Deploy
+
+Production runs as a Docker Compose stack — `compose.prod.yaml` at the repo
+root: the app image (Express serving the bundled frontend, built from the root
+`Dockerfile`) plus a bundled MySQL 8.4. It's meant to sit behind a reverse
+proxy on the host that terminates TLS and forwards to the app's loopback port.
+
+    cp .env.prod.example .env    # fill in DB_PASSWORD, DB_ROOT_PASSWORD, JWT_SECRET
+    docker compose -f compose.prod.yaml up -d --build
+    docker compose -f compose.prod.yaml run --rm app node backend/scripts/migrate.js
+
+The migrate command creates the `users` + `progress` tables (idempotent, safe
+to re-run after schema changes). The app binds to `127.0.0.1` only, so point
+your proxy at `http://127.0.0.1:3000` (or `$APP_PORT`) and let it handle HTTPS —
+`COOKIE_SECURE` is already `true`, so the session cookie is sent over TLS only.
+MySQL is not published; only the app reaches it, over the internal network. The
+optional phpMyAdmin UI (loopback-bound) comes via the `admin` profile:
+
+    docker compose -f compose.prod.yaml --profile admin up -d   # http://127.0.0.1:8080
+
+In Portainer: create the stack from `compose.prod.yaml`, set the variables from
+`.env.prod.example` under the stack's environment, deploy, then run the migrate
+command once from the stack's container console. The header of `compose.prod.yaml`
+repeats these steps.
+
 ## Test
 
 Two dependency-free Node smoke suites (no install step needed):
@@ -67,6 +92,7 @@ the images they reference. To add a game or collection:
   - `assets/js/` — `data.js` (generated), `app.js` (tracker logic), `fairy.js` (cursor companion), `signin.js` (sign-in/register forms), `account.js` (session corner)
   - `assets/hearts/`, `assets/icons/`, `assets/titles/` — images used by the UI
 - `backend/` — Express + MySQL API and static frontend serving (see `backend/README.md`)
+- Root — `Dockerfile`, `compose.prod.yaml`, `.env.prod.example`: the production deployment (see "Deploy" above)
 - `scripts/` — extraction pipeline and smoke tests
 - `source/` — saved Zelda Dungeon wiki pages (extractor input)
 - `PRODUCT.md` — product purpose, constraints, and principles
