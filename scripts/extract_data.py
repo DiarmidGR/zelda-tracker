@@ -175,6 +175,8 @@ GAMES = [
         # same title artwork and the switcher tab keeps the same emblem.
         "title_logo": "assets/titles/oot.webp",
         "nav_icon": "assets/icons/oot.png",
+        # Gold-skulltula emblem beside the Gold Skulltulas collection tab.
+        "collection_icon": "assets/icons/skulltula.png",
         "source": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas",
         # Skulltulas are not grouped into heart containers, so there is no
         # pieces-per-container math for this collection.

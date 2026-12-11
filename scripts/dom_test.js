@@ -559,9 +559,10 @@ assert(byId["collection-switch"].children.length === 2 &&
   byId["collection-switch"].children[0].dataset.collection === "oot" &&
   byId["collection-switch"].children[1].dataset.collection === "oot-skulltulas",
   "OoT collection switcher shows Heart Pieces + Gold Skulltulas");
-assert(byId["collection-switch"].children[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png" &&
-  byId["collection-switch"].children[1].querySelectorAll(".collection-icon").length === 0,
-  "only the OoT Heart Pieces tab shows the emblem, not Gold Skulltulas");
+assert(byId["collection-switch"].children[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
+  "OoT Heart Pieces tab shows the heart-container emblem");
+assert(byId["collection-switch"].children[1].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/skulltula.png",
+  "Gold Skulltulas tab shows the gold-skulltula emblem");
 
 assert(document.title.includes("Ocarina of Time"), "title updates for Ocarina of Time");
 assert(logo.getAttribute("src") === "assets/titles/oot.webp", "header logo switches to OoT artwork");

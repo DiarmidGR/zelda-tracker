@@ -1581,7 +1581,7 @@ window.ZELDA_GAMES = [
     "title": "Ocarina of Time — Gold Skulltulas",
     "titleLogo": "assets/titles/oot.webp",
     "navIcon": "assets/icons/oot.png",
-    "collectionIcon": null,
+    "collectionIcon": "assets/icons/skulltula.png",
     "piecesPerContainer": null,
     "heartRow": false,
     "gameId": "oot",
