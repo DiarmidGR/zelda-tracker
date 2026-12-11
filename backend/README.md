@@ -91,8 +91,8 @@ JSON in and out: `{"email": "...", "password": "..."}` for register/login.
 Progress is exchanged as deltas, never whole-set overwrites, so two devices
 never clobber each other:
 
-    GET  /api/progress  ->  {"progress": {"alttp": ["1", "2"], "tp": ["5"]}}
-    POST /api/progress  <-  {"changes": [{"collection": "alttp", "item": "3", "collected": true}]}
+    GET  /api/progress  ->  {"progress": {"alttp-heartpieces": ["1", "2"], "tp-heartpieces": ["5"]}}
+    POST /api/progress  <-  {"changes": [{"collection": "alttp-heartpieces", "item": "3", "collected": true}]}
 
 `collected: true` inserts the row (idempotent), `false` deletes it; the whole
 batch applies in one transaction. Ids are opaque strings — collection ids are

@@ -29,7 +29,7 @@ router.get("/", async (req, res) => {
 });
 
 // POST /api/progress — apply a batch of delta changes:
-//   { "changes": [{ "collection": "alttp", "item": "3", "collected": true }] }
+//   { "changes": [{ "collection": "alttp-heartpieces", "item": "3", "collected": true }] }
 // collected=true inserts the row (INSERT IGNORE keeps the first collected_at),
 // collected=false deletes it. The whole batch lands in one transaction.
 router.post("/", async (req, res) => {

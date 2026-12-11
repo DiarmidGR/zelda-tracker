@@ -3,7 +3,8 @@
 // mark-all/reset for all six collections (three heart-piece games, the
 // ALttP upgrades list, the ALttP items list — including the progress sync
 // between the paired Upgrades/Items collections — and the OoT Gold
-// Skulltulas list).
+// Skulltulas list), plus URL-hash selection mirroring, the fixed
+// site title, and the pre-rename collection-id migration.
 const fs = require("fs");
 const path = require("path");
 
@@ -127,7 +128,7 @@ const statusBtns = ["all", "collected", "remaining"].map((s) => {
 });
 
 const document = {
-  title: "",
+  title: "Zelda Tracker", // the page's <title>; app.js must never change it
   createElement: (t) => new El(t),
   createTextNode: (t) => { const n = new El("#text"); n._text = String(t); return n; },
   createDocumentFragment: () => { const f = new El("fragment"); f.tagName = "#FRAGMENT"; return f; },
@@ -148,12 +149,14 @@ const localStorage = {
 };
 
 const alerts = [];
+// app.js registers its window listeners (account sync, hashchange) here;
+// the suite never fires the auth event — the sync code stays offline — but
+// fires hashchange by hand to model back/forward jumps and URL edits.
+const windowHandlers = {};
 const windowStub = {
   confirm: () => true,
   alert: (m) => alerts.push(m),
-  // app.js registers its account-sync listener here; the test never fires
-  // the event, so the sync code stays offline in this suite.
-  addEventListener: () => {},
+  addEventListener: (type, fn) => { (windowHandlers[type] ||= []).push(fn); },
   Blob: class { constructor(parts) { this.parts = parts; } },
 };
 const urlStub = { createObjectURL: () => "blob:x", revokeObjectURL: () => {} };
@@ -165,9 +168,12 @@ const urlStub = { createObjectURL: () => "blob:x", revokeObjectURL: () => {} };
 new Function("window", fs.readFileSync(path.join(web, "assets/js/data.js"), "utf8"))(windowStub);
 
 const appCode = fs.readFileSync(path.join(web, "assets/js/app.js"), "utf8");
+// location is part of the browser surface app.js now uses (the URL hash);
+// the stub records writes so assertions can inspect them.
+const locationStub = { hash: "" };
 const loadApp = () =>
-  new Function("window", "document", "localStorage", "URL", appCode)(
-    windowStub, document, localStorage, urlStub
+  new Function("window", "document", "localStorage", "URL", "location", appCode)(
+    windowStub, document, localStorage, urlStub, locationStub
   );
 loadApp();
 
@@ -177,10 +183,11 @@ loadApp();
 
 const grid = byId["grid"];
 const cards = () => grid.querySelectorAll(".card");
-const ALttp_KEY = "zelda-tracker-collected:alttp";
-const TP_KEY = "zelda-tracker-collected:tp";
+const ALttp_KEY = "zelda-tracker-collected:alttp-heartpieces";
+const TP_KEY = "zelda-tracker-collected:tp-heartpieces";
 
-assert(document.title.includes("A Link to the Past"), "document title names the default game");
+assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker on load");
+assert(locationStub.hash === "#alttp-heartpieces", "initial load mirrors the default selection into the hash");
 // Header logo: ALttP artwork is the centrepiece, subtitle simplifies to match
 const logo = byId["game-logo"];
 assert(logo.getAttribute("src") === "assets/titles/alttp.webp", "header logo shows ALttP artwork");
@@ -208,7 +215,7 @@ assert(gameButtons[2].textContent === "Ocarina of Time" &&
 const collectionButtons = byId["collection-switch"].children;
 assert(collectionButtons.length === 3,
   "ALttP collection switcher shows Heart Pieces + Upgrades + Items");
-assert(collectionButtons[0].dataset.collection === "alttp" && collectionButtons[0].classList.contains("active"),
+assert(collectionButtons[0].dataset.collection === "alttp-heartpieces" && collectionButtons[0].classList.contains("active"),
   "Heart Pieces tab active by default for ALttP");
 assert(collectionButtons[1].dataset.collection === "alttp-upgrades" &&
   collectionButtons[1].querySelector(".tab-label").textContent === "Upgrades",
@@ -307,12 +314,12 @@ assert(byId["complete-banner"].hidden === true, "banner hidden after reset");
 gameButtons[1].click(); // Twilight Princess
 
 assert(byId["collection-switch"].children.length === 1 &&
-  byId["collection-switch"].children[0].dataset.collection === "tp",
+  byId["collection-switch"].children[0].dataset.collection === "tp-heartpieces",
   "TP collection switcher shows only the Heart Pieces tab");
 assert(byId["collection-switch"].children[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
   "TP Heart Pieces tab shows the heart-container emblem");
 
-assert(document.title.includes("Twilight Princess"), "title updates after switching game");
+assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker across game switches");
 assert(logo.getAttribute("src") === "assets/titles/tp.webp", "header logo switches to TP artwork");
 assert(cards().length === 45, "TP grid renders 45 cards");
 assert(byId["heart-row"].children.length === 45, "TP heart row renders 45 mini-hearts");
@@ -321,7 +328,7 @@ assert(byId["heart-row"].style.gridTemplateColumns === "repeat(9, auto)",
 assert(byId["stats-total"].textContent === "/ 45", "TP stats total reads / 45");
 assert(byId["world-filter"].hidden === true, "world filter hidden for TP");
 assert(byId["count-collected"].textContent === "0", "TP progress starts empty");
-assert(store["zelda-tracker-game"] === "tp", "selected game persisted to localStorage");
+assert(store["zelda-tracker-game"] === "tp-heartpieces", "selected game persisted to localStorage");
 assert(cards().every((c) => c.querySelectorAll(".tag").length === 0),
   "TP cards carry no world tags");
 
@@ -374,11 +381,12 @@ store["zelda-tracker-collected"] = "[3, 7]";
 ids.forEach((id) => { byId[id].handlers = {}; });
 worldBtns.forEach((el) => { el.handlers = {}; });
 statusBtns.forEach((el) => { el.handlers = {}; });
+Object.keys(windowHandlers).forEach((k) => delete windowHandlers[k]);
 byId["game-switch"].children = [];
 byId["collection-switch"].children = [];
 loadApp();
 assert(store["zelda-tracker-collected"] === undefined, "legacy storage key removed on load");
-assert(store["zelda-tracker-game"] === "tp", "reload restores last selected game");
+assert(store["zelda-tracker-game"] === "tp-heartpieces", "reload restores last selected game");
 assert(cards().length === 45, "reload renders TP grid");
 assert(byId["count-collected"].textContent === "1", "reload reads persisted TP progress");
 
@@ -395,7 +403,7 @@ const upgBtn = byId["collection-switch"].children.find((b) => b.dataset.collecti
 assert(upgBtn !== undefined, "collection switcher includes the upgrades tab");
 upgBtn.click();
 
-assert(document.title.includes("Upgrades"), "title updates for the upgrades game");
+assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker for the upgrades collection");
 assert(logo.getAttribute("src") === "assets/titles/alttp.webp", "header logo keeps ALttP artwork for its Upgrades tab");
 assert(cards().length === 18, "upgrades grid renders 18 cards");
 assert(byId["heart-row"].hidden === true, "heart-row tracker hidden for upgrades");
@@ -456,7 +464,7 @@ byId["btn-reset"].click();
 assert(byId["count-collected"].textContent === "0", "reset clears upgrades progress");
 
 // Switching back to the Heart Pieces tab restores the heart-row tracker
-const heartBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "alttp");
+const heartBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "alttp-heartpieces");
 assert(heartBtn !== undefined && heartBtn.querySelector(".tab-label").textContent === "Heart Pieces",
   "ALttP collection switcher still offers the Heart Pieces tab");
 heartBtn.click();
@@ -474,7 +482,7 @@ assert(itemsBtn !== undefined && itemsBtn.querySelector(".tab-label").textConten
   "ALttP collection switcher offers the Items tab");
 itemsBtn.click();
 
-assert(document.title.includes("Items"), "title updates for the items collection");
+assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker for the items collection");
 assert(logo.getAttribute("src") === "assets/titles/alttp.webp",
   "header logo keeps ALttP artwork for its Items tab");
 assert(cards().length === 38, "items grid renders 38 cards");
@@ -558,11 +566,11 @@ assert(JSON.parse(store[UPGRADES_KEY]).length === 0, "reset mirrors onto the upg
   * Switch to Ocarina of Time (Switch 2)                               *
   * ------------------------------------------------------------------ */
 
-const OOT_KEY = "zelda-tracker-collected:oot";
+const OOT_KEY = "zelda-tracker-collected:oot-heartpieces";
 gameBtns[2].click(); // Ocarina of Time
 
 assert(byId["collection-switch"].children.length === 3 &&
-  byId["collection-switch"].children[0].dataset.collection === "oot" &&
+  byId["collection-switch"].children[0].dataset.collection === "oot-heartpieces" &&
   byId["collection-switch"].children[1].dataset.collection === "oot-skulltulas" &&
   byId["collection-switch"].children[2].dataset.collection === "oot-upgrades",
   "OoT collection switcher shows Heart Pieces + Gold Skulltulas + Upgrades");
@@ -574,7 +582,7 @@ assert(byId["collection-switch"].children[0].querySelectorAll(".collection-icon"
 assert(byId["collection-switch"].children[1].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/skulltula.png",
   "Gold Skulltulas tab shows the gold-skulltula emblem");
 
-assert(document.title.includes("Ocarina of Time"), "title updates for Ocarina of Time");
+assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker for Ocarina of Time");
 assert(logo.getAttribute("src") === "assets/titles/oot.webp", "header logo switches to OoT artwork");
 assert(cards().length === 36, "OoT grid renders 36 cards");
 assert(byId["heart-row"].children.length === 36, "OoT heart row renders 36 mini-hearts");
@@ -583,7 +591,7 @@ assert(byId["heart-row"].style.gridTemplateColumns === "repeat(12, auto)",
 assert(byId["stats-total"].textContent === "/ 36", "OoT stats total reads / 36");
 assert(byId["world-filter"].hidden === true, "world filter hidden for OoT");
 assert(byId["count-collected"].textContent === "0", "OoT progress starts empty");
-assert(store["zelda-tracker-game"] === "oot", "OoT game persisted to localStorage");
+assert(store["zelda-tracker-game"] === "oot-heartpieces", "OoT game persisted to localStorage");
 assert(cards().every((c) => c.querySelectorAll(".tag").length === 0),
   "OoT cards carry no world tags");
 
@@ -632,7 +640,7 @@ assert(gsBtn !== undefined && gsBtn.querySelector(".tab-label").textContent === 
   "OoT collection switcher offers the Gold Skulltulas tab");
 gsBtn.click();
 
-assert(document.title.includes("Gold Skulltulas"), "title updates for the Gold Skulltulas collection");
+assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker for the Gold Skulltulas collection");
 assert(logo.getAttribute("src") === "assets/titles/oot.webp",
   "header logo keeps OoT artwork for its Gold Skulltulas tab");
 assert(cards().length === 100, "Gold Skulltulas grid renders 100 cards");
@@ -694,7 +702,7 @@ assert(ootUpgBtn !== undefined && ootUpgBtn.querySelector(".tab-label").textCont
   "OoT collection switcher offers the Upgrades tab");
 ootUpgBtn.click();
 
-assert(document.title.includes("Upgrades"), "title updates for the OoT Upgrades collection");
+assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker for the OoT Upgrades collection");
 assert(logo.getAttribute("src") === "assets/titles/oot.webp",
   "header logo keeps OoT artwork for its Upgrades tab");
 assert(cards().length === 27, "OoT Upgrades grid renders 27 cards");
@@ -739,6 +747,89 @@ assert(ootCount.textContent === "0/27" && !ootCount.classList.contains("complete
 const gsCount = byId["collection-switch"].children.find((b) => b.dataset.collection === "oot-skulltulas")
   .querySelector(".tab-count");
 assert(gsCount.textContent === "0/100", "sibling tabs carry their own counts");
+
+/* ------------------------------------------------------------------ *
+ * URL hash mirrors the selection; the site title never changes        *
+ * ------------------------------------------------------------------ */
+
+// Every selection is mirrored into the URL hash so views can be bookmarked
+// or shared; the suite's last switch left the OoT Upgrades collection open.
+assert(locationStub.hash === "#oot-upgrades", "the selected collection is reflected in the URL hash");
+
+// Back/forward style jump: a hashchange to another valid collection
+// switches the app to it, exactly like navigating history.
+locationStub.hash = "#oot-skulltulas";
+windowHandlers.hashchange.forEach((fn) => fn());
+assert(cards().length === 100, "hashchange to #oot-skulltulas renders the Gold Skulltulas grid");
+const gsTab = byId["collection-switch"].children.find((b) => b.dataset.collection === "oot-skulltulas");
+assert(gsTab.classList.contains("active"), "hashchange marks the Gold Skulltulas tab active");
+
+locationStub.hash = "#tp-heartpieces";
+windowHandlers.hashchange.forEach((fn) => fn());
+assert(cards().length === 45, "hashchange to #tp-heartpieces renders the Twilight Princess grid");
+
+// Unknown ids fall back to the first game and the hash self-heals.
+locationStub.hash = "#not-a-game";
+windowHandlers.hashchange.forEach((fn) => fn());
+assert(cards().length === 24, "unknown hash falls back to the first game");
+assert(locationStub.hash === "#alttp-heartpieces", "unknown hash is normalised to the fallback selection");
+
+// A fresh load with a hash wins over the remembered selection.
+store["zelda-tracker-game"] = "tp-heartpieces";
+locationStub.hash = "#alttp-items";
+ids.forEach((id) => { byId[id].handlers = {}; });
+worldBtns.forEach((el) => { el.handlers = {}; });
+statusBtns.forEach((el) => { el.handlers = {}; });
+Object.keys(windowHandlers).forEach((k) => delete windowHandlers[k]);
+byId["game-switch"].children = [];
+byId["collection-switch"].children = [];
+loadApp();
+assert(cards().length === 38, "hash on load wins over the remembered selection");
+assert(store["zelda-tracker-game"] === "alttp-items", "hash on load becomes the remembered selection");
+assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker after hash-driven switches");
+
+/* ------------------------------------------------------------------ *
+ * Pre-rename ids fold onto the explicit "-heartpieces" ids           *
+ * ------------------------------------------------------------------ */
+
+// A browser that last ran the pre-rename app holds progress, a remembered
+// selection and a pending sync delta under the bare game ids. Loading must
+// fold all of it onto the renamed collections and clean up after itself.
+delete store[ALttp_KEY]; // clean slate for the fold check
+store["zelda-tracker-collected:alttp"] = "[1, 2]";
+store["zelda-tracker-game"] = "oot";
+store["zelda-tracker-sync-queue"] = JSON.stringify([{ collection: "alttp", item: "3", collected: true }]);
+locationStub.hash = "";
+ids.forEach((id) => { byId[id].handlers = {}; });
+worldBtns.forEach((el) => { el.handlers = {}; });
+statusBtns.forEach((el) => { el.handlers = {}; });
+Object.keys(windowHandlers).forEach((k) => delete windowHandlers[k]);
+byId["game-switch"].children = [];
+byId["collection-switch"].children = [];
+loadApp();
+assert(store["zelda-tracker-collected:alttp-heartpieces"] === "[1, 2]",
+  "old ALttP progress folds onto the renamed collection");
+assert(store["zelda-tracker-collected:alttp"] === undefined,
+  "the pre-rename progress key is removed");
+assert(store["zelda-tracker-game"] === "oot-heartpieces",
+  "the remembered selection folds onto the renamed collection");
+assert(cards().length === 36, "the renamed selection opens the OoT heart-pieces grid");
+const queued = JSON.parse(store["zelda-tracker-sync-queue"] || "[]");
+assert(queued.length === 1 && queued[0].collection === "alttp-heartpieces",
+  "a pending sync delta under an old id is renamed");
+
+// An old bookmark (#tp) opens the renamed collection and rewrites itself.
+locationStub.hash = "#tp";
+ids.forEach((id) => { byId[id].handlers = {}; });
+worldBtns.forEach((el) => { el.handlers = {}; });
+statusBtns.forEach((el) => { el.handlers = {}; });
+Object.keys(windowHandlers).forEach((k) => delete windowHandlers[k]);
+byId["game-switch"].children = [];
+byId["collection-switch"].children = [];
+loadApp();
+assert(cards().length === 45, "a legacy #tp bookmark opens Twilight Princess");
+assert(locationStub.hash === "#tp-heartpieces", "the legacy bookmark self-heals to the renamed id");
+assert(store["zelda-tracker-game"] === "tp-heartpieces", "the legacy bookmark becomes the remembered selection");
 
 if (failures) { console.error(`\n${failures} failure(s)`); process.exit(1); }
 console.log("\nAll DOM tests passed.");

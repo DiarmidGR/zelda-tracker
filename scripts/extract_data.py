@@ -58,7 +58,7 @@ ASSETS = WEB / "assets"
 # UI uses for the collectibles ("heart pieces" vs "upgrades").
 GAMES = [
     {
-        "id": "alttp",
+        "id": "alttp-heartpieces",
         # Collections are grouped under a game for the two-tier switcher:
         # "game_id" selects the game tab, "game_title" its label.
         "game_id": "alttp",
@@ -116,7 +116,7 @@ GAMES = [
         },
     },
     {
-        "id": "tp",
+        "id": "tp-heartpieces",
         "game_id": "tp",
         "game_title": "Twilight Princess",
         "html_glob": "Twilight Princess*.html",
@@ -139,7 +139,7 @@ GAMES = [
         "world": None,
     },
     {
-        "id": "oot",
+        "id": "oot-heartpieces",
         "game_id": "oot",
         "game_title": "Ocarina of Time",
         "html_glob": "Ocarina of Time Heart Pieces*.html",

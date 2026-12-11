@@ -2,9 +2,10 @@
  *
  * Multi-game tracker: renders the collectibles (heart pieces or upgrades)
  * for the selected collection from window.ZELDA_GAMES, wires up search /
- * world / status filters, and persists "collected" state per collection in
- * localStorage. The switcher is two-tier: the first row picks a game, the
- * second picks one of that game's collections (Heart Pieces / Upgrades).
+ * world / status filters, persists "collected" state per collection in
+ * localStorage, and mirrors the selected collection in the URL hash so any
+ * view can be bookmarked or shared. The switcher is two-tier: the first row
+ * picks a game, the second picks one of that game's collections.
  * Games without a light/dark world dimension (e.g. Twilight Princess) simply
  * hide the world filter; collections without heart containers (e.g. the
  * Upgrades list) hide the heart-piece tracker and use a plain progress note.
@@ -16,6 +17,22 @@
   var STORE_PREFIX = "zelda-tracker-collected:";
   var LEGACY_STORE_KEY = "zelda-tracker-collected";
   var GAME_STORE_KEY = "zelda-tracker-game";
+
+  /* The heart-piece collections used to carry the bare game id ("alttp",
+   * "tp", "oot"); the explicit "-heartpieces" suffix now matches the other
+   * collections ("alttp-upgrades", "oot-skulltulas"). Stored progress, the
+   * remembered selection, pending sync deltas, old bookmarks and server
+   * rows under the bare names are folded onto the new ids — see
+   * migrateCollectionIds() and normalizeId(). */
+  var LEGACY_COLLECTION_IDS = {
+    alttp: "alttp-heartpieces",
+    tp: "tp-heartpieces",
+    oot: "oot-heartpieces",
+  };
+
+  function normalizeId(id) {
+    return LEGACY_COLLECTION_IDS[id] || id;
+  }
 
   /* ------------------------------------------------------------------ *
    * State                                                              *
@@ -45,11 +62,38 @@
     try {
       var legacy = localStorage.getItem(LEGACY_STORE_KEY);
       if (legacy === null) return;
-      var alttp = findGame("alttp");
+      var alttp = findGame("alttp-heartpieces");
       if (alttp && localStorage.getItem(storeKey(alttp)) === null) {
         localStorage.setItem(storeKey(alttp), legacy);
       }
       localStorage.removeItem(LEGACY_STORE_KEY);
+    } catch (e) { /* storage unavailable */ }
+  }
+
+  /* One-time migration for the collection-id rename: fold stored progress,
+   * the remembered selection and any pending sync deltas from the bare game
+   * ids onto the explicit "-heartpieces" ids, so nothing is lost. Old keys
+   * are removed once folded; a newer key already present wins. */
+  function migrateCollectionIds() {
+    try {
+      Object.keys(LEGACY_COLLECTION_IDS).forEach(function (old) {
+        var oldKey = STORE_PREFIX + old;
+        var newKey = STORE_PREFIX + LEGACY_COLLECTION_IDS[old];
+        if (localStorage.getItem(oldKey) !== null && localStorage.getItem(newKey) === null) {
+          localStorage.setItem(newKey, localStorage.getItem(oldKey));
+        }
+        localStorage.removeItem(oldKey);
+      });
+      var saved = localStorage.getItem(GAME_STORE_KEY);
+      if (saved && LEGACY_COLLECTION_IDS[saved]) {
+        localStorage.setItem(GAME_STORE_KEY, LEGACY_COLLECTION_IDS[saved]);
+      }
+      var queue = readQueue();
+      var stale = queue.some(function (c) { return !!LEGACY_COLLECTION_IDS[c.collection]; });
+      if (stale) {
+        queue.forEach(function (c) { c.collection = normalizeId(c.collection); });
+        writeQueue(queue);
+      }
     } catch (e) { /* storage unavailable */ }
   }
 
@@ -274,6 +318,12 @@
       .then(function (data) {
         var server = (data && data.progress && typeof data.progress === "object")
           ? data.progress : {};
+        // Rows saved before the collection-id rename carry the bare game
+        // ids; fold them onto the explicit ones so server progress survives.
+        Object.keys(server).forEach(function (k) {
+          var next = LEGACY_COLLECTION_IDS[k];
+          if (next && server[next] === undefined) server[next] = server[k];
+        });
         var queue = readQueue();
         var changed = false;
 
@@ -727,6 +777,38 @@
   });
 
   /* ------------------------------------------------------------------ *
+   * URL state                                                         *
+   * ------------------------------------------------------------------ */
+
+  // The selected collection is mirrored into the URL hash (#oot-skulltulas)
+  // so every view can be bookmarked or shared. The hash is the whole routing
+  // story: static hosts serve index.html for every path, a fragment never
+  // collides with real files, and the browser's own back/forward stack gives
+  // free navigation between selections.
+
+  function hashId() {
+    var h = location.hash.replace(/^#/, "");
+    // A pre-rename bookmark (#alttp) opens the renamed collection (#alttp-heartpieces).
+    return h ? normalizeId(h) : null;
+  }
+
+  function writeHash(id) {
+    var want = "#" + id;
+    if (location.hash !== want) location.hash = want;
+  }
+
+  // Back/forward jumps and hand-edited hashes. Our own writes always land on
+  // the id we already selected, so the equality check ignores them; unknown
+  // ids fall back through switchGame, which normalises the hash. A legacy
+  // spelling of the current selection rewrites itself to the new id.
+  window.addEventListener("hashchange", function () {
+    var id = hashId();
+    if (!id) return;
+    if (game && id === game.id) { writeHash(id); return; }
+    switchGame(id);
+  });
+
+  /* ------------------------------------------------------------------ *
    * Game / collection switching                                       *
    * ------------------------------------------------------------------ */
 
@@ -838,7 +920,10 @@
   function applyGameChrome() {
     var total = PIECES.length;
 
-    document.title = game.title + " Tracker";
+    // The tab title deliberately never follows the selection: it stays the
+    // site's name ("Zelda Tracker", from the page's <title>) so an open row
+    // of tabs reads consistently. The selection lives in the URL hash and
+    // the header instead.
 
     // Header identity: the game's title artwork is the centrepiece when one
     // exists (the active switcher tab already names the game, so the subtitle
@@ -904,6 +989,7 @@
     LBL = game.labels || { item: "heart piece", itemPlural: "heart pieces", collection: "Pieces of Heart" };
 
     try { localStorage.setItem(GAME_STORE_KEY, game.id); } catch (e) { /* ignore */ }
+    writeHash(game.id);
 
     collected = loadCollected(game);
     filters = { query: "", world: "all", status: "all" };
@@ -1027,12 +1113,16 @@
    * ------------------------------------------------------------------ */
 
   migrateLegacyProgress();
+  migrateCollectionIds();
   buildGameSwitch();
 
   var savedGameId = null;
   try { savedGameId = localStorage.getItem(GAME_STORE_KEY); } catch (e) { /* ignore */ }
 
-  switchGame(savedGameId); // falls back to the first game when unset or stale
+  // A hash in the URL wins over the remembered selection — a shared or
+  // bookmarked link must open exactly the view it points at. Falls back to
+  // the first game when both are unset or stale.
+  switchGame(hashId() || savedGameId);
 
   // account.js (loaded after this file) announces a confirmed session; the
   // tracker then reconciles with the server. Guests never reach startSync,

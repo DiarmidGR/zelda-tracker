@@ -29,7 +29,7 @@ new Function("window", fs.readFileSync(path.join(web, "assets/js/data.js"), "utf
 const games = window.ZELDA_GAMES;
 if (!Array.isArray(games) || games.length < 2) fail("window.ZELDA_GAMES missing or malformed");
 
-const expectedCounts = { alttp: 24, tp: 45, oot: 36, "alttp-upgrades": 18, "oot-skulltulas": 100 };
+const expectedCounts = { "alttp-heartpieces": 24, "tp-heartpieces": 45, "oot-heartpieces": 36, "alttp-upgrades": 18, "oot-skulltulas": 100 };
 const gameIds = new Set();
 const groupTitles = new Map();
 const groupIcons = new Map();
@@ -42,11 +42,11 @@ for (const g of games || []) {
     "heartRow", "gameId", "gameTitle", "labels", "heartPieces"]) {
     if (!(f in g)) fail(`game ${g.id}: missing field "${f}"`);
   }
-  const expectedGameId = { alttp: "alttp", tp: "tp", oot: "oot", "alttp-upgrades": "alttp", "oot-skulltulas": "oot" };
+  const expectedGameId = { "alttp-heartpieces": "alttp", "tp-heartpieces": "tp", "oot-heartpieces": "oot", "alttp-upgrades": "alttp", "oot-skulltulas": "oot" };
   if (expectedGameId[g.id] !== undefined && g.gameId !== expectedGameId[g.id]) {
     fail(`game ${g.id}: expected game group "${expectedGameId[g.id]}", got "${g.gameId}"`);
   }
-  const expectedHeartRow = { alttp: true, tp: true, oot: true, "alttp-upgrades": false, "oot-skulltulas": false };
+  const expectedHeartRow = { "alttp-heartpieces": true, "tp-heartpieces": true, "oot-heartpieces": true, "alttp-upgrades": false, "oot-skulltulas": false };
   if (expectedHeartRow[g.id] !== undefined && g.heartRow !== expectedHeartRow[g.id]) {
     fail(`game ${g.id}: expected heartRow ${expectedHeartRow[g.id]}, got ${g.heartRow}`);
   }
@@ -70,7 +70,7 @@ for (const g of games || []) {
       fail(`game ${g.id}: missing label "${f}"`);
     }
   }
-  const expectedPer = { alttp: 4, tp: 5, oot: 4, "alttp-upgrades": null, "oot-skulltulas": null };
+  const expectedPer = { "alttp-heartpieces": 4, "tp-heartpieces": 5, "oot-heartpieces": 4, "alttp-upgrades": null, "oot-skulltulas": null };
   if (expectedPer[g.id] !== undefined && g.piecesPerContainer !== expectedPer[g.id]) {
     fail(`game ${g.id}: expected ${expectedPer[g.id]} pieces per container, got ${g.piecesPerContainer}`);
   }
@@ -101,7 +101,19 @@ for (const g of games || []) {
   ok(`game ${g.id} "${g.title}": ${g.heartPieces.length} pieces — light: ${counts.light || 0}, dark: ${counts.dark || 0}, none: ${counts.null || 0}`);
 }
 
-// 3. All files referenced by index.html exist.
+// 3. Every "sync" reference must point at a collection that exists —
+//    the paired-tabs progress mirroring breaks silently otherwise.
+const collectionIds = new Set(games.map((g) => g.id));
+for (const g of games || []) {
+  for (const p of g.heartPieces || []) {
+    if (p.sync && !collectionIds.has(p.sync.collection)) {
+      fail(`${g.id} piece ${p.id}: sync points at unknown collection "${p.sync.collection}"`);
+    }
+  }
+}
+ok("all sync references point at known collections");
+
+// 4. All files referenced by index.html exist.
 for (const m of html.matchAll(/(?:href|src)="(assets\/[^"]+)"/g)) {
   if (!fs.existsSync(path.join(web, m[1]))) fail(`index.html references missing file: ${m[1]}`);
 }
