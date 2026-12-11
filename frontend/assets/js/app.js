@@ -800,15 +800,22 @@
     // `has-logo` lets CSS lay the artwork out beside the text on wide screens.
     elHeader.classList.toggle("has-logo", !!game.titleLogo);
     if (game.titleLogo) {
-      if (elLogo.getAttribute("src") !== game.titleLogo) {
+      var srcChanged = elLogo.getAttribute("src") !== game.titleLogo;
+      if (srcChanged) {
         elLogo.setAttribute("src", game.titleLogo);
       }
       elLogo.alt = game.gameTitle;
+      var wasHidden = elLogo.hidden;
       elLogo.hidden = false;
-      // Replay the entrance fade each time the game changes.
-      elLogo.classList.remove("in");
-      void elLogo.offsetWidth;
-      elLogo.classList.add("in");
+      // Replay the entrance fade only when the artwork actually changes —
+      // i.e. a game switch (or the logo becoming visible again). Switching
+      // collections within one game keeps the same logo and must not
+      // re-animate.
+      if (srcChanged || wasHidden) {
+        elLogo.classList.remove("in");
+        void elLogo.offsetWidth;
+        elLogo.classList.add("in");
+      }
       elSubtitle.textContent = "Collectible tracker";
     } else {
       elLogo.hidden = true;
