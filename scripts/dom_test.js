@@ -402,6 +402,10 @@ assert(byId["world-filter"].hidden === true, "world filter hidden for upgrades")
 assert(byId["stats-label"].textContent === "Upgrades", "stats label switches to Upgrades");
 assert(byId["result-count"].textContent.includes("upgrades"), "result count says upgrades");
 assert(store["zelda-tracker-game"] === "alttp-upgrades", "upgrades game persisted to localStorage");
+const upgThumbImg = cards()[0].querySelector(".card-thumb")
+  .children.find((c) => c.tagName === "IMG");
+assert(upgThumbImg.classList.contains("pixelated"),
+  "ALttP upgrades are pixel art and keep the pixelated treatment");
 
 // 16 of the 18 upgrades carry an equipment-category tag; Bomb Capacity and
 // the Magic Meter are standalone sections with no category.
@@ -555,10 +559,14 @@ assert(JSON.parse(store[UPGRADES_KEY]).length === 0, "reset mirrors onto the upg
 const OOT_KEY = "zelda-tracker-collected:oot";
 gameBtns[2].click(); // Ocarina of Time
 
-assert(byId["collection-switch"].children.length === 2 &&
+assert(byId["collection-switch"].children.length === 3 &&
   byId["collection-switch"].children[0].dataset.collection === "oot" &&
-  byId["collection-switch"].children[1].dataset.collection === "oot-skulltulas",
-  "OoT collection switcher shows Heart Pieces + Gold Skulltulas");
+  byId["collection-switch"].children[1].dataset.collection === "oot-skulltulas" &&
+  byId["collection-switch"].children[2].dataset.collection === "oot-upgrades",
+  "OoT collection switcher shows Heart Pieces + Gold Skulltulas + Upgrades");
+assert(byId["collection-switch"].children[2].textContent === "Upgrades" &&
+  byId["collection-switch"].children[2].querySelectorAll(".collection-icon").length === 0,
+  "third OoT tab is Upgrades with no collection emblem");
 assert(byId["collection-switch"].children[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
   "OoT Heart Pieces tab shows the heart-container emblem");
 assert(byId["collection-switch"].children[1].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/skulltula.png",
@@ -673,6 +681,48 @@ assert(byId["complete-text"].textContent.includes("Gold Skulltulas"),
   "completion banner uses the Gold Skulltulas collection name");
 byId["btn-reset"].click();
 assert(byId["count-collected"].textContent === "0", "reset clears Gold Skulltulas progress");
+
+/* ------------------------------------------------------------------ *
+ * Switch to Ocarina of Time — Upgrades                                *
+ * ------------------------------------------------------------------ */
+
+const OOT_UPGRADES_KEY = "zelda-tracker-collected:oot-upgrades";
+const ootUpgBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "oot-upgrades");
+assert(ootUpgBtn !== undefined && ootUpgBtn.textContent === "Upgrades",
+  "OoT collection switcher offers the Upgrades tab");
+ootUpgBtn.click();
+
+assert(document.title.includes("Upgrades"), "title updates for the OoT Upgrades collection");
+assert(logo.getAttribute("src") === "assets/titles/oot.webp",
+  "header logo keeps OoT artwork for its Upgrades tab");
+assert(cards().length === 27, "OoT Upgrades grid renders 27 cards");
+assert(byId["heart-row"].hidden === true, "heart-row tracker hidden for OoT Upgrades");
+assert(byId["stats-total"].textContent === "/ 27", "OoT Upgrades stats total reads / 27");
+assert(byId["stats-label"].textContent === "Upgrades", "stats label switches to Upgrades");
+assert(store["zelda-tracker-game"] === "oot-upgrades",
+  "OoT Upgrades game persisted to localStorage");
+const ootThumb = cards()[0].querySelector(".card-thumb");
+const ootThumbImg = ootThumb.children.find((c) => c.tagName === "IMG");
+assert(ootThumb.classList.contains("sprite"),
+  "OoT Upgrades thumbnails use the centred sprite layout");
+assert(!ootThumbImg.classList.contains("pixelated"),
+  "OoT upgrade icons are smooth renders and skip the pixelated treatment");
+
+// Lightbox: sprite layout without the pixelated treatment, upgrade name shown
+cards()[0].click();
+assert(byId["lightbox-location"].textContent === "Initial Bomb Bag",
+  "OoT Upgrades lightbox shows the upgrade name");
+assert(byId["lightbox-img"].classList.contains("sprite") &&
+  !byId["lightbox-img"].classList.contains("pixelated"),
+  "OoT Upgrades lightbox image keeps the sprite layout without pixelated");
+byId["lightbox-close"].click();
+
+const seedCard = cards().find((c) => c.textContent.includes("Initial Deku-Seed Bag"));
+const seedTag = seedCard && seedCard.querySelector(".category");
+assert(seedTag !== null && seedTag.textContent === "Deku-Seed Bag",
+  "seed-bag category tag shows the Switch 2 name, not the wiki slash-heading");
+
+assert(store[OOT_UPGRADES_KEY] === undefined, "OoT Upgrades progress starts empty");
 
 if (failures) { console.error(`\n${failures} failure(s)`); process.exit(1); }
 console.log("\nAll DOM tests passed.");

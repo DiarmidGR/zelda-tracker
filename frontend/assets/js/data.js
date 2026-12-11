@@ -2895,6 +2895,429 @@ window.ZELDA_GAMES = [
     ]
   },
   {
+    "id": "oot-upgrades",
+    "title": "Ocarina of Time — Upgrades",
+    "titleLogo": "assets/titles/oot.webp",
+    "navIcon": "assets/icons/oot.png",
+    "collectionIcon": null,
+    "piecesPerContainer": null,
+    "heartRow": false,
+    "gameId": "oot",
+    "gameTitle": "Ocarina of Time",
+    "labels": {
+      "item": "upgrade",
+      "itemPlural": "upgrades",
+      "collection": "Upgrades"
+    },
+    "heartPieces": [
+      {
+        "id": 1,
+        "image": "assets/hearts/oot-upgrades/initial-bomb-bag.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Initial Bomb Bag",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Initial_Bomb_Bag",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Bomb Bag",
+        "description": "The Bomb Bag is the dungeon item of Dodongo Cavern. It holds 20 bombs. It can be upgraded twice, to the Big Bomb Bag (Bigger Bomb Bag in the Switch 2 version) and Biggest Bomb Bag. Which order the upgrades are performed in does not matter, each will upgrade Link's carrying capacity by 10 bombs, to an ultimate maximum of 40.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 2,
+        "image": "assets/hearts/oot-upgrades/bombchu-bowling-alley-upgrade.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Bombchu Bowling Alley Upgrade",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Bombchu_Bowling_Alley_Upgrade",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Bomb Bag",
+        "description": "One Bomb Bag upgrade is available at the Bombchu Bowling Alley as a prize for hitting all three targets once, using a maximum of 10 Bombchu. In Ocarina of Time (N64) and Ocarina of Time 3D, there are four other prizes; which one Link is playing for is shown only after he has paid. In Ocarina of Time (Switch 2), it is always the second reward in Bombchu Bowling.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 3,
+        "image": "assets/hearts/oot-upgrades/hot-rodder-goron-upgrade.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Hot Rodder Goron Upgrade",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Hot_Rodder_Goron_Upgrade",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Bomb Bag",
+        "description": "The other Bomb Bag upgrade is available in Goron City. By using a bomb to stop the giant Hot Rodder Goron from rolling near the sign within the enclosed corridor, he will upgrade Link's Bomb Bag by 10 bombs.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 4,
+        "image": "assets/hearts/oot-upgrades/initial-deku-seed-bag.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Initial Deku-Seed Bag",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Initial_Deku-Seed_Bag",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Deku-Seed Bag",
+        "description": "The Fairy Slingshot is the dungeon item Inside the Deku Tree, and comes with a Deku Seeds Bullet Bag or Deku-Seed Bag which holds 30 Deku Seeds. This can be upgraded twice, each time increasing the capacity by 10 Deku Seeds, to an ultimate maximum of 50 Deku Seeds. Which order the upgrades are performed in makes no difference:",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 5,
+        "image": "assets/hearts/oot-upgrades/lost-woods-target-upgrade.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Lost Woods Target Upgrade",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Lost_Woods_Target_Upgrade",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Deku-Seed Bag",
+        "description": "Coming into the Lost Woods from the northern exit from Kokiri Forest, turn right and go through the doorway to find a target hanging from a dead tree. Using the Fairy Slingshot to shoot the centre three times in a row will lead the Deku Scrub on top of the stump to walk out and spit an upgraded Deku-Seed Bag to Link.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 6,
+        "image": "assets/hearts/oot-upgrades/market-shooting-gallery-upgrade.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Market Shooting Gallery Upgrade",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Market_Shooting_Gallery_Upgrade",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Deku-Seed Bag",
+        "description": "Successfully shooting all the targets with the Fairy Slingshot within one game of the Shooting Gallery in the Hyrule Castle Town Market gives an upgraded Deku-Seed Bag as the prize.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 7,
+        "image": "assets/hearts/oot-upgrades/initial-deku-nut-bag.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Initial Deku-Nut Bag",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Initial_Deku-Nut_Bag",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Deku-Nut Bags",
+        "description": "Link can carry up to 20 Deku Nuts, useful for stunning enemies, from the start of Ocarina of Time. In Ocarina of Time (Switch 2), they are held in a Deku-Nut Bag.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 8,
+        "image": "assets/hearts/oot-upgrades/business-scrub-deku-nut-upgrade.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Business Scrub Deku Nut Upgrade",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Business_Scrub_Deku_Nut_Upgrade",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Deku-Nut Bags",
+        "description": "A boulder outside the Sacred Grove conceals a Secret Grotto. Destroying the boulder with a bomb opens the grotto, which holds two Business Scrubs. Bounce back the nuts they launch and then go speak to the first one, who will sell Link a Deku Nut capacity upgrade for 40 Rupees.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 9,
+        "image": "assets/hearts/oot-upgrades/forest-stage-deku-nut-upgrade.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Forest Stage Deku Nut Upgrade",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Forest_Stage_Deku_Nut_Upgrade",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Deku-Nut Bags",
+        "description": "Deep in the Lost Woods is the Forest Stage. If Link goes inside wearing the Mask of Truth, the young Deku Scrubs will react. Then go and speak to the Forest Stage Leader, who will tell Link that all of the Deku Scrubs agree that he has a horrible face, but they will give Link a larger Deku-Nut Bag to make him go away.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 10,
+        "image": "assets/hearts/oot-upgrades/initial-deku-stick-bag.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Initial Deku-Stick Bag",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Initial_Deku-Stick_Bag",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Deku-Stick Bag",
+        "description": "Link can carry up to 10 Deku Sticks from the start of Ocarina of Time. They are useful for lighting torches and deal twice the damage of the Kokiri Sword, but break upon hitting any object and cannot be used as Adult Link. In Ocarina of Time (Switch 2), this carrying capacity is held in a Deku-Stick Bag.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 11,
+        "image": "assets/hearts/oot-upgrades/business-scrub-deku-stick-upgrade.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Business Scrub Deku Stick Upgrade",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Business_Scrub_Deku_Stick_Upgrade",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Deku-Stick Bag",
+        "description": "Below the bridge connecting Kokiri Forest to Hyrule Field, there is a Business Scrub. Bounce back the nuts they launch and, once stunned, they will sell Link a larger Deku-Stick Bag for 40 Rupees.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 12,
+        "image": "assets/hearts/oot-upgrades/forest-stage-deku-stick-upgrade.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Forest Stage Deku Stick Upgrade",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Forest_Stage_Deku_Stick_Upgrade",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Deku-Stick Bag",
+        "description": "Deep in the Lost Woods is the Forest Stage. If Link goes inside wearing the Skull Mask, the young Deku Scrubs will react. Then go and speak to the Forest Stage Leader, who will tell Link that all of the Deku Scrubs agree that he looks like their totem, so they will reward him with a larger Deku-Stick Bag.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 13,
+        "image": "assets/hearts/oot-upgrades/silver-scale.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Silver Scale",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Silver_Scale",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Dive Time Up",
+        "description": "The Silver Scale allows Link to dive up to six metres deep. It is the prize for the Diving Game in Zora Domain. Link must collect all the rupees - scales, in the Switch 2 version - thrown down the waterfall by the game owner within the time limit, then return to claim his prize. This is required to obtain Ruto's Letter, and use the warps between Zora Domain & Lake Hylia (unless the Domain is frozen), and between the Lost Woods and Zora River.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 14,
+        "image": "assets/hearts/oot-upgrades/golden-scale.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Golden Scale",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Golden_Scale",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Dive Time Up",
+        "description": "The Golden Scale allows Link to dive up to nine metres deep. It is the prize at the Fishing Pond at Lake Hylia for catching a fish weighting 13 pounds or more in the N64 version and Ocarina of Time 3D, or 60cm or more in length in the Switch 2 version, then giving it to the owner. It is not required to complete the game, but allows Link to get a Piece of Heart from the Lake Scientist by diving to touch the pool floor in the Lakeside Laboratory.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 15,
+        "image": "assets/hearts/oot-upgrades/gift-of-improved-spin.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Gift of Improved Spin",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Gift_of_Improved_Spin",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "This upgrades Link's basic Spin Attack to have a wider, magically-enhanced area of effect. In Ocarina of Time (N64) and Ocarina of Time 3D, this is obtained from the Great Fairy of Courage on the Death Mountain Summit along with a Magic Meter, and using it costs magic. In Ocarina of Time (Switch 2), it is obtained from the same Great Fairy, but they now reside in the \"Dead End\" at Hyrule Castle, and must be obtained after the Death Mountain Summit Great Fairy (who is now a Great Fairy of Magic who grants Din's Fire), who now requires an \"offering\" of 50 rupees. However, it does not cost magic to use.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 16,
+        "image": "assets/hearts/oot-upgrades/gift-of-halved-damage.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Gift of Halved Damage",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Gift_of_Halved_Damage",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "The Gift of Halved Damage is obtained from the Great Fairy of Courage in the grounds around Ganondorf's Castle. The Golden Gauntlets are required to move the giant stone, near the remains of the gatehouse of Hyrule Castle, out of the way to allow Link to enter the Great Fairy's Fountain. The enhanced defensive power is visually shown by adding a line around Link's Heart Containers (white in the N64 version and Ocarina of Time 3D, golden in the Switch 2 version).",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 17,
+        "image": "assets/hearts/oot-upgrades/initial-magic-meter.png",
+        "imageWidth": 112,
+        "imageHeight": 26,
+        "location": "Initial Magic Meter",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Initial_Magic_Meter",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Magic Meter",
+        "description": "Obtained from the Great Fairy on the summit of Death Mountain. Darunia tells Link to go and see her immediately after the completion of Dodongo Cavern. Travelling to the summit of the Death Mountain Trail from there leads to a bombable wall on top, which opens the Great Fairy's Fountain. Playing Zelda's Lullaby on the Triforce mark (and making an \"offering\" of 25 rupees in the Switch 2 version) inside summons the Great Fairy, who endows Link with magic and another reward.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 18,
+        "image": "assets/hearts/oot-upgrades/gift-of-doubled-magic.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Gift of Doubled Magic",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Gift_of_Doubled_Magic",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Magic Meter",
+        "description": "Obtained from the Great Fairy of Wisdom inside the Death Mountain Crater. The Megaton Hammer from the Fire Temple is required to break the boulders and allow entry to the Great Fairy's Fountain. Again, playing Zelda's Lullaby on the Triforce mark summons the fairy, who grants her boon - in the Switch 2 version, for a cost of 200 rupees.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 19,
+        "image": "assets/hearts/oot-upgrades/initial-quiver.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Initial Quiver",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Initial_Quiver",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Quiver",
+        "description": "The Fairy Bow is the dungeon item of the Forest Temple, and comes with a Quiver which holds 30 Arrows. This can be upgraded twice, each time increasing the capacity by 10 arrows, to an ultimate maximum of 50 arrows. Which order the upgrades are performed in makes no difference:",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 20,
+        "image": "assets/hearts/oot-upgrades/kakariko-village-shooting-gallery-upgrade.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Kakariko Village Shooting Gallery Upgrade",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Kakariko_Village_Shooting_Gallery_Upgrade",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Quiver",
+        "description": "After obtaining the Fairy Bow, successfully shooting all the targets with arrows within one game of the Shooting Gallery in Kakariko Village gives an upgraded Quiver as the prize.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 21,
+        "image": "assets/hearts/oot-upgrades/horseback-archery-upgrade.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Horseback Archery Upgrade",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Horseback_Archery_Upgrade",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Quiver",
+        "description": "If Link scores 1000 points at Horseback Archery, the Gerudo Master of Horseback Archery will tell Link to \"set a new goal of 1,500 points and try again\". Beating the 1500 point target after this point will lead her to give Link her personal quiver as an upgrade. In the Switch 2 version, the targets are reduced to 750 points and 1400 points, respectively; and both can be earned from a single run.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 22,
+        "image": "assets/hearts/oot-upgrades/goron-bracelet.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Goron Bracelet",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Goron_Bracelet",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Strength Upgrades",
+        "description": "The Goron Bracelet allows Link to pick up Bomb Flowers, and is required to beat the game. It is obtained from Darunia after playing Zelda's Lullaby to get into his room in Goron City, and then Saria's Song to cheer him up.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 23,
+        "image": "assets/hearts/oot-upgrades/silver-gauntlets.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Silver Gauntlets",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Silver_Gauntlets",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Strength Upgrades",
+        "description": "The Silver Gauntlets allow Adult Link to push aside the massive stone preventing him from entering the Spirit Temple. They are obtained as the dungeon item for Young Link in the Spirit Temple, but can only be used as Adult Link.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 24,
+        "image": "assets/hearts/oot-upgrades/golden-gauntlets.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Golden Gauntlets",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Golden_Gauntlets",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Strength Upgrades",
+        "description": "The Golden Gauntlets allow Adult Link to throw aside the massive pillar blocking the way to the Light Barrier (And Fire Barrier in the Switch 2 version) inside Ganondorf's Castle, and another one blocking the Great Fairy's Fountain in the area outside the castle where the Great Fairy of Courage resides and will double his defensive power. They are found in a chest in the Shadow Barrier trial within Ganondorf's Castle itself.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 25,
+        "image": "assets/hearts/oot-upgrades/kokiri-wallet.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Kokiri Wallet",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Kokiri_Wallet",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Wallet",
+        "description": "Link can carry only 99 rupees at once in the beginning of Ocarina of Time (N64) and Ocarina of Time 3D; or 200 rupees in Ocarina of Time (Switch 2), where his starting wallet is named as the Kokiri Wallet. There are two wallet upgrades he can obtain to change this:",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 26,
+        "image": "assets/hearts/oot-upgrades/adult-s-wallet.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Adult's Wallet",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Adult%27s_Wallet",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Wallet",
+        "description": "Collecting 10 Gold Skulltula Tokens and going to the House of Skulltula in Kakariko Village will lead the newly uncursed family member to give Link a bigger wallet, holding 200 rupees. In Ocarina of Time (Switch 2), the Cursed Rich Man gives the reward, and the Adult's Wallet holds 500 rupees.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 27,
+        "image": "assets/hearts/oot-upgrades/giant-s-wallet.png",
+        "imageWidth": 140,
+        "imageHeight": 140,
+        "location": "Giant's Wallet",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Giant%27s_Wallet",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": "Wallet",
+        "description": "After Link collects 30 Gold Skulltula Tokens, he can return to the House of Skulltula, where another newly uncursed family member will upgrade his wallet once again, to hold 500 rupees. In Ocarina of Time (Switch 2), the Cursed Rich Man gives the reward, and the Giant's Wallet holds 1000 rupees.",
+        "sprite": true,
+        "pixelated": false
+      }
+    ]
+  },
+  {
     "id": "alttp-upgrades",
     "title": "A Link to the Past — Upgrades",
     "titleLogo": "assets/titles/alttp.webp",
@@ -2922,7 +3345,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Arrows",
         "description": "When Link first gets the Bow and Arrow he can hold a maximum of 30 Arrows. This can be upgraded all the way to 70 Arrows. Go to the Pond of Happiness which is located in the cave in the middle of Lake Hylia at the southeast portion of the Overworld. You will need Flippers in order to reach the island. Go inside and you will find a lake. It will ask if you would like to throw in Rupees. Throw in the biggest amount that it allows. It will say that you will have good luck or bad luck. Wait about 20 seconds and go to the pond again and throw in some more Rupees. Although on the Switch version of the game, you do not need to leave the pond area at all to continue throwing in Rupees. It will automatically restart the process about every 8 seconds. Once the total reaches 100 Rupees, a Fairy will come up and ask if you would like to upgrade Arrows or Bombs. It will upgrade your capacity, and you can keep upgrading until you reach a total of 70 Arrows.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 2,
@@ -2937,6 +3361,7 @@ window.ZELDA_GAMES = [
         "category": "Arrows",
         "description": "After Link has acquired the Fifth and Sixth Crystal, he can buy a Super Bomb at the Bomb Shop, which is the Dark World counterpart of Link's house. Buy one and it will follow you around. Walk with the Super Bomb around the overworld to the Pyramid of Power found right in the center of the map. There is a crack in the wall on the left portion of the Pyramid and the bomb can be used to blow open a hole. Inside, you'll find a Fairy, and if you throw in the Bow and Arrow, the fairy will return it to you and will give you the Silver Arrows. These are much more powerful and will kill almost every basic enemy with a single shot. They are required in order to defeat Ganon using traditional means.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 18
@@ -2955,6 +3380,7 @@ window.ZELDA_GAMES = [
         "category": null,
         "description": "When Link first acquires some Bombs, he can hold a maximum of 10 Bombs. This can be upgraded all the way to 50 Bombs. Go to the Pond of Happiness which is located in the cave in the middle of Lake Hylia at the southeast portion of the Overworld. You will need Flippers in order to reach the island. Go inside and you will find a lake. It will ask if you would like to throw in Rupees. Throw in the biggest amount that it allows. It will say that you will have good luck or bad luck. Wait about 20 seconds and go to the pond again and throw in some more Rupees. Once the total reaches 100 Rupees, a Fairy will come up and ask if you would like to upgrade Arrows or Bombs. It will upgrade your capacity, and you can keep upgrading until you reach a total of 50 Bombs.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 19
@@ -2972,7 +3398,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": null,
         "description": "In the small area at the east side of Kakariko Village, where there is a single building, there is a cave with a hole next to it. Go up the stairs and use your Magic Hammer to pound the peg and then jump down into the hole. Walk up a screen and you'll find a green structure with a little bowl. Sprinkle some Magic Powder on it and a Bat will come out and cast a spell at you. This will make it so magical items will only consume half of the magic that they originally used. The bat makes it seem like he's hurting you, but he's actually helping you.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 5,
@@ -2987,6 +3414,7 @@ window.ZELDA_GAMES = [
         "category": "Boomerangs",
         "description": "While you walk through Hyrule Castle for the first time, you'll come across a treasure chest with the Boomerang. It can fetch items on the ground for you, as well as stun enemies.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 20
@@ -3005,6 +3433,7 @@ window.ZELDA_GAMES = [
         "category": "Boomerangs",
         "description": "You can upgrade to the Magical Boomerang at the Waterfall of Wishing, located near the northeast portion of the Overworld. After acquiring the Flippers, simply walk into the waterfall, located just before the entrance to Zora's Waterfall. Inside you will find a pond where you can toss an item inside. Drop the Boomerang and the Fairy will appear and give you the upgraded Boomerang. This one is red and sparkly, but the big change is that it keeps flying until it hits the edge of the screen. This helps a lot in later dungeons where you can use this to hit a switch in the distance and retrieve items that are further away.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 21
@@ -3023,6 +3452,7 @@ window.ZELDA_GAMES = [
         "category": "Swords",
         "description": "Link's Uncle will give you this sword at the very beginning of the quest when Link ventures to Hyrule Castle. While it functions as Link's primary weapon for the early part of the quest, it is one of the weakest weapons that he has in his arsenal.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 1
@@ -3041,6 +3471,7 @@ window.ZELDA_GAMES = [
         "category": "Swords",
         "description": "After acquiring all three Pendants of Virtue, Link can go to the northwestern corner of the Lost Woods where he can pull the Master Sword from its pedestal. This sword is twice as powerful as the Fighter's Sword and it will shoot beam blades when Link has full health. This item is required to break the barrier that leads to the Hyrule Castle Tower, where Agahnim awaits.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 2
@@ -3059,6 +3490,7 @@ window.ZELDA_GAMES = [
         "category": "Swords",
         "description": "In the Dark World, go to the area just south of the Village of Outcasts, located where the Library was in the Light World. Use the Titan's Mitt to lift the rock and you'll find the Cursed Dwarven Swordsmith here. Talk with him and he will start to follow right behind you. Return to the Light World and head to the building that is one screen east of the main portion of Kakariko Village. Inside you can reunite the Dwarven Swordsmiths. Leave the house and go back in, and ask them to temper your sword, and they will do so for 10 Rupees. They will take it from you and will tell you to return shortly. Just leave the building, walk away for one screen, and then return to get the Tempered Sword. This red sword wields double the attack power as the Master Sword.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 3
@@ -3077,6 +3509,7 @@ window.ZELDA_GAMES = [
         "category": "Swords",
         "description": "After Link has acquired the Fifth and Sixth Crystal, he can buy a Super Bomb at the Bomb Shop, which is located in the Dark World, right where Link's house was. Buy one and it will follow you around. Walk with the Super Bomb around the overworld to the Pyramid of Power found right in the center of the map. There is a crack in the wall on the left portion of the Pyramid and the bomb can be used to blow open a hole. Inside, you'll find a Fairy, and if you throw in the Tempered Sword, the fairy will return it to you and will give you the upgraded Golden Sword. This is the strongest sword in the game dealing twice the damage of the Tempered Sword and four times the damage as the Master Sword.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 4
@@ -3095,6 +3528,7 @@ window.ZELDA_GAMES = [
         "category": "Shields",
         "description": "Link's Uncle will give you this shield at the very beginning of the quest when Link ventures to Hyrule Castle. It is the weakest shield in the game and is not able to block many attacks at all.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 5
@@ -3113,6 +3547,7 @@ window.ZELDA_GAMES = [
         "category": "Shields",
         "description": "Link can get the Red Shield two different ways. It is sold in a shop in the Dark World for 500 Rupees, but the free way to get it is by getting it right after you get the Zora Flippers. Once you get the Zora Flippers and leave Zora's Waterfall. There is a small waterfall located at the top-left of the area just outside of Zora's Waterfall. Swim into the waterfall and it will take you to a fountain. It will ask you to throw something in. Throw in your Fighter's Shield and in return the fairy will give you the Red Shield. This upgrade allows Link to block weak fire attacks.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 6
@@ -3131,6 +3566,7 @@ window.ZELDA_GAMES = [
         "category": "Shields",
         "description": "The Mirror Shield is the dungeon item found in Turtle Rock. It is much stronger than any other shield in the game, and it can block strong beam attacks. While it is the dungeon item of Turtle Rock, it is a completely optional item.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 7
@@ -3149,6 +3585,7 @@ window.ZELDA_GAMES = [
         "category": "Mails",
         "description": "The Green Jerkin is the one that Link has at the very start of the game. It is Link's classic green tunic and it will be the tunic worn through the majority of Link's quest.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 8
@@ -3167,6 +3604,7 @@ window.ZELDA_GAMES = [
         "category": "Mails",
         "description": "The Blue Mail is the dungeon item found in the fifth dungeon of the Dark World, the Ice Palace. This will reduce the damage that Link takes from attacks by 1/2. This tunic is completely optional during Link's quest.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 9
@@ -3185,6 +3623,7 @@ window.ZELDA_GAMES = [
         "category": "Mails",
         "description": "The Red Mail is the final dungeon item that Link will acquire, found deep within Ganon's Tower. Link will take 1/2 the amount of damage he took with the Blue Mail, or 1/4 the amount of damage he took while wearing the Green Mail. This tunic is completely optional during Link's quest.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 10
@@ -3203,6 +3642,7 @@ window.ZELDA_GAMES = [
         "category": "Gloves",
         "description": "The Power Glove is the dungeon item of the Desert Palace. It gives Link the ability to lift up the white rocks, allowing Link to traverse new areas of the Overworld, as well as uncover new secrets.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 12
@@ -3221,6 +3661,7 @@ window.ZELDA_GAMES = [
         "category": "Gloves",
         "description": "Found as the dungeon item in Thieves' Town, the Titan's Mitt lets you lift up the black, heavy rocks found throughout the game. This item is required to navigate portions of the world, including being able to reach each of the final three crystals in the Dark World.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 13
@@ -3257,6 +3698,7 @@ window.ZELDA_GAMES = [
         "category": "Equipment",
         "description": "The Fighter's Sword is the first weapon Link possesses. He receives it from his Uncle in the basement of Hyrule Castle.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 7
@@ -3275,6 +3717,7 @@ window.ZELDA_GAMES = [
         "category": "Equipment",
         "description": "The Master Sword is found in the Lost Woods and is the second sword. Link is able to draw the weapon from its resting place once he has retrieved the three pendants from the Eastern Palace, Desert Palace, and Tower of Hera.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 8
@@ -3293,6 +3736,7 @@ window.ZELDA_GAMES = [
         "category": "Equipment",
         "description": "Reunite the Dwarven Swordsmiths and pay them 10 Rupees to temper the sword. Return later to obtain the Tempered Sword.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 9
@@ -3311,6 +3755,7 @@ window.ZELDA_GAMES = [
         "category": "Equipment",
         "description": "After obtaining the Tempered Sword and finding the Cursed Fairy in the Pyramid of Power, Link can throw in the Tempered Sword to receive the Golden Sword upgrade.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 10
@@ -3329,6 +3774,7 @@ window.ZELDA_GAMES = [
         "category": "Equipment",
         "description": "The Fighter's Shield is the first shield acquired in the game, and is received from Link's Uncle.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 11
@@ -3347,6 +3793,7 @@ window.ZELDA_GAMES = [
         "category": "Equipment",
         "description": "The Red Shield is an upgraded version of the Fighter's Shield, as it can protect Link from small fireballs fired by River Zoras and other creatures.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 12
@@ -3365,6 +3812,7 @@ window.ZELDA_GAMES = [
         "category": "Equipment",
         "description": "The Mirror Shield is found in Turtle Rock. It is able to reflect lasers from Laser Eyes.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 13
@@ -3383,6 +3831,7 @@ window.ZELDA_GAMES = [
         "category": "Equipment",
         "description": "The Green Jerkin is Link's starting outfit, and offers no special protection.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 14
@@ -3401,6 +3850,7 @@ window.ZELDA_GAMES = [
         "category": "Equipment",
         "description": "The Blue Mail is the second outfit found, and is located in the Ice Palace. It reduces the overall damage Link receives by 50%.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 15
@@ -3419,6 +3869,7 @@ window.ZELDA_GAMES = [
         "category": "Equipment",
         "description": "The Red Mail is the third and final outfit, and is located in Ganon's Tower. It reduces the overall damage Link receives by 75%.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 16
@@ -3436,7 +3887,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Equipment",
         "description": "The Pegasus Boots allow Link to charge at high speeds with his sword, as well as smash certain rocks. They are obtained from Sahasrahla after gaining the Pendant of Courage in the Eastern Palace.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 12,
@@ -3451,6 +3903,7 @@ window.ZELDA_GAMES = [
         "category": "Equipment",
         "description": "The Power Gloves allow Link to lift small and large gray stones, and are found in the Desert Palace.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 17
@@ -3469,6 +3922,7 @@ window.ZELDA_GAMES = [
         "category": "Equipment",
         "description": "The Titan's Mitts are the upgraded version of the Power Gloves, allowing Link to lift black rocks. They are acquired in Thieves' Town.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 18
@@ -3486,7 +3940,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Equipment",
         "description": "Zora's Flippers allow Link to swim in deeper water without drowning. They can be purchased at the hefty price of 500 Rupees at Zora's Waterfall.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 15,
@@ -3500,7 +3955,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Equipment",
         "description": "The Moon Pearl enables Link to keep his original form upon entering the Dark World. It is obtained in the Tower of Hera.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 16,
@@ -3514,7 +3970,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Inventory",
         "description": "The Lamp is the first item found in A Link to the Past. Found in a chest in Link's house, it relies on magic to light candles found in various places.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 17,
@@ -3528,7 +3985,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Inventory",
         "description": "The Bow is a projectile weapon found in the Eastern Palace. Link starts out only being able to carry 30 arrows, but can carry as many as 70 by donating Rupees at the Pond of Happiness.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 18,
@@ -3543,6 +4001,7 @@ window.ZELDA_GAMES = [
         "category": "Inventory",
         "description": "The Silver Arrows can be found by tossing the bow in the fountain at the Pyramid of Power. The Silver Arrows are needed to defeat Ganon.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 2
@@ -3561,6 +4020,7 @@ window.ZELDA_GAMES = [
         "category": "Inventory",
         "description": "The Bombs are explosive items that Link can place to damage walls, enemies, and activate switches. They are available in most shops and can be found in dungeons. Link starts out only being able to carry 10 bombs at a time, but can hold a maximum of 50 by donating Rupees at the Pond of Happiness.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 3
@@ -3579,6 +4039,7 @@ window.ZELDA_GAMES = [
         "category": "Inventory",
         "description": "The Boomerang is a ranged weapon that can be used to stun enemies or activate switches. It is found in Hyrule Castle on the way to rescuing Princess Zelda.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 5
@@ -3597,6 +4058,7 @@ window.ZELDA_GAMES = [
         "category": "Inventory",
         "description": "The Magical Boomerang is an upgraded version of the previous Boomerang, having the ability to fly farther and cut down plants. It is found by throwing the normal boomerang into the Waterfall of Wishing.",
         "sprite": true,
+        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 6
@@ -3614,7 +4076,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Inventory",
         "description": "The Bug Catching Net is used to catch bugs and fairies. It is given to Link by the sick child in Kakariko Village.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 23,
@@ -3628,7 +4091,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Inventory",
         "description": "The Hookshot is an item used to latch on to certain things such as items and chests and draw Link to them like a mechanical Grappling Hook. It is found in the Swamp Palace.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 24,
@@ -3642,7 +4106,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Inventory",
         "description": "The Mushroom is used by Syrup to make Magic Powder. It can be found in Lost Woods.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 25,
@@ -3656,7 +4121,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Inventory",
         "description": "Magic Powder is an item used to create fires or turn enemies into something else. It is acquired by bringing the Mushroom from the Lost Woods to Syrup.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 26,
@@ -3670,7 +4136,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Inventory",
         "description": "The Fire Rod is an item that spits out balls of fire and is capable of burning most enemies. It can also be used to light torches from a distance, and is found in Skull Woods.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 27,
@@ -3684,7 +4151,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Inventory",
         "description": "The Ice Rod is an item that shoots out a blue beam to freeze enemies. It is found in a cave on the eastern shore of Lake Hylia.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 28,
@@ -3698,7 +4166,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Inventory",
         "description": "The Magic Hammer is an item used for flipping over enemies, or penetrating their hard outer shells. It is also used to knock down certain fence posts blocking Link's path, and is found in the Dark Palace.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 29,
@@ -3712,7 +4181,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Inventory",
         "description": "The flute is an instrument used to teleport to one of eight locations via bird-travel. It is acquired by digging it up in the Haunted Grove.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 30,
@@ -3726,7 +4196,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Inventory",
         "description": "The Book of Mudora is a book used to translate the Ancient Hyrulean Language in various places throughout the game. It is found in the House of Books south of Kakariko Village.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 31,
@@ -3740,7 +4211,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Inventory",
         "description": "Link can use the shovel to help find Flute Boy's flute. It is replaced with the Flute afterwards.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 32,
@@ -3754,7 +4226,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Inventory",
         "description": "The Cane of Somaria is used to create blocks out of thin air, and is found in the sixth dungeon: Misery Mire.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 33,
@@ -3768,7 +4241,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Inventory",
         "description": "The Cane of Byrna is used to protect Link by rapidly spinning around him, forming a protective barrier against most enemies. It is found in a cave on Death Mountain.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 34,
@@ -3782,7 +4256,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Inventory",
         "description": "The Magic Cape is used to turn Link invisible, rendering him invincible for a short time as well as allowing him to pass through obstacles. It can be found in the Graveyard in the Light World.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 35,
@@ -3796,7 +4271,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Inventory",
         "description": "The Magic Mirror is used to transport Link from the Dark World to the corresponding location in the Light World, leaving a portal for him to return if needed. It is acquired from the Lost Old Man inside Death Mountain.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 36,
@@ -3810,7 +4286,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Inventory",
         "description": "The Ether Medallion calls down a strike of lightning, attacking all enemies on screen. Any enemy that is not destroyed is frozen as if hit with the Ice Rod. Ether can be found on a bridge west of the Tower of Hera. A green tablet, that needs the Book of Mudora to translate it, tells Link to raise the Master Sword to the sky. Ether is needed to clear the skies in Misery Mire.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 37,
@@ -3824,7 +4301,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Inventory",
         "description": "Link slams his sword into the ground, unleashing a shockwave that will either destroy an enemy or turn them into a Slime. The Quake Medallion can be found at the Lake of Ill Omen in a circle of stones. By throwing a rock into the circle, a Catfish will appear and offer Link the medallion. Quake is needed to open Turtle Rock.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       },
       {
         "id": 38,
@@ -3838,7 +4316,8 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": "Inventory",
         "description": "Link sends out a ring of fire from his sword, destroying all enemies on the screen. The Bombos Medallion can be found by going to the swamp in the Dark World, and use the Magic Mirror to end up on a cliff in the Desert of Mystery. Use the Book of Mudora to read the tablet.",
-        "sprite": true
+        "sprite": true,
+        "pixelated": true
       }
     ]
   }

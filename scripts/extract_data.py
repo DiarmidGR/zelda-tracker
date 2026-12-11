@@ -192,6 +192,40 @@ GAMES = [
         "world": None,
     },
     {
+        "id": "oot-upgrades",
+        "game_id": "oot",
+        "game_title": "Ocarina of Time",
+        "html_glob": "Ocarina of Time Upgrades*.html",
+        "parser": "sections",
+        "title": "Ocarina of Time — Upgrades",
+        # Same game as the other OoT collections, so the header keeps the
+        # same title artwork and switcher emblem.
+        "title_logo": "assets/titles/oot.webp",
+        "nav_icon": "assets/icons/oot.png",
+        "source": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades",
+        # Upgrades are not grouped into heart containers, so there is no
+        # pieces-per-container math for this collection.
+        "pieces_per_container": None,
+        # No heart-piece tracker for upgrade-style collections.
+        "heart_row": False,
+        # The Switch 2 remake's upgrade icons are smooth renders, not pixel
+        # art, so this collection skips the pixelated treatment the sprite
+        # lists use (no "pixel_art" key).
+        "labels": {
+            "item": "upgrade",
+            "itemPlural": "upgrades",
+            "collection": "Upgrades",
+        },
+        # Display-name overrides for categories: the wiki heading pairs the
+        # old-version name with the Switch 2 one; the tracker shows the
+        # Switch 2 naming that its icons and in-game text use.
+        "category_overrides": {
+            "Deku Seeds Bullet Bag / Deku-Seed Bag": "Deku-Seed Bag",
+        },
+        # Upgrades have no light/dark dimension.
+        "world": None,
+    },
+    {
         "id": "alttp-upgrades",
         "game_id": "alttp",
         "game_title": "A Link to the Past",
@@ -215,6 +249,8 @@ GAMES = [
             "itemPlural": "upgrades",
             "collection": "Upgrades",
         },
+        # The wiki art for this list is NES pixel art — keep its crisp edges.
+        "pixel_art": True,
         # Display-name overrides: the wiki heading stays the source of truth
         # for anchors and image slugs, but the card label can read better.
         "rename": {
@@ -245,6 +281,9 @@ GAMES = [
             "itemPlural": "items",
             "collection": "Items",
         },
+        # The wiki art for this list predates the pixelated-vs-smooth split;
+        # keep its current pixelated rendering.
+        "pixel_art": True,
         # Items have no light/dark dimension.
         "world": None,
         # Only these sections of the Items page are tracked; the page also
@@ -493,9 +532,10 @@ def parse_section_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path)
             "conditions": [],
             "conditionText": "",
             "world": None,
-            "category": f["category"],
+            "category": cfg.get("category_overrides", {}).get(f["category"], f["category"]),
             "description": f["description"],
             "sprite": True,
+            "pixelated": bool(cfg.get("pixel_art", False)),
         }
         for n, f in enumerate(found, start=1)
     ]
@@ -618,6 +658,7 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
             "category": it["category"],
             "description": description,
             "sprite": True,
+            "pixelated": bool(cfg.get("pixel_art", False)),
         }
         if partner:
             piece["sync"] = {"collection": cfg["sync_collection"], "id": partner["id"]}

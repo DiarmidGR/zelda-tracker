@@ -389,6 +389,9 @@
     var span = document.createElement("span");
     span.className = "tag category";
     span.textContent = piece.category;
+    // The card tag ellipsizes long category names; the tooltip carries
+    // the full text to the hover.
+    span.title = piece.category;
     return span;
   }
 
@@ -470,6 +473,9 @@
       img.setAttribute("height", String(piece.imageHeight));
     }
     if (piece.sprite) thumbWrap.classList.add("sprite");
+    // Pixel-art sprites keep crisp edges under nearest-neighbour scaling;
+    // smooth renders (the Switch 2 upgrade icons) must not get the treatment.
+    if (piece.pixelated) img.classList.add("pixelated");
     thumbWrap.appendChild(img);
 
     // Quick-toggle heart in the corner: marks the piece collected without
@@ -648,6 +654,7 @@
     elLbImg.src = piece.image;
     elLbImg.alt = cap(LBL.item) + " " + piece.id + " thumbnail";
     elLbImg.classList.toggle("sprite", !!piece.sprite);
+    elLbImg.classList.toggle("pixelated", !!piece.pixelated);
     // Same intrinsic-size reservation as the cards, so opening the lightbox
     // does not reflow while the image decodes.
     if (piece.imageWidth && piece.imageHeight) {

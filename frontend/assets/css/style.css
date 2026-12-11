@@ -537,18 +537,32 @@ body {
  * dimmed uncollected state and the red heart button — is the signal. */
 
 /* Small transparent item sprites (upgrade lists): centre the native 64px
- * artwork instead of stretching it full-bleed like a heart-piece screenshot,
- * and keep the pixel edges crisp when the lightbox scales it up. */
+ * artwork instead of stretching it full-bleed like a heart-piece screenshot. */
 .card-thumb.sprite {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1.4rem 0;
+  /* Keep the sprite thumb at the footprint of a 64px square sprite (the
+   * height cap below plus this padding on both sides): wide-and-short art
+   * like the magic meter gauge centres in the standard box instead of
+   * shrinking the top box and stretching the card body with dead space. */
+  min-height: calc(64px + 2.8rem);
 }
 
 .card-thumb.sprite img {
+  /* Cap rather than fix the height: square sprites land at 64px like before,
+   * but wide-and-short art (the magic meter gauge) keeps its proportions at
+   * native size instead of being scaled up to 64px tall and overflowing. */
   width: auto;
-  height: 64px;
+  height: auto;
+  max-height: 64px;
+  max-width: 100%;
+}
+
+/* Pixel-art sprites (the NES-era lists) keep crisp edges when scaled; smooth
+ * renders skip this so nearest-neighbouring never aliases them. */
+.card-thumb.sprite img.pixelated {
   image-rendering: pixelated;
 }
 
@@ -604,6 +618,17 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+}
+
+/* Tags beside the card number stay on one line: a long category name
+   (e.g. "Deku Seeds Bullet Bag / Deku-Seed Bag") ellipsizes inside the
+   available width instead of ballooning into a two-line pill. The full
+   text rides in the title attribute and the lightbox shows it whole. */
+.card-head .tag {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .card-num {
@@ -968,11 +993,19 @@ body {
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
 }
 
-/* Item sprite instead of a screenshot: show it at a readable size, centred. */
+/* Item sprite instead of a screenshot: show it at a readable size, centred.
+   Same cap-not-fix sizing as the card thumbnails, so wide-and-short art
+   never overflows the modal. */
 .lightbox-inner > img.sprite {
   width: auto;
-  height: 128px;
+  height: auto;
+  max-height: 128px;
+  max-width: 100%;
   margin: 0.75rem auto 1rem;
+}
+
+/* Pixel-art sprites only — see the card-thumb rule above. */
+.lightbox-inner > img.pixelated {
   image-rendering: pixelated;
 }
 
