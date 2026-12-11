@@ -6,7 +6,10 @@ images into frontend/assets/hearts/<game-id>/.
 
 Five page layouts are supported (per-game "parser" setting):
   - "gallery"      — heart-piece pages: one <li class="gallerybox"> per piece
-                     with "Location: ... Conditions: ... Heart Piece #N: ..." text
+                     with "Location: ... Conditions: ... Heart Piece #N: ..." text.
+                     Only boxes inside the page's "Locations" section count, so
+                     map galleries that reuse the heart image naming (Skyward
+                     Sword's "Location Maps") never collide with piece ids.
   - "sections"     — the Upgrades page: each upgrade is an h2/h3 heading followed
                      by a sprite <figure> and description paragraphs
   - "oot-sections" — the OoT (Switch 2) heart-piece page: one h3 "Heart Piece
@@ -421,6 +424,65 @@ GAMES = [
         # pieces (the app mirrors toggles between the two stores).
         "sync_collection": "alttp-upgrades",
     },
+    {
+        "id": "tww-heartpieces",
+        "game_id": "tww",
+        "game_title": "The Wind Waker",
+        "html_glob": "The Wind Waker Heart Pieces*.html",
+        "parser": "gallery",
+        "title": "The Wind Waker",
+        # Title artwork shown in the header while this game is selected.
+        "title_logo": "assets/titles/tww.webp",
+        # Emblem shown beside the game tab in the switcher — the same Zelda
+        # Dungeon game-nav emblem the other games use (Wind Waker's sword),
+        # cropped caption-free like the rest.
+        "nav_icon": "assets/icons/tww.png",
+        # Heart-container emblem beside the Heart Pieces collection tab.
+        "collection_icon": "assets/icons/heartpiece.png",
+        "source": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Heart_Pieces",
+        # Four pieces form one heart container in The Wind Waker (the page's
+        # 44 pieces cover 11 containers on top of the starting hearts).
+        "pieces_per_container": 4,
+        "heart_row": True,
+        "labels": {
+            "item": "heart piece",
+            "itemPlural": "heart pieces",
+            "collection": "Heart Pieces",
+        },
+        # The Wind Waker has no light/dark world split.
+        "world": None,
+    },
+    {
+        "id": "ss-heartpieces",
+        "game_id": "ss",
+        "game_title": "Skyward Sword",
+        "html_glob": "Skyward Sword Heart Pieces*.html",
+        "parser": "gallery",
+        "title": "Skyward Sword",
+        # Title artwork shown in the header while this game is selected.
+        "title_logo": "assets/titles/ss.webp",
+        # Emblem shown beside the game tab in the switcher — the same Zelda
+        # Dungeon game-nav emblem the other games use (Skyward Sword's
+        # Goddess statue face), cropped caption-free like the rest.
+        "nav_icon": "assets/icons/ss.png",
+        # Heart-container emblem beside the Heart Pieces collection tab.
+        "collection_icon": "assets/icons/heartpiece.png",
+        "source": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Heart_Pieces",
+        # The wiki states the 24 pieces offer 6 additional heart containers,
+        # so four pieces per container.
+        "pieces_per_container": 4,
+        "heart_row": True,
+        "labels": {
+            "item": "heart piece",
+            "itemPlural": "heart pieces",
+            "collection": "Heart Pieces",
+        },
+        # Skyward Sword has no light/dark world split. The page's "Location
+        # Maps" section reuses the heart image naming for its map shots; the
+        # gallery parser slices to the "Locations" gallery so those boxes
+        # never collide with piece ids.
+        "world": None,
+    },
 ]
 
 
@@ -481,7 +543,22 @@ def parse_conditions(raw: str) -> list[str]:
 
 def parse_gallery_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path) -> list[dict]:
     """Heart-piece pages: one <li class="gallerybox"> per piece."""
-    boxes = re.findall(r'<li class="gallerybox".*?</li>', raw, re.S)
+    # Only the "Locations" gallery holds the pieces. Later sections on some
+    # pages (Skyward Sword's "Location Maps") are galleries of map shots that
+    # reuse the heart image naming (e.g. Ss_heart_24b), so parsing the whole
+    # document would collide piece ids with those map boxes. Every heart-piece
+    # page opens its piece gallery under an h2 starting with "Locations".
+    loc = None
+    for m in re.finditer(r'<h2[^>]*>(.*?)</h2>', raw, re.S):
+        if strip_tags(m.group(1)).startswith("Locations"):
+            loc = m
+            break
+    if loc is None:
+        sys.exit(f"{cfg['id']}: no 'Locations' section found — is this the right saved page?")
+    nxt = re.search(r'<h2[^>]*>', raw[loc.end():])
+    section = raw[loc.start():loc.end() + (nxt.start() if nxt else len(raw))]
+
+    boxes = re.findall(r'<li class="gallerybox".*?</li>', section, re.S)
     if not boxes:
         sys.exit(f"{cfg['id']}: no gallery boxes found — is this the right saved page?")
 

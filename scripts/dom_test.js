@@ -1,11 +1,12 @@
 // DOM smoke test: loads app.js against a minimal DOM shim and exercises
 // rendering, filtering, toggling, persistence, game switching, and
-// mark-all/reset for all seven collections (three heart-piece games, the
+// mark-all/reset for all nine collections (three heart-piece games, the
 // ALttP upgrades list, the ALttP items list — including the progress sync
 // between the paired Upgrades/Items collections — the OoT Gold Skulltulas
-// list, and the OoT items list, whose five overlapping pieces sync with the
-// OoT Upgrades tab), plus URL-hash selection mirroring, the fixed
-// site title, and the pre-rename collection-id migration.
+// list, the OoT items list, whose five overlapping pieces sync with the
+// OoT Upgrades tab, and The Wind Waker and Skyward Sword heart pieces),
+// plus URL-hash selection mirroring, the fixed site title, and the
+// pre-rename collection-id migration.
 const fs = require("fs");
 const path = require("path");
 
@@ -203,7 +204,7 @@ assert(byId["heart-row"].style.gridTemplateColumns === "repeat(12, auto)",
 
 // Two-tier switcher: 3 games, and ALttP offers Heart Pieces + Upgrades
 const gameButtons = byId["game-switch"].children;
-assert(gameButtons.length === 3, "game switcher renders one button per game (3)");
+assert(gameButtons.length === 5, "game switcher renders one button per game (5)");
 assert(gameButtons[0].textContent === "A Link to the Past",
   "ALttP game tab keeps its text label alongside the icon");
 assert(gameButtons[0].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/alttp.png",
@@ -398,7 +399,7 @@ assert(byId["count-collected"].textContent === "1", "reload reads persisted TP p
 const UPGRADES_KEY = "zelda-tracker-collected:alttp-upgrades";
 // The reload restored TP; pick ALttP in the game row, then the Upgrades tab.
 const gameBtns = byId["game-switch"].children;
-assert(gameBtns.length === 3, "game row still offers all three games after reload");
+assert(gameBtns.length === 5, "game row still offers all five games after reload");
 gameBtns[0].click(); // A Link to the Past
 const upgBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "alttp-upgrades");
 assert(upgBtn !== undefined, "collection switcher includes the upgrades tab");
@@ -939,6 +940,144 @@ loadApp();
 assert(cards().length === 45, "a legacy #tp bookmark opens Twilight Princess");
 assert(locationStub.hash === "#tp-heartpieces", "the legacy bookmark self-heals to the renamed id");
 assert(store["zelda-tracker-game"] === "tp-heartpieces", "the legacy bookmark becomes the remembered selection");
+
+/* ------------------------------------------------------------------ *
+  * Switch to The Wind Waker and Skyward Sword heart pieces           *
+  * ------------------------------------------------------------------ */
+
+const TWW_KEY = "zelda-tracker-collected:tww-heartpieces";
+const SS_KEY = "zelda-tracker-collected:ss-heartpieces";
+
+// The section above left Twilight Princess open after its reload; re-read the
+// game row and pick The Wind Waker.
+const twwGameBtn = byId["game-switch"].children[3];
+assert(twwGameBtn.textContent === "The Wind Waker" &&
+  twwGameBtn.querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/tww.png",
+  "The Wind Waker game tab shows its label and nav icon");
+twwGameBtn.click();
+
+assert(byId["collection-switch"].children.length === 1 &&
+  byId["collection-switch"].children[0].dataset.collection === "tww-heartpieces",
+  "TWW collection switcher shows only the Heart Pieces tab");
+assert(byId["collection-switch"].children[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
+  "TWW Heart Pieces tab shows the heart-container emblem");
+
+assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker for The Wind Waker");
+assert(logo.getAttribute("src") === "assets/titles/tww.webp", "header logo switches to TWW artwork");
+assert(cards().length === 44, "TWW grid renders 44 cards");
+assert(byId["heart-row"].hidden === false && byId["heart-row"].children.length === 44,
+  "TWW heart row renders 44 mini-hearts");
+assert(byId["heart-row"].style.gridTemplateColumns === "repeat(11, auto)",
+  "TWW heart row lays out in 11 even columns (44 divides evenly)");
+assert(byId["stats-total"].textContent === "/ 44", "TWW stats total reads / 44");
+assert(byId["world-filter"].hidden === true, "world filter hidden for TWW");
+assert(store["zelda-tracker-game"] === "tww-heartpieces", "TWW game persisted to localStorage");
+assert(cards().every((c) => c.querySelectorAll(".tag").length === 0),
+  "TWW cards carry no world tags");
+
+// Lightbox: screenshot thumbnail, walkthrough text, no conditions on #1
+cards()[0].click();
+assert(byId["lightbox-location"].textContent === "Forsaken Fortress",
+  "TWW lightbox shows piece location");
+assert(byId["lightbox-num"].textContent === "#01 of 44", "TWW lightbox number uses the 44-piece total");
+assert(byId["lightbox-img"].getAttribute("width") === "400",
+  "TWW lightbox image carries the screenshot's intrinsic width");
+assert(byId["lightbox-conds"].hidden === true,
+  "TWW piece #1 has no wiki conditions, so no conditions list is shown");
+assert(byId["lightbox-desc"].textContent.length > 50,
+  "TWW lightbox shows the walkthrough text as description");
+byId["lightbox-toggle"].click();
+assert(JSON.parse(store[TWW_KEY]).includes(1), "TWW progress persisted under its own key");
+assert(JSON.parse(store[TP_KEY]).length === 1, "TP progress untouched by TWW toggle");
+byId["lightbox-close"].click();
+
+// Partial progress counts four pieces towards the next container
+assert(byId["stats-note"].textContent.includes("1 of 4 pieces towards the next one"),
+  "TWW progress note counts 4 pieces per container");
+
+// A piece with a requirement renders its conditions as list items
+cards()[39].click(); // piece #40 needs Treasure Chart #2
+assert(byId["lightbox-conds"].hidden === false &&
+  byId["lightbox-conds"].children.length === 1,
+  "TWW piece #40 renders its Treasure Chart condition");
+byId["lightbox-close"].click();
+
+// Search within TWW
+byId["search"].value = "windfall";
+byId["search"].dispatch("input");
+const windfallCount = cards().length;
+assert(windfallCount > 0 && windfallCount < 44, `TWW search "windfall" narrows results (${windfallCount} cards)`);
+byId["search"].value = "";
+byId["search"].dispatch("input");
+
+// Container math at full progress: 44 pieces make 11 heart containers
+byId["btn-all"].click();
+assert(byId["count-collected"].textContent === "44", "mark-all sets TWW count to 44");
+assert(byId["stats-note"].textContent.includes("11 extra heart containers"),
+  "44 TWW pieces make 11 heart containers");
+assert(byId["complete-banner"].hidden === false, "completion banner appears at 44/44");
+byId["btn-reset"].click();
+assert(byId["count-collected"].textContent === "0", "reset clears TWW progress");
+
+// Switch to Skyward Sword
+const ssGameBtn = byId["game-switch"].children[4];
+assert(ssGameBtn.textContent === "Skyward Sword" &&
+  ssGameBtn.querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/ss.png",
+  "Skyward Sword game tab shows its label and nav icon");
+ssGameBtn.click();
+
+assert(byId["collection-switch"].children.length === 1 &&
+  byId["collection-switch"].children[0].dataset.collection === "ss-heartpieces",
+  "SS collection switcher shows only the Heart Pieces tab");
+assert(byId["collection-switch"].children[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
+  "SS Heart Pieces tab shows the heart-container emblem");
+
+assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker for Skyward Sword");
+assert(logo.getAttribute("src") === "assets/titles/ss.webp", "header logo switches to SS artwork");
+assert(cards().length === 24, "SS grid renders 24 cards");
+assert(byId["heart-row"].hidden === false && byId["heart-row"].children.length === 24,
+  "SS heart row renders 24 mini-hearts");
+assert(byId["heart-row"].style.gridTemplateColumns === "repeat(12, auto)",
+  "SS heart row lays out in 12 even columns (24 divides evenly)");
+assert(byId["stats-total"].textContent === "/ 24", "SS stats total reads / 24");
+assert(byId["world-filter"].hidden === true, "world filter hidden for SS");
+assert(store["zelda-tracker-game"] === "ss-heartpieces", "SS game persisted to localStorage");
+assert(JSON.parse(store[TWW_KEY]).length === 0 && JSON.parse(store[TP_KEY]).length === 1,
+  "SS progress starts empty without touching other games' stores");
+
+// Lightbox: screenshot thumbnail; piece #24 carries a wiki condition
+cards()[0].click();
+assert(byId["lightbox-location"].textContent === "Faron Woods",
+  "SS lightbox shows piece location");
+assert(byId["lightbox-num"].textContent === "#01 of 24", "SS lightbox number uses the 24-piece total");
+assert(byId["lightbox-conds"].hidden === true,
+  "SS piece #1 has no wiki conditions, so no conditions list is shown");
+assert(byId["lightbox-desc"].textContent.length > 50,
+  "SS lightbox shows the walkthrough text as description");
+byId["lightbox-close"].click();
+
+cards()[23].click(); // piece #24 needs the Life Tree Fruit
+assert(byId["lightbox-conds"].hidden === false &&
+  byId["lightbox-conds"].children.length === 1,
+  "SS piece #24 renders its Life Tree Fruit condition");
+byId["lightbox-close"].click();
+
+// Search within SS
+byId["search"].value = "skyloft";
+byId["search"].dispatch("input");
+const skyloftCount = cards().length;
+assert(skyloftCount > 0 && skyloftCount < 24, `SS search "skyloft" narrows results (${skyloftCount} cards)`);
+byId["search"].value = "";
+byId["search"].dispatch("input");
+
+// Container math at full progress: the wiki's 24 pieces offer 6 containers
+byId["btn-all"].click();
+assert(byId["count-collected"].textContent === "24", "mark-all sets SS count to 24");
+assert(byId["stats-note"].textContent.includes("6 extra heart containers"),
+  "24 SS pieces make 6 heart containers");
+assert(byId["complete-banner"].hidden === false, "completion banner appears at 24/24");
+byId["btn-reset"].click();
+assert(byId["count-collected"].textContent === "0", "reset clears SS progress");
 
 if (failures) { console.error(`\n${failures} failure(s)`); process.exit(1); }
 console.log("\nAll DOM tests passed.");

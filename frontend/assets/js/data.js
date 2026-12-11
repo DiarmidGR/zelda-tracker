@@ -5203,5 +5203,1038 @@ window.ZELDA_GAMES = [
         "pixelated": true
       }
     ]
+  },
+  {
+    "id": "tww-heartpieces",
+    "title": "The Wind Waker",
+    "titleLogo": "assets/titles/tww.webp",
+    "navIcon": "assets/icons/tww.png",
+    "collectionIcon": "assets/icons/heartpiece.png",
+    "piecesPerContainer": 4,
+    "heartRow": true,
+    "gameId": "tww",
+    "gameTitle": "The Wind Waker",
+    "labels": {
+      "item": "heart piece",
+      "itemPlural": "heart pieces",
+      "collection": "Heart Pieces"
+    },
+    "heartPieces": [
+      {
+        "id": 1,
+        "image": "assets/hearts/tww-heartpieces/heart-01.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Forsaken Fortress",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Forsaken_Fortress",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "On the bottom floor of the room with the map in the Forsaken Fortress. In the corner behind the barrels there is a switch; step on it to open the gate of the jail cell and find a chest inside containing the Piece of Heart."
+      },
+      {
+        "id": 2,
+        "image": "assets/hearts/tww-heartpieces/heart-02.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Windfall Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "On Windfall Island, play Hide-and-Seek with the Killer Bees and win. Ivan will give this Piece of Heart as a reward."
+      },
+      {
+        "id": 3,
+        "image": "assets/hearts/tww-heartpieces/heart-03.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Windfall Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
+        "conditions": [
+          "Enough Rupees to play Sinking Ships (10)"
+        ],
+        "conditionText": "Enough Rupees to play Sinking Ships (10)",
+        "world": null,
+        "category": null,
+        "description": "Play Salvatore's mini-game Sinking Ships on Windfall Island and beat the game in less than 24 shots. Link will be rewarded with a Piece of Heart."
+      },
+      {
+        "id": 4,
+        "image": "assets/hearts/tww-heartpieces/heart-04.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Pawprint Isle",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Pawprint_Isle",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "Sail to Pawprint Isle and crawl into the dome at the center of the island. Drop into the grotto, and then defeat the Red ChuChus along the path nearby. Open the treasure chest at the end for a Piece of Heart."
+      },
+      {
+        "id": 5,
+        "image": "assets/hearts/tww-heartpieces/heart-05.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Postbox",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Postbox",
+        "conditions": [
+          "Sort 25 letters for Baito"
+        ],
+        "conditionText": "Sort 25 letters for Baito",
+        "world": null,
+        "category": null,
+        "description": "Play Mail Sorting on Dragon Roost Island and complete the 25-letter sort for Baito. Afterwards, mail the letter to his mother; the closest postbox is outside near the King of Red Lions. She'll soon mail a reply back, and it will contain a Piece of Heart."
+      },
+      {
+        "id": 6,
+        "image": "assets/hearts/tww-heartpieces/heart-06.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Postbox",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Postbox",
+        "conditions": [
+          "Farore's Pearl"
+        ],
+        "conditionText": "Acquire Farore's Pearl",
+        "world": null,
+        "category": null,
+        "description": "After finishing the Forbidden Woods and obtaining Farore's Pearl, check a postbox for a letter from the Rito Chieftain. After reading it, Link will receive the Piece of Heart."
+      },
+      {
+        "id": 7,
+        "image": "assets/hearts/tww-heartpieces/heart-07.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Five-Star Isles",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Five-Star_Isles",
+        "conditions": [
+          "Treasure Chart #33"
+        ],
+        "conditionText": "Acquire Treasure Chart #33",
+        "world": null,
+        "category": null,
+        "description": "Sail to Five-Star Isles and use Treasure Chart #33 to locate the sunken treasure. Salvage it to receive the Piece of Heart."
+      },
+      {
+        "id": 8,
+        "image": "assets/hearts/tww-heartpieces/heart-08.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Five-Star Isles",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Five-Star_Isles",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "Enter the submarine to the south of the Five-Star Isles and defeat the enemies inside. Open the chest for Piece of Heart #8."
+      },
+      {
+        "id": 9,
+        "image": "assets/hearts/tww-heartpieces/heart-09.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Angular Isles",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Angular_Isles",
+        "conditions": [
+          "Treasure Chart #15"
+        ],
+        "conditionText": "Acquire Treasure Chart #15",
+        "world": null,
+        "category": null,
+        "description": "Sail to the Angular Isles and use the treasure chart to find the chest. It will contain a Piece of Heart."
+      },
+      {
+        "id": 10,
+        "image": "assets/hearts/tww-heartpieces/heart-10.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Angular Isles",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Angular_Isles",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "Climb onto the larger of the islands composing the Angular Isles. Push and pull the blocks around the island to get up to the top. Open the chest located here for Piece of Heart #10."
+      },
+      {
+        "id": 11,
+        "image": "assets/hearts/tww-heartpieces/heart-11.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Headstone Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Headstone_Island",
+        "conditions": [
+          "a Hyoi Pear"
+        ],
+        "conditionText": "Acquire a Hyoi Pear",
+        "world": null,
+        "category": null,
+        "description": "Buy some Hyoi Pears and travel to Headstone Island. Use a pear to take control of a Seagull and fly to the top of the island. The Piece of Heart is located here; make sure the seagull grabs it, and then return to controlling Link to claim it."
+      },
+      {
+        "id": 12,
+        "image": "assets/hearts/tww-heartpieces/heart-12.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Diamond Steppe Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Diamond_Steppe_Island",
+        "conditions": [
+          "Treasure Chart #23"
+        ],
+        "conditionText": "Acquire Treasure Chart #23",
+        "world": null,
+        "category": null,
+        "description": "Make your way over to Diamond Steppe Island and find the patch of light using the treasure chart. Salvage the chest and open it to find this Piece of Heart."
+      },
+      {
+        "id": 13,
+        "image": "assets/hearts/tww-heartpieces/heart-13.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Needle Rock Isle",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Needle_Rock_Isle",
+        "conditions": [
+          "a Hyoi Pear"
+        ],
+        "conditionText": "Acquire a Hyoi Pear",
+        "world": null,
+        "category": null,
+        "description": "Use a Hyoi Pear to take control of a Seagull. Fly it to the top of the island, hit the switch, then return to Link. The flames surrounding a chest will disappear, allowing you to grab the Piece of Heart inside."
+      },
+      {
+        "id": 14,
+        "image": "assets/hearts/tww-heartpieces/heart-14.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Greatfish Isle",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Greatfish_Isle",
+        "conditions": [
+          "Deku Leaf"
+        ],
+        "conditionText": "Acquire the Deku Leaf",
+        "world": null,
+        "category": null,
+        "description": "Climb up to the top of the small island on Greatfish Isle. Adjust the wind direction and float with the Deku Leaf northwest to a small ledge nearby. There is a treasure chest located here containing this Piece of Heart."
+      },
+      {
+        "id": 15,
+        "image": "assets/hearts/tww-heartpieces/heart-15.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Six-Eye Reef",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Six-Eye_Reef",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "Board the submarine to the southwest of Six-Eye Reef and defeat the three Moblins inside. Climb the ladder and open the chest for Piece of Heart #15."
+      },
+      {
+        "id": 16,
+        "image": "assets/hearts/tww-heartpieces/heart-16.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Outset Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Outset_Island",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "Visit Orca and accept his challenge of attempting to hit him 500 times with a sword. If Link succeeds, Orca will give him Piece of Heart #16."
+      },
+      {
+        "id": 17,
+        "image": "assets/hearts/tww-heartpieces/heart-17.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Stone Watcher Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Stone_Watcher_Island",
+        "conditions": [
+          "Cannon"
+        ],
+        "conditionText": "Acquire the Cannon",
+        "world": null,
+        "category": null,
+        "description": "Look for the enemy outlook platform near Stone Watcher Island and destroy the cannons underneath. Climb up the outlook and open the chest that appears for this Piece of Heart."
+      },
+      {
+        "id": 18,
+        "image": "assets/hearts/tww-heartpieces/heart-18.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Tingle Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Tingle_Island",
+        "conditions": [
+          "Cannon (or Boomerang)"
+        ],
+        "conditionText": "Acquire the Cannon (or Boomerang)",
+        "world": null,
+        "category": null,
+        "description": "A Big Octo can be found to the north of Tingle Island; defeat it using your cannon or boomerang and then use the Grappling Hook to haul up the treasure where it was killed. The chest contains Piece of Heart #18."
+      },
+      {
+        "id": 19,
+        "image": "assets/hearts/tww-heartpieces/heart-19.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Spectacle Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Spectacle_Island",
+        "conditions": [
+          "Enough Rupees to play Barrel Shoot (50)"
+        ],
+        "conditionText": "Enough Rupees to play Barrel Shoot (50)",
+        "world": null,
+        "category": null,
+        "description": "Visit Spectacle Island and play the cannon shooting game that Salvatore has set up. If Link completes the mini-game, his reward will be a Piece of Heart."
+      },
+      {
+        "id": 20,
+        "image": "assets/hearts/tww-heartpieces/heart-20.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Windfall Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
+        "conditions": [
+          "Enough Rupees to win at the Auction House"
+        ],
+        "conditionText": "Enough Rupees to win at the Auction House",
+        "world": null,
+        "category": null,
+        "description": "Take part in the nightly auction on Windfall Island for a chance to bid on this Piece of Heart. Bring lots of Rupees to maximize your chances of winning."
+      },
+      {
+        "id": 21,
+        "image": "assets/hearts/tww-heartpieces/heart-21.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Windfall Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
+        "conditions": [
+          "Deluxe Picto Box"
+        ],
+        "conditionText": "Acquire the Deluxe Picto Box",
+        "world": null,
+        "category": null,
+        "description": "Take a color photo of Linda and give it to Anton. Go to the cafe later and speak with Linda to discover they are now seeing each other. She'll give Link a Piece of Heart as a reward."
+      },
+      {
+        "id": 22,
+        "image": "assets/hearts/tww-heartpieces/heart-22.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Crescent Moon Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Crescent_Moon_Island",
+        "conditions": [
+          "Treasure Chart #11"
+        ],
+        "conditionText": "Acquire Treasure Chart #11",
+        "world": null,
+        "category": null,
+        "description": "On Crescent Moon Island, use Treasure Chart #11 to find the location of this Piece of Heart, then salvage it up from the bottom of the ocean."
+      },
+      {
+        "id": 23,
+        "image": "assets/hearts/tww-heartpieces/heart-23.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Seven-Star Isles",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Seven-Star_Isles",
+        "conditions": [
+          "Cannon (or Boomerang)"
+        ],
+        "conditionText": "Acquire the Cannon (or Boomerang)",
+        "world": null,
+        "category": null,
+        "description": "Defeat the 12-eyed Big Octo on Seven-Star Isles and collect the treasure that it drops: Piece of Heart #23."
+      },
+      {
+        "id": 24,
+        "image": "assets/hearts/tww-heartpieces/heart-24.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Postbox",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Postbox",
+        "conditions": [
+          "20 Golden Feathers"
+        ],
+        "conditionText": "Acquire 20 Golden Feathers",
+        "world": null,
+        "category": null,
+        "description": "After giving the guard outside the Rito Chieftain's room twenty Golden Feathers, check the postbox for a letter from his girlfriend. Piece of Heart #24 will be included inside."
+      },
+      {
+        "id": 25,
+        "image": "assets/hearts/tww-heartpieces/heart-25.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Flight Control Platform",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Flight_Control_Platform",
+        "conditions": [
+          "Deku Leaf"
+        ],
+        "conditionText": "Acquire the Deku Leaf",
+        "world": null,
+        "category": null,
+        "description": "Head over to the Flight Control Platform and play the Bird-Man Contest located here. Adjust the wind and use the Deku Leaf to cross the goal at the end. Make sure to utilize the cyclones and have the magic meter upgraded. The brothers will be so impressed that they will reward Link with a Piece of Heart."
+      },
+      {
+        "id": 26,
+        "image": "assets/hearts/tww-heartpieces/heart-26.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Bomb Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Bomb_Island",
+        "conditions": [
+          "Bombs"
+        ],
+        "conditionText": "Acquire Bombs",
+        "world": null,
+        "category": null,
+        "description": "Use a bomb to explode the rock in the center of the island and clear the obstacles inside the grotto that appears. Open the chest at the end to get Piece of Heart #26."
+      },
+      {
+        "id": 27,
+        "image": "assets/hearts/tww-heartpieces/heart-27.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Forest Haven",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Forest_Haven",
+        "conditions": [
+          "Treasure Chart #31"
+        ],
+        "conditionText": "Acquire Treasure Chart #31",
+        "world": null,
+        "category": null,
+        "description": "At Forest Haven, use Treasure Chart #31 to find and pull up a chest containing this Piece of Heart."
+      },
+      {
+        "id": 28,
+        "image": "assets/hearts/tww-heartpieces/heart-28.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Three-Eye Reef",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Three-Eye_Reef",
+        "conditions": [
+          "Treasure Chart #38"
+        ],
+        "conditionText": "Acquire Treasure Chart #38",
+        "world": null,
+        "category": null,
+        "description": "Sail over to the Three-Eye Reef, find the glowing spot using Treasure Chart #38 and haul it open to obtain a Piece of Heart."
+      },
+      {
+        "id": 29,
+        "image": "assets/hearts/tww-heartpieces/heart-29.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Star Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Star_Island",
+        "conditions": [
+          "Bombs"
+        ],
+        "conditionText": "Acquire Bombs",
+        "world": null,
+        "category": null,
+        "description": "On Star Island, enter the grotto beneath one of the rocks and defeat the enemies found there. Then, open the chest for Piece of Heart #29."
+      },
+      {
+        "id": 30,
+        "image": "assets/hearts/tww-heartpieces/heart-30.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Windfall Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "Plant 14 of the plants from Zunari's Shop around Windfall Island. When all the pots are filled, speak with the man on the bench for a Piece of Heart."
+      },
+      {
+        "id": 31,
+        "image": "assets/hearts/tww-heartpieces/heart-31.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Rock Spire Isle",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Rock_Spire_Isle",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "You can purchase this Piece of Heart from Beedle's Shop Ship near Rock Spire Isle for 950 Rupees."
+      },
+      {
+        "id": 32,
+        "image": "assets/hearts/tww-heartpieces/heart-32.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Rock Spire Isle",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Rock_Spire_Isle",
+        "conditions": [
+          "Cannon"
+        ],
+        "conditionText": "Acquire the Cannon",
+        "world": null,
+        "category": null,
+        "description": "Destroy the two ships near Rock Spire Isle and recover their treasures. One of them will be a Piece of Heart."
+      },
+      {
+        "id": 33,
+        "image": "assets/hearts/tww-heartpieces/heart-33.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Southern Fairy Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Southern_Fairy_Island",
+        "conditions": [
+          "Treasure Chart #4"
+        ],
+        "conditionText": "Acquire Treasure Chart #4",
+        "world": null,
+        "category": null,
+        "description": "Use Treasure Chart #4 when Link is near Southern Fairy Island. Pull up the chest found here and Link will be rewarded with a Piece of Heart."
+      },
+      {
+        "id": 34,
+        "image": "assets/hearts/tww-heartpieces/heart-34.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Pawprint Isle",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Pawprint_Isle",
+        "conditions": [
+          "Treasure Chart #30"
+        ],
+        "conditionText": "Acquire Treasure Chart #30",
+        "world": null,
+        "category": null,
+        "description": "Sail to Pawprint Isle and use Treasure Chart #30 to locate the treasure. Once Link finds it, he will be rewarded with the Piece of Heart."
+      },
+      {
+        "id": 35,
+        "image": "assets/hearts/tww-heartpieces/heart-35.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Greatfish Isle",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Greatfish_Isle",
+        "conditions": [
+          "Shop Guru Statue"
+        ],
+        "conditionText": "Acquire the Shop Guru Statue",
+        "world": null,
+        "category": null,
+        "description": "Reward for completing the Trading Sequence with the Traveling Merchants. When Link trades the Shop Guru Statue, his prize will be Piece of Heart #35."
+      },
+      {
+        "id": 36,
+        "image": "assets/hearts/tww-heartpieces/heart-36.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Various",
+        "locationUrl": null,
+        "conditions": [
+          "Water all of the Forest Trees"
+        ],
+        "conditionText": "Water all of the Forest Trees",
+        "world": null,
+        "category": null,
+        "description": "Water the final Forest Tree with Forest Water. When Link waters the last one, Piece of Heart #36 will pop out of it."
+      },
+      {
+        "id": 37,
+        "image": "assets/hearts/tww-heartpieces/heart-37.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Windfall Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
+        "conditions": [
+          "Fire Arrows"
+        ],
+        "conditionText": "Acquire Fire Arrows",
+        "world": null,
+        "category": null,
+        "description": "If you have yet to do so, walk behind Salvatore's mini-game and climb the ladder. Step on the switch here to cause the windmill to start moving. Enter Salvatore's mini-game and climb the stairs on the left to get back outside. Walk around and jump onto the moving windmill. Once it has reached its peak, shoot a Fire Arrow into the spinning center of the windmill. Head back to the way you came out and speak to Kreeb who will give you a Piece of Heart."
+      },
+      {
+        "id": 38,
+        "image": "assets/hearts/tww-heartpieces/heart-38.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Windfall Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
+        "conditions": [
+          "Fire Arrows",
+          "Deku Leaf"
+        ],
+        "conditionText": "Acquire Fire Arrows, Deku Leaf",
+        "world": null,
+        "category": null,
+        "description": "After lighting the windmill on Windfall Island, use the Deku Leaf to float over to the small island where a chest appeared, which contains a Piece of Heart. This chest can only be opened at night."
+      },
+      {
+        "id": 39,
+        "image": "assets/hearts/tww-heartpieces/heart-39.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Windfall Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "Speak to Maggie on the top floor of the Auction House and agree to post her Letter to Moe. Do so, and return to the building to start a cutscene. Afterwards, head to the cafe and speak to Ilari to retrieve the Moblin's Letter. Give it to Maggie to obtain a Piece of Heart."
+      },
+      {
+        "id": 40,
+        "image": "assets/hearts/tww-heartpieces/heart-40.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Rock Spire Isle",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Rock_Spire_Isle",
+        "conditions": [
+          "Treasure Chart #2"
+        ],
+        "conditionText": "Acquire Treasure Chart #2",
+        "world": null,
+        "category": null,
+        "description": "Found near Rock Spire Isle, use Treasure Chart #2 to pull up the chest containing a Piece of Heart."
+      },
+      {
+        "id": 41,
+        "image": "assets/hearts/tww-heartpieces/heart-41.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Outset Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Outset_Island",
+        "conditions": [
+          "some All-Purpose Bait"
+        ],
+        "conditionText": "Acquire some All-Purpose Bait",
+        "world": null,
+        "category": null,
+        "description": "Carry the giant black pig all the way across the bridge to the other half of Outset Island. Throw some All-Purpose Bait on the patch of dirt to the left and the pig will dig up Piece of Heart #41."
+      },
+      {
+        "id": 42,
+        "image": "assets/hearts/tww-heartpieces/heart-42.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Bomb Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Bomb_Island",
+        "conditions": [
+          "Treasure Chart #20"
+        ],
+        "conditionText": "Acquire Treasure Chart #20",
+        "world": null,
+        "category": null,
+        "description": "Sail to Bomb Island and use your treasure chart to find the sunken treasure. Haul it up to obtain the Piece of Heart."
+      },
+      {
+        "id": 43,
+        "image": "assets/hearts/tww-heartpieces/heart-43.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Thorned Fairy Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Thorned_Fairy_Island",
+        "conditions": [
+          "Treasure Chart #5"
+        ],
+        "conditionText": "Acquire Treasure Chart #5",
+        "world": null,
+        "category": null,
+        "description": "Head over to Thorned Fairy Island and find the treasure from Treasure Chart #5, a Piece of Heart."
+      },
+      {
+        "id": 44,
+        "image": "assets/hearts/tww-heartpieces/heart-44.png",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Two-Eye Reef",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Two-Eye_Reef",
+        "conditions": [
+          "Treasure Chart #46"
+        ],
+        "conditionText": "Acquire Treasure Chart #46",
+        "world": null,
+        "category": null,
+        "description": "This Piece of Heart can be found within a sunken treasure obtained from Treasure Chart #46. Find it near the Two-Eye Reef and salvage it to get the final piece. NOTE: If playing on the GameCube version, you can find this Heart Piece after completing all fifty levels of the Savage Labyrinth on Outset Island."
+      }
+    ]
+  },
+  {
+    "id": "ss-heartpieces",
+    "title": "Skyward Sword",
+    "titleLogo": "assets/titles/ss.webp",
+    "navIcon": "assets/icons/ss.png",
+    "collectionIcon": "assets/icons/heartpiece.png",
+    "piecesPerContainer": 4,
+    "heartRow": true,
+    "gameId": "ss",
+    "gameTitle": "Skyward Sword",
+    "labels": {
+      "item": "heart piece",
+      "itemPlural": "heart pieces",
+      "collection": "Heart Pieces"
+    },
+    "heartPieces": [
+      {
+        "id": 1,
+        "image": "assets/hearts/ss-heartpieces/heart-01.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Faron Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Faron_Woods_(Skyward_Sword)",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "As you pass through Faron Woods, you'll come to a spot where there's a natural land bridge that makes a sort of \"m\" shape, with the middle of the \"m\" being a ramp. Climb up and take it to the far left (towards the tree) and you'll see a platform extending from the Great Tree containing a Piece of Heart. Use the tightrope to get across, balancing with the Wiimote."
+      },
+      {
+        "id": 2,
+        "image": "assets/hearts/ss-heartpieces/heart-02.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Lumpy Pumpkin",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Lumpy_Pumpkin",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "Pumm, the owner of the Lumpy Pumpkin, is very proud and protective of his fancy chandelier (that has a Piece of Heart on top of it). On the second floor you can see signs warning customers not to bonk anything. Purposefully roll repeatedly into the railing or wall nearby to make it crash down, and then snag the Piece of Heart. Pumm is very upset with you and wants you to work off the debt. (This leads to Heart Piece #10 later)"
+      },
+      {
+        "id": 3,
+        "image": "assets/hearts/ss-heartpieces/heart-03.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "The Sky",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Sky",
+        "conditions": [
+          "Strike Goddess Cube #2"
+        ],
+        "conditionText": "Strike Goddess Cube #2",
+        "world": null,
+        "category": null,
+        "description": "To access the Goddess Chest holding this Piece of Heart, you must use a Skyward Strike on the Goddess Cube located just outside of the entrance to Skyview Temple. A chest in the sky will then become available to you, which can be found on an island south of Skyloft."
+      },
+      {
+        "id": 4,
+        "image": "assets/hearts/ss-heartpieces/heart-04.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Skyview Temple",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyview_Temple",
+        "conditions": [
+          "Beetle"
+        ],
+        "conditionText": "Acquire the Beetle",
+        "world": null,
+        "category": null,
+        "description": "Within Skyview Temple, in the central room with the giant bird statue (where you got the Beetle), run to the back side of the bird statue itself and face towards it. You will see a Piece of Heart behind bars. Stand a few steps away from it and use your Beetle. Fly it to the top of the bird statue itself and, as you near the top, you'll see an inner alcove in the neck of the statue that is only open on the north side. Hit the crystal switch to open the gate and claim your prize."
+      },
+      {
+        "id": 5,
+        "image": "assets/hearts/ss-heartpieces/heart-05.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Skyloft",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyloft",
+        "conditions": [
+          "10 Gratitude Crystals"
+        ],
+        "conditionText": "Acquire 10 Gratitude Crystals",
+        "world": null,
+        "category": null,
+        "description": "After you have collected 10 Gratitude Crystals, take them to Batreaux and he will reward you with a Piece of Heart."
+      },
+      {
+        "id": 6,
+        "image": "assets/hearts/ss-heartpieces/heart-06.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Eldin Volcano",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Eldin_Volcano_(Skyward_Sword)",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "When first traversing through the Eldin region, you'll come to a skeletal bridge in the middle of the lava. Turn right and climb up the nearby platforms, which circle around along upper ledges that eventually lead to a Piece of Heart."
+      },
+      {
+        "id": 7,
+        "image": "assets/hearts/ss-heartpieces/heart-07.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Lanayru Desert",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Lanayru_Desert",
+        "conditions": [
+          "Bombs"
+        ],
+        "conditionText": "Acquire Bombs",
+        "world": null,
+        "category": null,
+        "description": "Within the Lanayru Desert, there's a thin passageway to the northeast corner of the map. You'll see one of the underground roads leads to one end of it (the right side). You can jump down onto that road and head to the passageway entrance, which is a cracked wall. Blow it up, then follow the path which eventually leads to a chest containing a Piece of Heart."
+      },
+      {
+        "id": 8,
+        "image": "assets/hearts/ss-heartpieces/heart-08.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "The Sky",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Sky",
+        "conditions": [
+          "Strike Goddess Cube #12"
+        ],
+        "conditionText": "Strike Goddess Cube #12",
+        "world": null,
+        "category": null,
+        "description": "Found inside of Goddess Chest #12 on Beedle's Island. The corresponding Goddess Cube is located at the north end of the Temple of Time. Link will have to ride on a minecart and deliver a Skyward Strike to activate the cube."
+      },
+      {
+        "id": 9,
+        "image": "assets/hearts/ss-heartpieces/heart-09.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Fun Fun Island",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Fun_Fun_Island",
+        "conditions": [
+          "Return Dodoh's Party Wheel"
+        ],
+        "conditionText": "Return Dodoh's Party Wheel",
+        "world": null,
+        "category": null,
+        "description": "Once you've retrieved Dodoh's Party Wheel, there will be a game available to play. Pay Dodoh the money and he'll shoot you out of a cannon. Tilt the Wiimote to glide and control your fall. You want to avoid the \"Dodoh Balls\" and go through all of the rings. If you land on the multi-colored panel, you'll win 50 Rupees (times your multiplier). The first time you do this successfully, you'll also win a Piece of Heart. A suggestion is to watch the panels when you go through the last ring. Whatever their positions are, they will be 2/3 of a turn to that same position when you land. So, if your target is at \"3:00 o' clock\" when you hit the last ring, it will be at about \"7:30\" when you land on the platform."
+      },
+      {
+        "id": 10,
+        "image": "assets/hearts/ss-heartpieces/heart-10.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Lumpy Pumpkin",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Lumpy_Pumpkin",
+        "conditions": [
+          "Goddess's Harp"
+        ],
+        "conditionText": "Acquire the Goddess's Harp",
+        "world": null,
+        "category": null,
+        "description": "After breaking the chandelier in the Lumpy Pumpkin, you'll have to make it up to Pumm. There are three things you need to do. The first objective requires an Empty Bottle. You will have to take a bottle of Hot Pumpkin Soup over to Eagus, the trainer at the Sparring Hall in Skyloft. Next, you will have to carry a stack of pumpkins to the storage area on the Pumpkin Landing without dropping any of them. Lastly, at night time, you have to play the Goddess's Harp to an audience at the Lumpy Pumpkin, strumming based on the movements of the audience. After all three of these are done you will be rewarded with the Piece of Heart."
+      },
+      {
+        "id": 11,
+        "image": "assets/hearts/ss-heartpieces/heart-11.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Faron Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Faron_Woods_(Skyward_Sword)",
+        "conditions": [
+          "Bombs"
+        ],
+        "conditionText": "Acquire Bombs",
+        "world": null,
+        "category": null,
+        "description": "Return to the southwest area of Faron Woods where you'll find a cracked wall. Use a Bomb to reveal a small cave hiding this Heart Piece."
+      },
+      {
+        "id": 12,
+        "image": "assets/hearts/ss-heartpieces/heart-12.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Skyloft",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyloft",
+        "conditions": [
+          "Water Dragon's Scale",
+          "Strike Goddess Cube #9"
+        ],
+        "conditionText": "Acquire the Water Dragon's Scale, Strike Goddess Cube #9",
+        "world": null,
+        "category": null,
+        "description": "Activate Goddess Cube #9 at Eldin Volcano and return to Skyloft after obtaining the Water Dragon's Scale. Jump into the main river of Skyloft and you'll find an underwater passageway along the east end of the river. Follow this underwater pathway and you'll reach the storage shed with the Goddess Chest located within."
+      },
+      {
+        "id": 13,
+        "image": "assets/hearts/ss-heartpieces/heart-13.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "The Sky",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Sky",
+        "conditions": [
+          "Strike Goddess Cube #14"
+        ],
+        "conditionText": "Strike Goddess Cube #14",
+        "world": null,
+        "category": null,
+        "description": "Activate Goddess Cube #14 in Faron Woods and return to The Sky. The Goddess Chest is located on an island east of the Lanayru beacon. The island has an inner and outer portion; the chest is on a high ledge on the inner of the island. You can either skydive onto the ledge or use the Clawshots."
+      },
+      {
+        "id": 14,
+        "image": "assets/hearts/ss-heartpieces/heart-14.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Skyloft",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyloft",
+        "conditions": [
+          "Double Clawshots"
+        ],
+        "conditionText": "Acquire the Double Clawshots",
+        "world": null,
+        "category": null,
+        "description": "Climb on top of the chimney of the Knight Academy, using the Clawshot on the target. Drop down and crawl through this area to find yourself within Zelda's room. Open the cupboard to find a Piece of Heart."
+      },
+      {
+        "id": 15,
+        "image": "assets/hearts/ss-heartpieces/heart-15.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Sandship",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Sandship",
+        "conditions": [
+          "Double Clawshots"
+        ],
+        "conditionText": "Acquire the Double Clawshots",
+        "world": null,
+        "category": null,
+        "description": "Once you obtain the map, you'll see an area to the far right side of one of the mid floors that you can't reach, but it has a chest on it. From the main deck, climb the mast and use the gear pullies all over the place until you get to the very end. The last one leads to the stern (east). There's nothing here, but what's that in the distance? Clawshot the target on the beam at the back of the boat, drop down to the chest and snag a Piece of Heart."
+      },
+      {
+        "id": 16,
+        "image": "assets/hearts/ss-heartpieces/heart-16.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Skyloft",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyloft",
+        "conditions": [
+          "Strike Goddess Cube #21"
+        ],
+        "conditionText": "Strike Goddess Cube #21",
+        "world": null,
+        "category": null,
+        "description": "Activate Goddess Cube #21 at the Pirate Stronghold and return to Skyloft. The Goddess Chest can be found at the top of the waterfall island on the east side of the map. To get up there, you can use the Clawshots to grab onto some vines on a floating rock outside the Waterfall Cave, then use the Clawshots the reach the waterfall."
+      },
+      {
+        "id": 17,
+        "image": "assets/hearts/ss-heartpieces/heart-17.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Skyloft",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyloft",
+        "conditions": [
+          "Bow",
+          "complete Fledge's Confidence"
+        ],
+        "conditionText": "Acquire the Bow, complete Fledge's Confidence",
+        "world": null,
+        "category": null,
+        "description": "If you visit Fledge in his room at night you will find him doing push-ups. Bring him two Stamina Potions and he will start to build his confidence. After obtaining the Bow, you'll find him outside the Sparring Hall with a new Pumpkin Pull minigame. To earn a Piece of Heart, you'll need to score higher than 600 points. He will toss pumpkins and if you hit one, you will get 10 points. Each consecutive pumpkin you hit, you will gain more points, up to a maximum of 50 points per pumpkin. This minigame may take a few tries - the key is to maintain your accuracy to avoid losing your combo bonus."
+      },
+      {
+        "id": 18,
+        "image": "assets/hearts/ss-heartpieces/heart-18.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Fire Sanctuary",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Fire_Sanctuary_(Skyward_Sword)",
+        "conditions": [
+          "Mogma Mitts"
+        ],
+        "conditionText": "Acquire the Mogma Mitts",
+        "world": null,
+        "category": null,
+        "description": "While you are within the Fire Sanctuary, you'll find a soft soil spot at the far northwest part of the Temple. Underground you will find a Mogma and once you catch him, he will reward you with a Piece of Heart."
+      },
+      {
+        "id": 19,
+        "image": "assets/hearts/ss-heartpieces/heart-19.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Volcano Summit",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Volcano_Summit",
+        "conditions": [
+          "Mogma Mitts"
+        ],
+        "conditionText": "Acquire the Mogma Mitts",
+        "world": null,
+        "category": null,
+        "description": "Along the pathway in the Volcano Summit towards the Fire Sanctuary, you'll find a spot on the right side that you can use your Mogma Mitts. This is where the second wall of fire originally blocked your pathway and you needed to use water on the Thirsty Frog statue to pass. Dig underground and this will lead to the Piece of Heart."
+      },
+      {
+        "id": 20,
+        "image": "assets/hearts/ss-heartpieces/heart-20.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Bug Rock",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Bug_Rock",
+        "conditions": [
+          "Strike Goddess Cube #24"
+        ],
+        "conditionText": "Strike Goddess Cube #24",
+        "world": null,
+        "category": null,
+        "description": "Activate Goddess Cube #24 at the Volcano Summit and return to The Sky. The Goddess Chest containing this Piece of Heart can be found on a ledge on Bug Rock located inside the Thunderhead."
+      },
+      {
+        "id": 21,
+        "image": "assets/hearts/ss-heartpieces/heart-21.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Shipyard",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Shipyard",
+        "conditions": [
+          "Complete the Sandship"
+        ],
+        "conditionText": "Complete the Sandship",
+        "world": null,
+        "category": null,
+        "description": "After completing the Sandship, return to the Shipyard to take part in the Rickety Coaster minigame. There is a beginner (Scary!) and expert (Heart Pounding!) course. If you complete the expert course in under 65 seconds, you will be rewarded with a Piece of Heart."
+      },
+      {
+        "id": 22,
+        "image": "assets/hearts/ss-heartpieces/heart-22.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Sealed Grounds",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Sealed_Grounds",
+        "conditions": [
+          "Defeat The Imprisoned"
+        ],
+        "conditionText": "Defeat The Imprisoned",
+        "world": null,
+        "category": null,
+        "description": "Go to the area just outside the Sealed Temple (in the direction of the \"Behind the Temple\" Bird Statue). If you haven't already done so, play the harp near the Blessed Butterflies to cause a Goddess Wall to appear. Gorko the Goron must be present; if he isn't, return later in the quest. Speak to Gorko and he will talk about the \"ancient texts,\" referring to one of several different riddles he found in the texts. The riddles are hints to draw something on the Goddess Wall. Draw the item referred to in the riddle, and if you draw the correct shape on the wall, Gorko will reward you with a Piece of Heart. (Note: You can return to this area repeatedly later in the quest and Gorko will ask you to draw something else. Keep solving his riddles for additional prizes, including rare treasures and high-value Rupees.)"
+      },
+      {
+        "id": 23,
+        "image": "assets/hearts/ss-heartpieces/heart-23.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Skyloft",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyloft",
+        "conditions": [
+          "Enough Rupees (1,600)"
+        ],
+        "conditionText": "Enough Rupees (1,600)",
+        "world": null,
+        "category": null,
+        "description": "This item is for sale for 1600 Rupees at Beedle's Air Shop, but won't be available until several other items have been purchased. If you complete the Beedle's Insect Cage sidequest first, Beedle will be so grateful he will let you purchase one item for half price, making it possible to get this Heart Piece for only 800 Rupees."
+      },
+      {
+        "id": 24,
+        "image": "assets/hearts/ss-heartpieces/heart-24.jpg",
+        "imageWidth": 400,
+        "imageHeight": 223,
+        "location": "Lanayru Gorge",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Lanayru_Gorge",
+        "conditions": [
+          "Give Life Tree Fruit to Lanayru"
+        ],
+        "conditionText": "Give Life Tree Fruit to Lanayru",
+        "world": null,
+        "category": null,
+        "description": "After completing the Thunder Dragon portion of the Song of the Hero, you can return to the Lanayru Gorge to take part in the Thunder Dragon's Lightning Round. This is a boss challenge mode where you can play previously-defeated bosses again. If you can win four consecutive battles without stopping, you will get the Piece of Heart. (Note: You must stop battling after four wins to receive the Piece of Heart; 'big' prizes are awarded only for the most recent battle, not accumulated.)"
+      }
+    ]
   }
 ];
