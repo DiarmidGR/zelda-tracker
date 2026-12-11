@@ -766,6 +766,14 @@ body::after {
   box-shadow: 0 0 0 3px rgba(211, 186, 126, 0.25);
 }
 
+/* Auth failures, in the palette's heart-red — signin.js reveals these under
+ * the fields when the backend rejects a sign-in or register attempt. */
+.form-error {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--red);
+}
+
 /* The cream call to action, one step larger than the card toggle. */
 .btn-signin {
   appearance: none;

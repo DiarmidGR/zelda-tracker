@@ -1,0 +1,23 @@
+{
+  "name": "zelda-tracker-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pieces of Heart backend — Express + MySQL API and static frontend serving",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node scripts/migrate.js",
+    "db:up": "docker compose up -d mysql",
+    "db:down": "docker compose stop mysql",
+    "db:logs": "docker compose logs -f mysql"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.15.3"
+  }
+}

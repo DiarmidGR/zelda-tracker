@@ -1,0 +1,82 @@
+# Pieces of Heart — backend
+
+Express + MySQL API for the tracker, plus static serving of `../frontend`.
+Sessions are JWTs in an httpOnly cookie; passwords are bcrypt hashes. The
+schema lives in `schema.sql` and is applied by `scripts/migrate.js`.
+
+## Quick start (dev)
+
+From this directory:
+
+    npm install          # once
+    cp .env.example .env # once — then edit the passwords
+    npm run db:up        # start the local MySQL 8.4 container (compose.yaml)
+    npm run migrate      # create the users table (safe to re-run)
+    npm run dev          # http://localhost:3000 — restarts on file changes
+
+The server serves the frontend itself, so open http://localhost:3000 (not
+the python static server) for the sign-in flow to work — pages and API share
+one origin, no CORS.
+
+Optional phpMyAdmin against the dev database, the same tool you use on the
+hosted one:
+
+    docker compose --profile admin up -d   # then http://localhost:8080
+
+## Configuration
+
+Everything comes from `backend/.env` (gitignored; `.env.example` is the
+template):
+
+| Variable            | Dev default              | Notes                                   |
+| ------------------- | ------------------------ | --------------------------------------- |
+| `PORT`              | `3000`                   | HTTP port                               |
+| `DB_HOST`           | `127.0.0.1`              | prod: your hosted MySQL host            |
+| `DB_PORT`           | `3306`                   | prod: as given by your host             |
+| `DB_NAME`           | `zelda_tracker`          |                                          |
+| `DB_USER`           | `zelda`                  | prod: the phpMyAdmin account's user     |
+| `DB_PASSWORD`       | dev-only value           | prod: that account's password           |
+| `DB_ROOT_PASSWORD`  | dev-only value           | dev container only                      |
+| `JWT_SECRET`        | **required**             | generate: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"` |
+| `COOKIE_SECURE`     | `false`                  | set `true` when serving over HTTPS      |
+
+## Deploying against the hosted database
+
+1. Point `DB_HOST` / `DB_PORT` / `DB_NAME` / `DB_USER` / `DB_PASSWORD` at the
+   hosted MySQL (the one you browse in phpMyAdmin), set a fresh
+   `JWT_SECRET`, and `COOKIE_SECURE=true`.
+2. Run `npm run migrate` once against it — it creates the database if the
+   account may, then applies `schema.sql`.
+3. `npm start` (no `--watch`). The same `frontend/` tree is served from
+   `../frontend`, so deploy the repo layout as-is.
+
+## API
+
+| Method | Path                 | Auth | Does                                   |
+| ------ | -------------------- | ---- | -------------------------------------- |
+| GET    | `/api/health`        | —    | process + database reachability        |
+| POST   | `/api/auth/register` | —    | create account, sign in                |
+| POST   | `/api/auth/login`    | —    | check credentials, sign in             |
+| POST   | `/api/auth/logout`   | —    | clear the session cookie               |
+| GET    | `/api/auth/me`       | cookie | the signed-in user, or 401           |
+
+JSON in and out: `{"email": "...", "password": "..."}` for register/login.
+Errors are `{"error": "message"}` with a fitting status (400 / 401 / 409).
+
+## Layout
+
+    src/server.js    entry point, graceful shutdown
+    src/app.js       express app: middleware, routes, static, error handler
+    src/config.js    .env loading + validation
+    src/db.js        mysql2 pool
+    src/middleware/auth.js   JWT + cookie helpers, requireAuth
+    src/routes/auth.js       register / login / logout / me
+    scripts/migrate.js       applies schema.sql
+    schema.sql                users table (idempotent)
+    compose.yaml              local MySQL 8.4 (+ optional phpMyAdmin)
+
+## Not here yet
+
+- Server-side progress sync (the tracker still keeps progress in
+  localStorage; export/import covers backups meanwhile)
+- Rate limiting on the auth endpoints, password reset, account deletion

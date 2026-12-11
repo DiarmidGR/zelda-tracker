@@ -1,10 +1,10 @@
 # Pieces of Heart — Zelda Collectible Tracker
 
-A static web app for tracking collectibles across The Legend of Zelda games —
+A web app for tracking collectibles across The Legend of Zelda games —
 heart pieces for *A Link to the Past*, *Twilight Princess*, and *Ocarina of
 Time* (Switch 2), plus the ALttP Upgrades and Items lists. Progress lives in
-the browser (localStorage), with JSON export/import for backups. No accounts,
-no backend.
+the browser (localStorage), with JSON export/import for backups. Accounts and
+a session-backed API live in `backend/` (Express + MySQL).
 
 Fan-made project, not affiliated with Nintendo. The Legend of Zelda &copy;
 Nintendo. Collectible data from the
@@ -12,7 +12,22 @@ Nintendo. Collectible data from the
 
 ## Run the site
 
-Plain static HTML/CSS/JS — open `frontend/index.html` directly, or serve it:
+The backend serves the frontend *and* the API from one origin — this is the
+way to run everything, sign-in included (see `backend/README.md` for the
+full setup, including the local MySQL container):
+
+    cd backend
+    npm install
+    cp .env.example .env   # then edit the passwords and JWT_SECRET
+    npm run db:up          # local MySQL 8.4 via Docker
+    npm run migrate        # create the users table
+    npm run dev            # http://localhost:3000
+
+From the repo root, `npm run backend` is shorthand for `npm --prefix backend
+run dev`.
+
+For a static-only preview with no backend (no sign-in), the old way still
+works:
 
     npm run serve    # or: python3 -m http.server 8000 --directory frontend
 
@@ -47,9 +62,9 @@ the images they reference. To add a game or collection:
 
 - `frontend/` — the web app: `index.html`, `signin.html`, and `assets/`
   - `assets/css/style.css` — styles
-  - `assets/js/` — `data.js` (generated), `app.js` (tracker logic), `fairy.js` (cursor companion), `signin.js` (register dialog)
+  - `assets/js/` — `data.js` (generated), `app.js` (tracker logic), `fairy.js` (cursor companion), `signin.js` (sign-in/register forms), `account.js` (session corner)
   - `assets/hearts/`, `assets/icons/`, `assets/titles/` — images used by the UI
-- `backend/` — reserved for future server-side work; intentionally empty for now
+- `backend/` — Express + MySQL API and static frontend serving (see `backend/README.md`)
 - `scripts/` — extraction pipeline and smoke tests
 - `source/` — saved Zelda Dungeon wiki pages (extractor input)
 - `PRODUCT.md` — product purpose, constraints, and principles

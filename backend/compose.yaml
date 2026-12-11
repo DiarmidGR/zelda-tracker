@@ -1,0 +1,46 @@
+# Local development database. It mirrors the hosted MySQL the site talks to
+# in production, so the same schema and mysql2 driver work in both places.
+#
+#   npm run db:up     start MySQL (data persists in the mysql-data volume)
+#   npm run db:down   stop it (data stays)
+#   npm run db:logs   tail the server log
+#
+# Optional phpMyAdmin — the same tool you use against the hosted database:
+#   docker compose --profile admin up -d    then browse http://localhost:8080
+#
+# Credentials come from backend/.env (see .env.example).
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-zelda_tracker}
+      MYSQL_USER: ${DB_USER:-zelda}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in backend/.env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in backend/.env}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    profiles: ["admin"]
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+    ports:
+      - "8080:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql-data:

@@ -12,11 +12,10 @@
 <body>
 
 <header class="site-header" id="site-header">
-  <!-- The tracker's way back to the sign-in page. Auth isn't wired up yet,
-       so this walks every visitor to the door; once accounts exist it is
-       the signed-in exit. Kept as a quiet corner utility so the identity
-       band stays the hero. -->
-  <a class="btn signout" href="signin.html">Sign out</a>
+  <!-- The corner utility: guests are walked to the sign-in door; account.js
+       turns it into a real sign-out once the visitor is signed in. Kept
+       quiet so the identity band stays the hero. -->
+  <a class="btn signout" id="sign-out" href="signin.html">Sign out</a>
   <div class="wrap">
     <!-- The selected game's title artwork; hidden until app.js finds a logo
          for the current game (games without artwork keep the text title). -->
@@ -123,5 +122,6 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
 <script src="assets/js/fairy.js"></script>
+<script src="assets/js/account.js"></script>
 </body>
 </html>
