@@ -214,6 +214,10 @@ assert(collectionButtons[1].dataset.collection === "alttp-upgrades" &&
   collectionButtons[1].textContent === "Upgrades", "second ALttP tab is Upgrades");
 assert(collectionButtons[2].dataset.collection === "alttp-items" &&
   collectionButtons[2].textContent === "Items", "third ALttP tab is Items");
+assert(collectionButtons[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
+  "ALttP Heart Pieces tab shows the heart-container emblem");
+assert(collectionButtons[1].querySelectorAll(".collection-icon").length === 0,
+  "Upgrades tab shows no collection emblem");
 assert(cards().length === 24, "grid renders 24 cards");
 assert(byId["result-count"].textContent.includes("24"), "result count mentions 24 pieces");
 assert(byId["stats-total"].textContent === "/ 24", "stats total reads / 24");
@@ -303,6 +307,8 @@ gameButtons[1].click(); // Twilight Princess
 assert(byId["collection-switch"].children.length === 1 &&
   byId["collection-switch"].children[0].dataset.collection === "tp",
   "TP collection switcher shows only the Heart Pieces tab");
+assert(byId["collection-switch"].children[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
+  "TP Heart Pieces tab shows the heart-container emblem");
 
 assert(document.title.includes("Twilight Princess"), "title updates after switching game");
 assert(logo.getAttribute("src") === "assets/titles/tp.webp", "header logo switches to TP artwork");
@@ -553,6 +559,9 @@ assert(byId["collection-switch"].children.length === 2 &&
   byId["collection-switch"].children[0].dataset.collection === "oot" &&
   byId["collection-switch"].children[1].dataset.collection === "oot-skulltulas",
   "OoT collection switcher shows Heart Pieces + Gold Skulltulas");
+assert(byId["collection-switch"].children[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png" &&
+  byId["collection-switch"].children[1].querySelectorAll(".collection-icon").length === 0,
+  "only the OoT Heart Pieces tab shows the emblem, not Gold Skulltulas");
 
 assert(document.title.includes("Ocarina of Time"), "title updates for Ocarina of Time");
 assert(logo.getAttribute("src") === "assets/titles/oot.webp", "header logo switches to OoT artwork");

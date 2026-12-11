@@ -217,8 +217,21 @@ body {
 }
 
 .collection-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   padding: 0.4rem 0.9rem;
   font-size: 0.85rem;
+}
+
+/* Heart-container emblem beside the Heart Pieces collection name — the
+ * same fixed-square treatment as the game-nav emblem above, one step
+ * smaller to match the quieter second switcher row. */
+.collection-switch .collection-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex: none;
 }
 
 /* Sign out — the header's corner utility, one step quieter than the .btn

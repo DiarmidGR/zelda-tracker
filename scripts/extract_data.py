@@ -72,6 +72,8 @@ GAMES = [
         # the game-nav icon on the Zelda Dungeon homepage (caption removed;
         # the switcher button supplies the game name as text).
         "nav_icon": "assets/icons/alttp.png",
+        # Heart-container emblem beside the Heart Pieces collection tab.
+        "collection_icon": "assets/icons/heartpiece.png",
         # Wiki source page; used to build per-piece location links.
         "source": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Heart_Pieces",
         "pieces_per_container": 4,
@@ -122,6 +124,8 @@ GAMES = [
         "title": "Twilight Princess",
         "title_logo": "assets/titles/tp.webp",
         "nav_icon": "assets/icons/tp.png",
+        # Heart-container emblem beside the Heart Pieces collection tab.
+        "collection_icon": "assets/icons/heartpiece.png",
         "source": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Heart_Pieces",
         "pieces_per_container": 5,
         "heart_row": True,
@@ -146,6 +150,8 @@ GAMES = [
         # Emblem shown beside the game tab in the switcher — the wiki's
         # Ocarina of Time menu icon, matching the other game emblems.
         "nav_icon": "assets/icons/oot.png",
+        # Heart-container emblem beside the Heart Pieces collection tab.
+        "collection_icon": "assets/icons/heartpiece.png",
         "source": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces",
         # Four pieces form a heart container in the Switch 2 remake.
         "pieces_per_container": 4,
@@ -883,11 +889,16 @@ def extract_game(cfg: dict, registry: dict) -> dict:
     if nav_icon and not (WEB / nav_icon).exists():
         sys.exit(f"{cfg['id']}: nav icon missing on disk: {nav_icon}")
 
+    collection_icon = cfg.get("collection_icon")
+    if collection_icon and not (WEB / collection_icon).exists():
+        sys.exit(f"{cfg['id']}: collection icon missing on disk: {collection_icon}")
+
     return {
         "id": cfg["id"],
         "title": cfg["title"],
         "titleLogo": logo,
         "navIcon": nav_icon,
+        "collectionIcon": collection_icon,
         "piecesPerContainer": cfg["pieces_per_container"],
         "heartRow": cfg["heart_row"],
         "gameId": cfg["game_id"],

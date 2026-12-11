@@ -766,7 +766,18 @@
       if (g.gameId !== current.gameId) return;
       var b = document.createElement("button");
       b.type = "button";
-      b.textContent = g.labels ? g.labels.collection : g.title;
+      // Heart-container emblem to the left of the name on heart-piece
+      // tabs. Decorative: the tab text already names the collection, so
+      // the icon carries no alt text. The CSS gives it a fixed box, so
+      // the layout never shifts while it loads.
+      if (g.collectionIcon) {
+        var icon = document.createElement("img");
+        icon.className = "collection-icon";
+        icon.setAttribute("src", g.collectionIcon);
+        icon.setAttribute("alt", "");
+        b.appendChild(icon);
+      }
+      b.appendChild(document.createTextNode(g.labels ? g.labels.collection : g.title));
       b.dataset.collection = g.id;
       b.addEventListener("click", function () { switchGame(g.id); });
       elCollectionSwitch.appendChild(b);
