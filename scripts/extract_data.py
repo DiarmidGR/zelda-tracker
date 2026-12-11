@@ -23,11 +23,16 @@ Five page layouts are supported (per-game "parser" setting):
                      side-by-side image, the same rule the OoT heart pieces
                      follow.
   - "items"        — the Items page: h3 items under selected h2 sections, each
-                     with a sprite <figure> and description paragraphs. Items
-                     that also exist on a paired collection's page (matched by
-                     name, or via per-item aliases) reuse that collection's
-                     already-extracted sprite and gain a "sync" reference so
-                     the app keeps progress in step across both tabs.
+                     with a sprite <figure> and description paragraphs. The
+                     tracked sections and, optionally, the exact h3 headings
+                     to keep within them come from cfg["tracked_sections"]
+                     (a plain cfg["sections"] list keeps every h3 under the
+                     named sections). A "bottles" block appends extra pieces
+                     parsed from a second saved page. Items that also exist on
+                     a paired collection's page (matched by name, or via
+                     per-item aliases) reuse that collection's already-extracted
+                     sprite and gain a "sync" reference so the app keeps
+                     progress in step across both tabs.
 
 Run from the repo root:
     python3 scripts/extract_data.py
@@ -226,6 +231,115 @@ GAMES = [
         },
         # Upgrades have no light/dark dimension.
         "world": None,
+    },
+    {
+        "id": "oot-items",
+        "game_id": "oot",
+        "game_title": "Ocarina of Time",
+        "html_glob": "Ocarina of Time Items*.html",
+        "parser": "items",
+        "title": "Ocarina of Time — Items",
+        # Same game as the other OoT collections, so the header keeps the
+        # same title artwork and switcher emblem.
+        "title_logo": "assets/titles/oot.webp",
+        "nav_icon": "assets/icons/oot.png",
+        # Slingshot emblem beside the Items collection tab — the same emblem
+        # the ALttP items list uses.
+        "collection_icon": "assets/icons/items.png",
+        "source": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items",
+        # Items are not grouped into heart containers, so there is no
+        # pieces-per-container math for this collection.
+        "pieces_per_container": None,
+        # No heart-piece tracker for item-style collections.
+        "heart_row": False,
+        "labels": {
+            "item": "item",
+            "itemPlural": "items",
+            "collection": "Items",
+        },
+        # The Switch 2 item icons are smooth renders, not pixel art, so this
+        # collection skips the pixelated treatment (no "pixel_art" key).
+        # Items have no light/dark dimension.
+        "world": None,
+        # The page lists far more than the tracker follows: the Trading,
+        # Consumables, Dungeon, and Key Items sections stay out entirely, and
+        # within the tracked sections only these exact wiki headings are kept
+        # (version-specific extras like Giant's Knife and the Stone/Shard of
+        # Agony, and the wallets/bags/quivers/gifts of the Collection section,
+        # stay out). Every heading listed here must be found on the page or
+        # extraction fails loudly.
+        "tracked_sections": {
+            "Items (Main)": [
+                "Deku Stick", "Deku Nut", "Fairy Slingshot", "Bomb", "Bombchu",
+                "Boomerang", "Magic Beans", "Fairy Bow", "Fire Arrow",
+                "Ice Arrow", "Light Arrow", "Hookshot", "Longshot",
+                "Megaton Hammer", "Din's Fire", "Farore's Wind", "Nayru's Love",
+                "Business Scrub Seed (Switch 2)",
+            ],
+            "Equipment": [
+                "Kokiri Sword", "Master Sword", "Biggoron Sword",
+                "Deku Shield", "Hylian Shield", "Mirror Shield",
+                "Kokiri Tunic", "Hero's Clothes (Switch 2)", "Goron Tunic",
+                "Zora Tunic", "Lens(es) of Truth",
+                "Keaton Mask", "Skull Mask", "Spooky Mask", "Bunny Hood",
+                "Mask of Truth", "Goron Mask", "Zora Mask", "Gerudo Mask",
+                "Fairy-Kid Mask (Switch 2, amiibo-exclusive)",
+                "Princess Mask (Switch 2, amiibo-exclusive)",
+                "Kokiri Boots", "Iron Boots", "Hover Boots",
+                "Echo Gem (Switch 2)",
+            ],
+            "Collection": [
+                "Fairy Ocarina", "Ocarina of Time", "Goron Bracelet",
+                "Silver Gauntlets", "Golden Gauntlets", "Silver Scale",
+                "Golden Scale",
+            ],
+        },
+        # Display-name cleanup: the wiki headings carry version and amiibo
+        # suffixes that read as noise on a Switch 2 tracker's cards.
+        "rename": {
+            "Business Scrub Seed (Switch 2)": "Business Scrub Seed",
+            "Hero's Clothes (Switch 2)": "Hero's Clothes",
+            "Echo Gem (Switch 2)": "Echo Gem",
+            "Fairy-Kid Mask (Switch 2, amiibo-exclusive)": "Fairy-Kid Mask",
+            "Princess Mask (Switch 2, amiibo-exclusive)": "Princess Mask",
+        },
+        # Card-tag cleanup: the wiki's "(Main)" disambiguator is noise on a
+        # tag (it exists to separate the page's item lists from each other).
+        "category_overrides": {
+            "Items (Main)": "Items",
+        },
+        # The five Switch 2 bottles. The Items page's bottle section predates
+        # the remake's fifth bottle (the Potion Shop one), so the bottles are
+        # sourced from the wiki's dedicated Bottles page instead; the artwork
+        # comes from the Items page's saved icons, which show each bottle's
+        # content at acquisition (filled bottles carry their contents' icons,
+        # the rest are empty).
+        "bottles": {
+            "html_glob": "Ocarina of Time Bottles*.html",
+            "source": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Bottles",
+            "pieces": [
+                {"heading": "Potion Shop (Switch 2 only)",
+                 "name": "Potion Shop Bottle",
+                 "art": "124px-Red_Potion_-_OOTNS2_icon_YM3s.png"},
+                {"heading": "Cucco Lady",
+                 "name": "Cucco Lady's Bottle",
+                 "art": "124px-Empty_Bottle_-_OOTNS2_icon_YM3s.png"},
+                {"heading": "Super Cuccos",
+                 "name": "Talon's Bottle",
+                 "art": "124px-Lon_Lon_Milk_-_OOTNS2_icon_YM3s.png"},
+                {"heading": "Ruto's Letter",
+                 "name": "Ruto's Letter Bottle",
+                 "art": "124px-Letter_in_a_Bottle_-_OOTNS2_icon_YM3s.png"},
+                {"heading": "Big Poes",
+                 "name": "Poe Collector's Bottle",
+                 "art": "124px-Empty_Bottle_-_OOTNS2_icon_YM3s.png"},
+            ],
+        },
+        # Overlapping items (Silver/Golden Scale, Goron Bracelet,
+        # Silver/Golden Gauntlets) share progress with the Upgrades
+        # collection; their names match exactly, so no sync_aliases are
+        # needed.
+        "sync_collection": "oot-upgrades",
     },
     {
         "id": "alttp-upgrades",
@@ -551,8 +665,14 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
                        sync_pieces: list[dict]) -> list[dict]:
     """Items-page style collections: h2 sections introduce groups of items and
     each h3 item is followed by a sprite <figure> and description paragraphs
-    (same shape as the Upgrades page). Only the sections named in
-    cfg["sections"] are kept — the rest of the page stays out.
+    (same shape as the Upgrades page).
+
+    Which items are kept comes from the config: cfg["tracked_sections"] maps
+    each tracked h2 section to the exact h3 headings to keep within it (a
+    plain cfg["sections"] list instead keeps every h3 under the named
+    sections). Every tracked heading must produce a piece — a tracked item
+    whose image or description is missing fails extraction loudly rather than
+    silently shrinking the collection.
 
     Items that also exist on the paired collection's page are matched by name
     (exact, or through cfg["sync_aliases"] for singular/plural variants). A
@@ -581,34 +701,65 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
     if not heads:
         sys.exit(f"{cfg['id']}: no section headings found — parser needs updating?")
 
-    wanted = cfg["sections"]
+    tracked = cfg.get("tracked_sections")
     seen_sections = {h["title"] for h in heads if h["level"] == 2}
-    missing = [s for s in wanted if s not in seen_sections]
-    if missing:
-        sys.exit(f"{cfg['id']}: page is missing tracked section(s): {', '.join(missing)}")
+    if tracked:
+        # Explicit heading allowlist: validate that every tracked section and
+        # heading actually exists on the page before extracting anything.
+        missing_sections = [s for s in tracked if s not in seen_sections]
+        if missing_sections:
+            sys.exit(f"{cfg['id']}: page is missing tracked section(s): "
+                     f"{', '.join(missing_sections)}")
+        page_items = {h["title"] for h in heads if h["level"] == 3}
+        missing_items = [n for names in tracked.values() for n in names
+                         if n not in page_items]
+        if missing_items:
+            sys.exit(f"{cfg['id']}: page is missing tracked item(s): "
+                     f"{', '.join(missing_items)}")
+    else:
+        tracked = {s: None for s in cfg["sections"]}
+        missing = [s for s in tracked if s not in seen_sections]
+        if missing:
+            sys.exit(f"{cfg['id']}: page is missing tracked section(s): {', '.join(missing)}")
 
-    # Items: every h3 under a tracked h2; the h2s themselves are never items.
+    # Items: every tracked h3 under a tracked h2; the h2s themselves are
+    # never items. A section tracked with a heading list skips headings
+    # outside the list.
     items = []
     current = None
     for h in heads:
         if h["level"] == 2:
-            current = h["title"] if h["title"] in wanted else None
-        elif current:
+            current = h["title"] if h["title"] in tracked else None
+        elif current and (tracked[current] is None or h["title"] in tracked[current]):
             items.append({"name": h["title"], "anchor": h["anchor"],
                           "category": current, "pos": h["pos"], "end": h["end"]})
     if not items:
-        sys.exit(f"{cfg['id']}: no items found under {wanted} — parser needs updating?")
+        sys.exit(f"{cfg['id']}: no items found under {sorted(tracked)} — "
+                 f"parser needs updating?")
 
     starts = [h["pos"] for h in heads]
     aliases = cfg.get("sync_aliases", {})
+    rename = cfg.get("rename", {})
     found = []
+    produced: set[tuple[str, str]] = set()
     seen_slugs: set[str] = set()
     for it in items:
         after = [p for p in starts if p > it["end"]]
         chunk = body[it["end"]:after[0] if after else len(body)]
 
-        img_m = re.search(r'<img[^>]+src="([^"]+)"', chunk)
-        src_name = unquote(img_m.group(1)).split("/")[-1] if img_m else None
+        # Pick the item's artwork. The first figure image is normally the item
+        # icon, but some items list an older-version render first and the
+        # Switch 2 icon second (Din's Fire, Mirror Shield, ...), and the
+        # instruction blocks carry control-button sprites. Skip the button
+        # sprites and prefer the Switch 2 icon when one is present.
+        candidates = []
+        for im in re.finditer(r'<img[^>]+src="([^"]+)"', chunk):
+            src_name = unquote(im.group(1)).split("/")[-1]
+            if src_name.startswith("OOT_text_button"):
+                continue
+            candidates.append(src_name)
+        ns2 = [n for n in candidates if "OOTNS2" in n]
+        src_name = ns2[0] if ns2 else (candidates[0] if candidates else None)
         src_img = files_dir / src_name if src_name else None
         if src_img is None or not src_img.exists():
             print(f"WARN: {cfg['id']}: image not saved locally for {it['name']!r}",
@@ -623,6 +774,8 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
             continue
 
         # Pair with the same item on the sync collection's page, if present.
+        # Matching uses the wiki heading (the sync collection's names come
+        # from the same wiki), while the display name may be renamed.
         name = it["name"]
         if name in aliases:
             partner = next((p for p in sync_pieces if p["location"] == aliases[name]), None)
@@ -632,6 +785,8 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
         else:
             partner = next((p for p in sync_pieces if p["location"] == name), None)
 
+        display = rename.get(name, name)
+        produced.add((it["category"], name))
         if partner:
             # Overlapping item: reuse the existing sprite asset rather than
             # saving a second copy of the same picture.
@@ -639,9 +794,9 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
             width = partner["imageWidth"]
             height = partner["imageHeight"]
         else:
-            slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+            slug = re.sub(r"[^a-z0-9]+", "-", display.lower()).strip("-")
             if not slug or slug in seen_slugs:
-                sys.exit(f"{cfg['id']}: cannot build a unique image slug for {name!r}")
+                sys.exit(f"{cfg['id']}: cannot build a unique image slug for {display!r}")
             seen_slugs.add(slug)
             ext = src_img.suffix.lower()
             dest_img = hearts_dir / f"{slug}{ext}"
@@ -656,12 +811,12 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
             "image": image,
             "imageWidth": width,
             "imageHeight": height,
-            "location": name,
+            "location": display,
             "locationUrl": cfg["source"] + "#" + quote(it["anchor"]),
             "conditions": [],
             "conditionText": "",
             "world": None,
-            "category": it["category"],
+            "category": cfg.get("category_overrides", {}).get(it["category"], it["category"]),
             "description": description,
             "sprite": True,
             "pixelated": bool(cfg.get("pixel_art", False)),
@@ -670,9 +825,102 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
             piece["sync"] = {"collection": cfg["sync_collection"], "id": partner["id"]}
         found.append(piece)
 
+    # Every tracked heading must have produced a piece; a skipped one means a
+    # broken image or description on the saved page.
+    if cfg.get("tracked_sections"):
+        wanted = {(section, name) for section, names in cfg["tracked_sections"].items()
+                  for name in names}
+        missed = sorted(wanted - produced)
+        if missed:
+            sys.exit(f"{cfg['id']}: tracked item(s) produced no piece "
+                     f"(missing image or description): "
+                     f"{', '.join(f'{cat}/{name}' for cat, name in missed)}")
+
     for n, piece in enumerate(found, start=1):
         piece["id"] = n
     return found
+
+
+def parse_bottles_pieces(cfg: dict, bottles_cfg: dict, files_dir: Path,
+                         hearts_dir: Path, start_id: int) -> list[dict]:
+    """The Switch 2 bottle collection. The Items page's bottle section lists
+    what bottles can hold and predates the remake's fifth bottle, so the five
+    bottles are sourced from the wiki's dedicated Ocarina of Time Bottles
+    page instead: each entry in bottles_cfg["pieces"] names the page section
+    that describes one acquisition (its prose becomes the description), the
+    display name the tracker shows (named by where the bottle is acquired),
+    and the artwork filename on the Items page. The artwork shows the
+    bottle's content at acquisition — filled bottles carry their contents'
+    Switch 2 icons, the rest use the empty-bottle icon — because the Bottles
+    page itself carries only screenshots and maps, while the bottle icons
+    live with the Items page's other icons."""
+    html_files = sorted(SRC.glob(bottles_cfg["html_glob"]))
+    if len(html_files) != 1:
+        sys.exit(f"{cfg['id']}: expected 1 html file matching "
+                 f"{bottles_cfg['html_glob']!r}, found {len(html_files)}")
+    raw = html_files[0].read_text(encoding="utf-8")
+
+    start = raw.find('<div class="mw-content-ltr mw-parser-output"')
+    if start == -1:
+        sys.exit(f"{cfg['id']}: bottles page has no parser-output div — "
+                 f"is this the right saved page?")
+    catlinks = raw.find('<div id="catlinks"', start)
+    body = raw[start:catlinks] if catlinks != -1 else raw[start:]
+
+    # h2 and h3 headings both delimit a bottle's section, so the last bottle
+    # stops at the page's next h2 rather than running into the footer.
+    head_re = re.compile(
+        r'<h([23])>(?:(?!</h)[\s\S])*?<span class="mw-headline" id="([^"]+)">([\s\S]*?)</span>')
+    heads = [{"title": strip_tags(m.group(3)), "anchor": m.group(2),
+              "pos": m.start(), "end": m.end()} for m in head_re.finditer(body)]
+    if not heads:
+        sys.exit(f"{cfg['id']}: bottles page has no section headings — "
+                 f"parser needs updating?")
+
+    pieces = []
+    piece_id = start_id
+    for entry in bottles_cfg["pieces"]:
+        heading = entry["heading"]
+        idx = next((i for i, h in enumerate(heads) if h["title"] == heading), None)
+        if idx is None:
+            sys.exit(f"{cfg['id']}: bottles page is missing section {heading!r} — "
+                     f"fix the bottle config")
+        h = heads[idx]
+        after = [x["pos"] for x in heads[idx + 1:]]
+        chunk = body[h["end"]:after[0] if after else len(body)]
+
+        description = " ".join(t for t in
+                               (strip_tags(p) for p in re.findall(r"<p>([\s\S]*?)</p>", chunk))
+                               if t)
+        if not description:
+            sys.exit(f"{cfg['id']}: no description for bottle section {heading!r}")
+
+        art = files_dir / entry["art"]
+        if not art.exists():
+            sys.exit(f"{cfg['id']}: bottle artwork not saved locally: {entry['art']}")
+        slug = re.sub(r"[^a-z0-9]+", "-", entry["name"].lower()).strip("-")
+        ext = art.suffix.lower()
+        dest_img = hearts_dir / f"{slug}{ext}"
+        shutil.copyfile(art, dest_img)
+        size = image_size(dest_img)
+
+        pieces.append({
+            "id": piece_id,
+            "image": f"assets/hearts/{cfg['id']}/{slug}{ext}",
+            "imageWidth": size[0] if size else None,
+            "imageHeight": size[1] if size else None,
+            "location": entry["name"],
+            "locationUrl": bottles_cfg["source"] + "#" + quote(h["anchor"]),
+            "conditions": [],
+            "conditionText": "",
+            "world": None,
+            "category": "Bottles",
+            "description": description,
+            "sprite": True,
+            "pixelated": False,
+        })
+        piece_id += 1
+    return pieces
 
 
 def compose_pair(map_img: Path, shot_img: Path, dest: Path) -> None:
@@ -924,6 +1172,13 @@ def extract_game(cfg: dict, registry: dict) -> dict:
         sync_cfg = cfg.get("sync_collection")
         sync_pieces = registry[sync_cfg]["heartPieces"] if sync_cfg else []
         pieces = parse_items_pieces(cfg, raw, files_dir, hearts_dir, sync_pieces)
+        # Some item collections append pieces sourced from a second page
+        # (the OoT bottles come from the wiki's dedicated Bottles page); the
+        # artwork for those still comes from this page's saved icons.
+        bottles_cfg = cfg.get("bottles")
+        if bottles_cfg:
+            pieces.extend(parse_bottles_pieces(cfg, bottles_cfg, files_dir,
+                                               hearts_dir, len(pieces) + 1))
     else:
         sys.exit(f"{cfg['id']}: unknown parser {parser!r}")
 

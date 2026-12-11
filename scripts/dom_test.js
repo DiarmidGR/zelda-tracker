@@ -1,9 +1,10 @@
 // DOM smoke test: loads app.js against a minimal DOM shim and exercises
 // rendering, filtering, toggling, persistence, game switching, and
-// mark-all/reset for all six collections (three heart-piece games, the
+// mark-all/reset for all seven collections (three heart-piece games, the
 // ALttP upgrades list, the ALttP items list — including the progress sync
-// between the paired Upgrades/Items collections — and the OoT Gold
-// Skulltulas list), plus URL-hash selection mirroring, the fixed
+// between the paired Upgrades/Items collections — the OoT Gold Skulltulas
+// list, and the OoT items list, whose five overlapping pieces sync with the
+// OoT Upgrades tab), plus URL-hash selection mirroring, the fixed
 // site title, and the pre-rename collection-id migration.
 const fs = require("fs");
 const path = require("path");
@@ -572,11 +573,12 @@ assert(JSON.parse(store[UPGRADES_KEY]).length === 0, "reset mirrors onto the upg
 const OOT_KEY = "zelda-tracker-collected:oot-heartpieces";
 gameBtns[2].click(); // Ocarina of Time
 
-assert(byId["collection-switch"].children.length === 3 &&
+assert(byId["collection-switch"].children.length === 4 &&
   byId["collection-switch"].children[0].dataset.collection === "oot-heartpieces" &&
   byId["collection-switch"].children[1].dataset.collection === "oot-skulltulas" &&
-  byId["collection-switch"].children[2].dataset.collection === "oot-upgrades",
-  "OoT collection switcher shows Heart Pieces + Gold Skulltulas + Upgrades");
+  byId["collection-switch"].children[2].dataset.collection === "oot-upgrades" &&
+  byId["collection-switch"].children[3].dataset.collection === "oot-items",
+  "OoT collection switcher shows Heart Pieces + Gold Skulltulas + Upgrades + Items");
 assert(byId["collection-switch"].children[2].querySelector(".tab-label").textContent === "Upgrades" &&
   byId["collection-switch"].children[2].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/upgrades.png",
   "third OoT tab is Upgrades with the pouch emblem");
@@ -752,12 +754,116 @@ const gsCount = byId["collection-switch"].children.find((b) => b.dataset.collect
 assert(gsCount.textContent === "0/100", "sibling tabs carry their own counts");
 
 /* ------------------------------------------------------------------ *
+ * Switch to Ocarina of Time — Items (and progress sync)              *
+ * ------------------------------------------------------------------ */
+
+const OOT_ITEMS_KEY = "zelda-tracker-collected:oot-items";
+const ootItemsBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "oot-items");
+assert(ootItemsBtn !== undefined && ootItemsBtn.querySelector(".tab-label").textContent === "Items",
+  "OoT collection switcher offers the Items tab");
+ootItemsBtn.click();
+
+assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker for the OoT Items collection");
+assert(logo.getAttribute("src") === "assets/titles/oot.webp",
+  "header logo keeps OoT artwork for its Items tab");
+assert(cards().length === 55, "OoT Items grid renders 55 cards");
+assert(byId["heart-row"].hidden === true, "heart-row tracker hidden for OoT Items");
+assert(byId["stats-total"].textContent === "/ 55", "OoT Items stats total reads / 55");
+assert(byId["stats-label"].textContent === "Items", "stats label switches to Items");
+assert(byId["world-filter"].hidden === true, "world filter hidden for OoT Items");
+assert(store["zelda-tracker-game"] === "oot-items", "OoT Items game persisted to localStorage");
+// A reset on the Upgrades tab mirrors its empty state onto Items (the paired
+// pieces now have back-references), so the store may already hold [].
+assert(!store[OOT_ITEMS_KEY] || JSON.parse(store[OOT_ITEMS_KEY]).length === 0,
+  "OoT Items progress starts empty");
+const ootItemsIcon = ootItemsBtn.querySelector(".collection-icon");
+assert(ootItemsIcon && ootItemsIcon.getAttribute("src") === "assets/icons/items.png",
+  "OoT Items tab shows the slingshot emblem");
+
+// The 55 items span four categories: the page's main item list, Equipment,
+// the tracked Collection section, and the five bottles from the Bottles page.
+assert(cards().every((c) => {
+  const tags = c.querySelectorAll(".tag");
+  return tags.length === 1 &&
+    ["Items", "Equipment", "Collection", "Bottles"].includes(tags[0].textContent);
+}), "every OoT item card carries an Items/Equipment/Collection/Bottles tag");
+assert(cards().filter((c) => c.querySelector(".tag").textContent === "Bottles").length === 5,
+  "five bottle cards close out the OoT Items list");
+
+// Switch 2 icons are smooth renders: no pixelated treatment on thumbs.
+const ootItemThumb = cards()[0].querySelector(".card-thumb");
+const ootItemThumbImg = ootItemThumb.children.find((c) => c.tagName === "IMG");
+assert(ootItemThumb.classList.contains("sprite") && !ootItemThumbImg.classList.contains("pixelated"),
+  "OoT item thumbnails use the sprite layout without the pixelated treatment");
+
+// Search within items: exactly the four tunics mention "tunic"
+byId["search"].value = "tunic";
+byId["search"].dispatch("input");
+assert(cards().length === 4, "OoT Items search \"tunic\" finds the 4 tunics");
+byId["search"].value = "";
+byId["search"].dispatch("input");
+
+// Lightbox: sprite layout, item name, description, no conditions list
+cards()[0].click();
+assert(byId["lightbox-location"].textContent === "Deku Stick",
+  "OoT Items lightbox shows the item name");
+assert(byId["lightbox-img"].classList.contains("sprite") &&
+  !byId["lightbox-img"].classList.contains("pixelated"),
+  "OoT Items lightbox image keeps the sprite layout without pixelated");
+assert(byId["lightbox-conds"].hidden === true,
+  "OoT Items lightbox hides the conditions list");
+assert(byId["lightbox-desc"].textContent.length > 50,
+  "OoT Items lightbox shows a description");
+byId["lightbox-close"].click();
+
+/* Progress sync: the five overlapping pieces mirror onto the Upgrades tab.
+ * Items #49 "Silver Scale" pairs with Upgrades #13 "Silver Scale". */
+const ootSilverHeart = cards().find((c) => c.dataset.id === "49").querySelector(".card-heart");
+ootSilverHeart.click();
+assert(JSON.parse(store[OOT_ITEMS_KEY]).includes(49),
+  "Silver Scale persisted on the OoT Items tab");
+assert(JSON.parse(store[OOT_UPGRADES_KEY]).includes(13),
+  "Silver Scale mirrored as collected on the OoT Upgrades tab");
+
+// The mirror is visible from the other tab too, and un-toggling mirrors back.
+const ootUpgBtn2 = byId["collection-switch"].children.find((b) => b.dataset.collection === "oot-upgrades");
+ootUpgBtn2.click();
+assert(cards().find((c) => c.dataset.id === "13").classList.contains("collected"),
+  "OoT Upgrades tab shows the mirrored Silver Scale as collected");
+const ootUpgSilverHeart = cards().find((c) => c.dataset.id === "13").querySelector(".card-heart");
+ootUpgSilverHeart.click();
+assert(JSON.parse(store[OOT_UPGRADES_KEY]).length === 0,
+  "un-toggling clears the OoT Upgrades store");
+assert(!JSON.parse(store[OOT_ITEMS_KEY]).includes(49),
+  "un-toggling mirrors back onto the OoT Items tab");
+
+// Mark all on items: all 55 items collected; the five paired upgrades
+// follow, the other 22 upgrades don't.
+const ootItemsBtn2 = byId["collection-switch"].children.find((b) => b.dataset.collection === "oot-items");
+ootItemsBtn2.click();
+byId["btn-all"].click();
+assert(byId["count-collected"].textContent === "55", "mark-all sets OoT Items count to 55");
+assert(byId["complete-banner"].hidden === false, "completion banner appears at 55/55");
+assert(byId["complete-text"].textContent.includes("Items"),
+  "completion banner uses the items collection name");
+const ootUpgStore = JSON.parse(store[OOT_UPGRADES_KEY]);
+assert(ootUpgStore.length === 5 &&
+  [13, 14, 22, 23, 24].every((id) => ootUpgStore.includes(id)),
+  "mark-all mirrors the 5 paired pieces onto OoT Upgrades");
+
+// Reset on items clears the mirrored upgrades pieces too.
+byId["btn-reset"].click();
+assert(JSON.parse(store[OOT_ITEMS_KEY]).length === 0, "reset clears OoT Items progress");
+assert(JSON.parse(store[OOT_UPGRADES_KEY]).length === 0,
+  "reset mirrors onto the OoT Upgrades tab");
+
+/* ------------------------------------------------------------------ *
  * URL hash mirrors the selection; the site title never changes        *
  * ------------------------------------------------------------------ */
 
 // Every selection is mirrored into the URL hash so views can be bookmarked
-// or shared; the suite's last switch left the OoT Upgrades collection open.
-assert(locationStub.hash === "#oot-upgrades", "the selected collection is reflected in the URL hash");
+// or shared; the suite's last switch left the OoT Items collection open.
+assert(locationStub.hash === "#oot-items", "the selected collection is reflected in the URL hash");
 
 // Back/forward style jump: a hashchange to another valid collection
 // switches the app to it, exactly like navigating history.
