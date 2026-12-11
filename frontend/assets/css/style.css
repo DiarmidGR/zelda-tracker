@@ -234,6 +234,27 @@ body {
   flex: none;
 }
 
+/* Completion count beside the collection name (icon, label, count/total):
+ * tabular figures so digits do not jitter as progress ticks, quiet ink
+ * until the collection is complete, then the journal's gold accent. The
+ * active tab sits on the sand chip, so its count keeps the chip's dark
+ * ink and signals completion through full strength instead of hue. */
+.collection-switch .tab-count {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 700;
+  opacity: 0.62;
+}
+
+.collection-switch .tab-count.complete {
+  opacity: 1;
+  color: var(--gold-bright);
+}
+
+.collection-switch button.active .tab-count {
+  color: #14291c;
+}
+
 /* Sign out — the header's corner utility, one step quieter than the .btn
  * chip in the toolbar: smaller type and tighter padding so it hugs the
  * corner without competing with the identity band. Hover and focus come
@@ -1132,6 +1153,22 @@ a.tag.link:hover {
 
   .stats {
     text-align: center;
+  }
+
+  /* Counts make the collection row wider than the viewport on narrow
+   * screens: tighten the chips and let the line scroll sideways rather
+   * than clipping the pill or wrapping it mid-row. */
+  .switch-line {
+    overflow-x: auto;
+  }
+
+  .collection-switch button {
+    gap: 0.35rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  .collection-switch .tab-count {
+    font-size: 0.72rem;
   }
 }
 

@@ -211,9 +211,11 @@ assert(collectionButtons.length === 3,
 assert(collectionButtons[0].dataset.collection === "alttp" && collectionButtons[0].classList.contains("active"),
   "Heart Pieces tab active by default for ALttP");
 assert(collectionButtons[1].dataset.collection === "alttp-upgrades" &&
-  collectionButtons[1].textContent === "Upgrades", "second ALttP tab is Upgrades");
+  collectionButtons[1].querySelector(".tab-label").textContent === "Upgrades",
+  "second ALttP tab is Upgrades");
 assert(collectionButtons[2].dataset.collection === "alttp-items" &&
-  collectionButtons[2].textContent === "Items", "third ALttP tab is Items");
+  collectionButtons[2].querySelector(".tab-label").textContent === "Items",
+  "third ALttP tab is Items");
 assert(collectionButtons[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
   "ALttP Heart Pieces tab shows the heart-container emblem");
 assert(collectionButtons[1].querySelectorAll(".collection-icon").length === 0,
@@ -455,7 +457,7 @@ assert(byId["count-collected"].textContent === "0", "reset clears upgrades progr
 
 // Switching back to the Heart Pieces tab restores the heart-row tracker
 const heartBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "alttp");
-assert(heartBtn !== undefined && heartBtn.textContent === "Heart Pieces",
+assert(heartBtn !== undefined && heartBtn.querySelector(".tab-label").textContent === "Heart Pieces",
   "ALttP collection switcher still offers the Heart Pieces tab");
 heartBtn.click();
 assert(byId["heart-row"].hidden === false && byId["heart-row"].children.length === 24,
@@ -468,7 +470,7 @@ assert(cards().length === 24, "heart pieces tab renders 24 cards");
 
 const ITEMS_KEY = "zelda-tracker-collected:alttp-items";
 const itemsBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "alttp-items");
-assert(itemsBtn !== undefined && itemsBtn.textContent === "Items",
+assert(itemsBtn !== undefined && itemsBtn.querySelector(".tab-label").textContent === "Items",
   "ALttP collection switcher offers the Items tab");
 itemsBtn.click();
 
@@ -564,7 +566,7 @@ assert(byId["collection-switch"].children.length === 3 &&
   byId["collection-switch"].children[1].dataset.collection === "oot-skulltulas" &&
   byId["collection-switch"].children[2].dataset.collection === "oot-upgrades",
   "OoT collection switcher shows Heart Pieces + Gold Skulltulas + Upgrades");
-assert(byId["collection-switch"].children[2].textContent === "Upgrades" &&
+assert(byId["collection-switch"].children[2].querySelector(".tab-label").textContent === "Upgrades" &&
   byId["collection-switch"].children[2].querySelectorAll(".collection-icon").length === 0,
   "third OoT tab is Upgrades with no collection emblem");
 assert(byId["collection-switch"].children[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
@@ -626,7 +628,7 @@ assert(byId["count-collected"].textContent === "0", "reset clears OoT progress")
 
 const SKULLTULAS_KEY = "zelda-tracker-collected:oot-skulltulas";
 const gsBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "oot-skulltulas");
-assert(gsBtn !== undefined && gsBtn.textContent === "Gold Skulltulas",
+assert(gsBtn !== undefined && gsBtn.querySelector(".tab-label").textContent === "Gold Skulltulas",
   "OoT collection switcher offers the Gold Skulltulas tab");
 gsBtn.click();
 
@@ -688,7 +690,7 @@ assert(byId["count-collected"].textContent === "0", "reset clears Gold Skulltula
 
 const OOT_UPGRADES_KEY = "zelda-tracker-collected:oot-upgrades";
 const ootUpgBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "oot-upgrades");
-assert(ootUpgBtn !== undefined && ootUpgBtn.textContent === "Upgrades",
+assert(ootUpgBtn !== undefined && ootUpgBtn.querySelector(".tab-label").textContent === "Upgrades",
   "OoT collection switcher offers the Upgrades tab");
 ootUpgBtn.click();
 
@@ -723,6 +725,20 @@ assert(seedTag !== null && seedTag.textContent === "Deku-Seed Bag",
   "seed-bag category tag shows the Switch 2 name, not the wiki slash-heading");
 
 assert(store[OOT_UPGRADES_KEY] === undefined, "OoT Upgrades progress starts empty");
+
+// Completion counts on the tabs themselves
+const ootUpgTab = byId["collection-switch"].children.find((b) => b.dataset.collection === "oot-upgrades");
+const ootCount = ootUpgTab.querySelector(".tab-count");
+assert(ootCount.textContent === "0/27", "OoT Upgrades tab shows its completion count");
+byId["btn-all"].click();
+assert(ootCount.textContent === "27/27" && ootCount.classList.contains("complete"),
+  "mark-all fills the tab count and flags the collection complete");
+byId["btn-reset"].click();
+assert(ootCount.textContent === "0/27" && !ootCount.classList.contains("complete"),
+  "reset clears the tab count and the complete flag");
+const gsCount = byId["collection-switch"].children.find((b) => b.dataset.collection === "oot-skulltulas")
+  .querySelector(".tab-count");
+assert(gsCount.textContent === "0/100", "sibling tabs carry their own counts");
 
 if (failures) { console.error(`\n${failures} failure(s)`); process.exit(1); }
 console.log("\nAll DOM tests passed.");

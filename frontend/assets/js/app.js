@@ -133,6 +133,7 @@
     mirrorSyncedIds(collected);
     queueSyncDiff(); // no-op for guests; queues the deltas a signed-in visitor just made
     flushQueue();
+    updateCollectionCounts();
   }
 
   /* ------------------------------------------------------------------ *
@@ -784,11 +785,39 @@
         icon.setAttribute("alt", "");
         b.appendChild(icon);
       }
-      b.appendChild(document.createTextNode(g.labels ? g.labels.collection : g.title));
+      var label = document.createElement("span");
+      label.className = "tab-label";
+      label.textContent = g.labels ? g.labels.collection : g.title;
+      b.appendChild(label);
+      // Completion count (collected/total) rides after the name so every
+      // tab reports its own status at a glance; filled in by
+      // updateCollectionCounts on build and on every save.
+      var count = document.createElement("span");
+      count.className = "tab-count";
+      b.appendChild(count);
       b.dataset.collection = g.id;
       b.addEventListener("click", function () { switchGame(g.id); });
       elCollectionSwitch.appendChild(b);
       collectionButtons.push(b);
+    });
+    updateCollectionCounts();
+  }
+
+  // Completion count beside each collection tab: collected/total for that
+  // collection, recomputed from storage so tabs you are not sitting on stay
+  // truthful — synced pairs mirror between the collections they share, so
+  // a save here can move another tab's count too.
+  function updateCollectionCounts() {
+    collectionButtons.forEach(function (b) {
+      var span = b.querySelector(".tab-count");
+      if (!span) return;
+      var g = null;
+      GAMES.forEach(function (c) { if (c.id === b.dataset.collection) g = c; });
+      if (!g) return;
+      var total = g.heartPieces.length;
+      var done = loadCollected(g).size;
+      span.textContent = done + "/" + total;
+      span.classList.toggle("complete", done === total);
     });
   }
 
