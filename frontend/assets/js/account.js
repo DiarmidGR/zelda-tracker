@@ -1,11 +1,11 @@
 /* Pieces of Heart — account corner.
  *
- * Asks the backend who is signed in (GET /api/auth/me). For a signed-in
- * visitor the header's corner utility becomes a real sign-out: it POSTs
- * /api/auth/logout, then lands on signin.html. Guests keep the quiet walk
- * to the sign-in door, and a static preview with no backend reachable
- * leaves everything untouched. Progress still lives in the browser for
- * now — this file only owns the session edge.
+ * Asks the backend who is signed in (GET /api/auth/me). The corner utility
+ * ships labelled "Sign in" — the honest default for guests and for any
+ * visitor the backend can't place. For a confirmed signed-in visitor it
+ * flips to "Sign out" and becomes a real sign-out: it POSTs
+ * /api/auth/logout, then lands on signin.html. Progress still lives in the
+ * browser for now — this file only owns the session edge.
  */
 (function () {
   "use strict";
@@ -14,11 +14,12 @@
 
   fetch("/api/auth/me")
     .then(function (res) {
-      if (!res.ok) return null;
+      if (!res.ok) return null; // 401 guest — the default label already fits
       return res.json();
     })
     .then(function (data) {
-      if (!data || !data.user) return; // guest or no backend — keep the link
+      if (!data || !data.user) return; // guest or no backend — keep the door
+      signout.textContent = "Sign out";
       signout.title = "Signed in as " + data.user.email;
       signout.addEventListener("click", function (ev) {
         ev.preventDefault();
@@ -28,6 +29,6 @@
       });
     })
     .catch(function () {
-      /* Backend unreachable — the link stays a walk to signin.html. */
+      /* Backend unreachable (static preview) — the guest default stands. */
     });
 })();
