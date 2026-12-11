@@ -19,6 +19,9 @@ desktop.ini
 .impeccable/hook.pending.json
 .impeccable/decision-payload.json
 
+# Raw wiki page dumps — only used as input for scripts/extract_data.py
+source/
+
 # Python (scripts/extract_data.py)
 __pycache__/
 *.py[cod]

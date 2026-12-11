@@ -4,7 +4,7 @@ Extract collectibles from the saved Zelda Dungeon wiki pages in source/
 into frontend/assets/js/data.js (as window.ZELDA_GAMES), and copy the
 images into frontend/assets/hearts/<game-id>/.
 
-Four page layouts are supported (per-game "parser" setting):
+Five page layouts are supported (per-game "parser" setting):
   - "gallery"      — heart-piece pages: one <li class="gallerybox"> per piece
                      with "Location: ... Conditions: ... Heart Piece #N: ..." text
   - "sections"     — the Upgrades page: each upgrade is an h2/h3 heading followed
@@ -15,6 +15,13 @@ Four page layouts are supported (per-game "parser" setting):
                      composites the map and the last location shot into a single
                      side-by-side image (ALttP style) so the UI stays
                      single-image.
+  - "skulltula-gallery" — the OoT (Switch 2) Gold Skulltulas page: one
+                     <ul class="gallery"> per Gold Skulltula under per-area h3
+                     sections, each holding a screenshot box (the how-to-find
+                     text) and a map box (the "Location: ..." caption). The map
+                     and the screenshot are composited into a single
+                     side-by-side image, the same rule the OoT heart pieces
+                     follow.
   - "items"        — the Items page: h3 items under selected h2 sections, each
                      with a sprite <figure> and description paragraphs. Items
                      that also exist on a paired collection's page (matched by
@@ -147,6 +154,31 @@ GAMES = [
             "item": "heart piece",
             "itemPlural": "heart pieces",
             "collection": "Heart Pieces",
+        },
+        # The Switch 2 remake has no light/dark world split.
+        "world": None,
+    },
+    {
+        "id": "oot-skulltulas",
+        "game_id": "oot",
+        "game_title": "Ocarina of Time",
+        "html_glob": "Ocarina of Time Gold Skulltulas*.html",
+        "parser": "skulltula-gallery",
+        "title": "Ocarina of Time — Gold Skulltulas",
+        # Same game as the heart-pieces collection, so the header keeps the
+        # same title artwork and the switcher tab keeps the same emblem.
+        "title_logo": "assets/titles/oot.webp",
+        "nav_icon": "assets/icons/oot.png",
+        "source": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas",
+        # Skulltulas are not grouped into heart containers, so there is no
+        # pieces-per-container math for this collection.
+        "pieces_per_container": None,
+        # No heart-piece tracker for the Skulltulas list.
+        "heart_row": False,
+        "labels": {
+            "item": "Gold Skulltula",
+            "itemPlural": "Gold Skulltulas",
+            "collection": "Gold Skulltulas",
         },
         # The Switch 2 remake has no light/dark world split.
         "world": None,
@@ -699,6 +731,117 @@ def parse_oot_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path) -> 
     return pieces
 
 
+def parse_skulltula_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path) -> list[dict]:
+    """OoT (Switch 2) Gold Skulltulas page: one <ul class="gallery"> per
+    Gold Skulltula, grouped under per-area h3 sections. Each gallery holds a
+    screenshot box (the how-to-find text) and a map box (the "Location: ..."
+    caption); the map and the screenshot are composited into a single
+    side-by-side image, the same rule the OoT heart pieces follow.
+
+    The piece number comes from the image filenames
+    (Gold-Skulltula-OOTNS2-NNN-...), not from the caption: the wiki labels
+    Gold Skulltula #47's caption "#46" by mistake, so the filenames are the
+    source of truth and caption mismatches only warn."""
+    start = raw.find('<div class="mw-content-ltr mw-parser-output"')
+    if start == -1:
+        sys.exit(f"{cfg['id']}: no parser-output div found — is this the right saved page?")
+    catlinks = raw.find('<div id="catlinks"', start)
+    body = raw[start:catlinks] if catlinks != -1 else raw[start:]
+
+    # Area headings in document order; each gallery belongs to the h3 section
+    # it sits under, and the heading anchor backs the piece's location link.
+    heads = []
+    for m in re.finditer(
+            r'<h3[^>]*>(?:(?!</h)[\s\S])*?<span class="mw-headline" id="([^"]+)"', body):
+        heads.append((m.start(), m.group(1)))
+
+    galleries = list(re.finditer(r'<ul class="gallery[^"]*"[\s\S]*?</ul>', body))
+    if not galleries:
+        sys.exit(f"{cfg['id']}: no galleries found — is this the right saved page?")
+
+    pieces = []
+    seen_nums: set[int] = set()
+    for m in galleries:
+        gal = m.group(0)
+        cap_m = re.search(r'<li class="gallerycaption">Gold Skulltula #(\d+)</li>', gal)
+        cap_num = int(cap_m.group(1)) if cap_m else None
+
+        # Screenshot and map box inside this gallery, each with its caption.
+        screen_img, map_img = None, None
+        screen_num = None
+        description = location = None
+        for box in re.findall(r'<li class="gallerybox"[\s\S]*?</li>', gal):
+            im = re.search(r'<img[^>]+src="([^"]+)"', box)
+            gt = re.search(r'<div class="gallerytext">([\s\S]*?)</div>', box)
+            if not im:
+                continue
+            name = unquote(im.group(1)).split("/")[-1]
+            fm = re.search(r"Gold-Skulltula-OOTNS2-(\d{3})-(Screen|Map)", name)
+            if not fm:
+                continue
+            text = strip_tags(gt.group(1)) if gt else ""
+            if fm.group(2) == "Screen":
+                screen_img = files_dir / name
+                screen_num = int(fm.group(1))
+                description = text
+            else:
+                map_img = files_dir / name
+                location = re.sub(r"^Location:\s*", "", text)
+
+        if screen_img is None or map_img is None or screen_num is None:
+            print(f"WARN: {cfg['id']}: Gold Skulltula {cap_num} is missing a "
+                  f"screenshot or map — skipped", file=sys.stderr)
+            continue
+        if not screen_img.exists() or not map_img.exists():
+            print(f"WARN: {cfg['id']}: image not saved locally for Gold Skulltula "
+                  f"#{screen_num:03d} — skipped", file=sys.stderr)
+            continue
+        if screen_num in seen_nums:
+            sys.exit(f"{cfg['id']}: duplicate Gold Skulltula #{screen_num:03d} — "
+                     f"fix the saved page")
+        seen_nums.add(screen_num)
+        if cap_num is not None and cap_num != screen_num:
+            print(f"WARN: {cfg['id']}: caption says Gold Skulltula #{cap_num} but the "
+                  f"images are #{screen_num:03d} — trusting the filenames",
+                  file=sys.stderr)
+
+        # Location link: the anchor of the h3 section this gallery sits under.
+        anchor = None
+        for pos, a in heads:
+            if pos < m.start():
+                anchor = a
+            else:
+                break
+
+        dest_img = hearts_dir / f"skulltula-{screen_num:03d}.png"
+        compose_pair(map_img, screen_img, dest_img)
+        size = image_size(dest_img)
+        pieces.append({
+            "id": screen_num,
+            "image": f"assets/hearts/{cfg['id']}/skulltula-{screen_num:03d}.png",
+            "imageWidth": size[0] if size else None,
+            "imageHeight": size[1] if size else None,
+            "location": location,
+            "locationUrl": (cfg["source"] + "#" + quote(anchor)) if anchor else None,
+            # The page has no Conditions field; the screenshot caption is the
+            # whole walkthrough for the Skulltula.
+            "conditions": [],
+            "conditionText": "",
+            "world": None,
+            "category": None,
+            "description": description,
+        })
+
+    pieces.sort(key=lambda p: p["id"])
+    if pieces:
+        nums = {p["id"] for p in pieces}
+        missing = sorted(set(range(1, max(nums) + 1)) - nums)
+        if missing:
+            print(f"WARN: {cfg['id']}: extracted {len(pieces)} Gold Skulltulas, "
+                  f"missing #{missing}", file=sys.stderr)
+    return pieces
+
+
 def extract_game(cfg: dict, registry: dict) -> dict:
     html_files = sorted(SRC.glob(cfg["html_glob"]))
     if len(html_files) != 1:
@@ -720,6 +863,8 @@ def extract_game(cfg: dict, registry: dict) -> dict:
         pieces = parse_section_pieces(cfg, raw, files_dir, hearts_dir)
     elif parser == "oot-sections":
         pieces = parse_oot_pieces(cfg, raw, files_dir, hearts_dir)
+    elif parser == "skulltula-gallery":
+        pieces = parse_skulltula_pieces(cfg, raw, files_dir, hearts_dir)
     elif parser == "items":
         sync_cfg = cfg.get("sync_collection")
         sync_pieces = registry[sync_cfg]["heartPieces"] if sync_cfg else []

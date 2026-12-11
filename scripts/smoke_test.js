@@ -29,7 +29,7 @@ new Function("window", fs.readFileSync(path.join(web, "assets/js/data.js"), "utf
 const games = window.ZELDA_GAMES;
 if (!Array.isArray(games) || games.length < 2) fail("window.ZELDA_GAMES missing or malformed");
 
-const expectedCounts = { alttp: 24, tp: 45, oot: 36, "alttp-upgrades": 18 };
+const expectedCounts = { alttp: 24, tp: 45, oot: 36, "alttp-upgrades": 18, "oot-skulltulas": 100 };
 const gameIds = new Set();
 const groupTitles = new Map();
 const groupIcons = new Map();
@@ -42,11 +42,11 @@ for (const g of games || []) {
     "heartRow", "gameId", "gameTitle", "labels", "heartPieces"]) {
     if (!(f in g)) fail(`game ${g.id}: missing field "${f}"`);
   }
-  const expectedGameId = { alttp: "alttp", tp: "tp", oot: "oot", "alttp-upgrades": "alttp" };
+  const expectedGameId = { alttp: "alttp", tp: "tp", oot: "oot", "alttp-upgrades": "alttp", "oot-skulltulas": "oot" };
   if (expectedGameId[g.id] !== undefined && g.gameId !== expectedGameId[g.id]) {
     fail(`game ${g.id}: expected game group "${expectedGameId[g.id]}", got "${g.gameId}"`);
   }
-  const expectedHeartRow = { alttp: true, tp: true, oot: true, "alttp-upgrades": false };
+  const expectedHeartRow = { alttp: true, tp: true, oot: true, "alttp-upgrades": false, "oot-skulltulas": false };
   if (expectedHeartRow[g.id] !== undefined && g.heartRow !== expectedHeartRow[g.id]) {
     fail(`game ${g.id}: expected heartRow ${expectedHeartRow[g.id]}, got ${g.heartRow}`);
   }
@@ -70,7 +70,7 @@ for (const g of games || []) {
       fail(`game ${g.id}: missing label "${f}"`);
     }
   }
-  const expectedPer = { alttp: 4, tp: 5, oot: 4, "alttp-upgrades": null };
+  const expectedPer = { alttp: 4, tp: 5, oot: 4, "alttp-upgrades": null, "oot-skulltulas": null };
   if (expectedPer[g.id] !== undefined && g.piecesPerContainer !== expectedPer[g.id]) {
     fail(`game ${g.id}: expected ${expectedPer[g.id]} pieces per container, got ${g.piecesPerContainer}`);
   }

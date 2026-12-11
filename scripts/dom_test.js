@@ -1,8 +1,9 @@
 // DOM smoke test: loads app.js against a minimal DOM shim and exercises
 // rendering, filtering, toggling, persistence, game switching, and
-// mark-all/reset for all five collections (three heart-piece games, the
-// ALttP upgrades list, and the ALttP items list — including the progress
-// sync between the paired Upgrades/Items collections).
+// mark-all/reset for all six collections (three heart-piece games, the
+// ALttP upgrades list, the ALttP items list — including the progress sync
+// between the paired Upgrades/Items collections — and the OoT Gold
+// Skulltulas list).
 const fs = require("fs");
 const path = require("path");
 
@@ -548,9 +549,10 @@ assert(JSON.parse(store[UPGRADES_KEY]).length === 0, "reset mirrors onto the upg
 const OOT_KEY = "zelda-tracker-collected:oot";
 gameBtns[2].click(); // Ocarina of Time
 
-assert(byId["collection-switch"].children.length === 1 &&
-  byId["collection-switch"].children[0].dataset.collection === "oot",
-  "OoT collection switcher shows only the Heart Pieces tab");
+assert(byId["collection-switch"].children.length === 2 &&
+  byId["collection-switch"].children[0].dataset.collection === "oot" &&
+  byId["collection-switch"].children[1].dataset.collection === "oot-skulltulas",
+  "OoT collection switcher shows Heart Pieces + Gold Skulltulas");
 
 assert(document.title.includes("Ocarina of Time"), "title updates for Ocarina of Time");
 assert(logo.getAttribute("src") === "assets/titles/oot.webp", "header logo switches to OoT artwork");
@@ -599,6 +601,68 @@ assert(byId["stats-note"].textContent.includes("9 extra heart containers"),
 assert(byId["complete-banner"].hidden === false, "completion banner appears at 36/36");
 byId["btn-reset"].click();
 assert(byId["count-collected"].textContent === "0", "reset clears OoT progress");
+
+/* ------------------------------------------------------------------ *
+  * Switch to Ocarina of Time — Gold Skulltulas                        *
+  * ------------------------------------------------------------------ */
+
+const SKULLTULAS_KEY = "zelda-tracker-collected:oot-skulltulas";
+const gsBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "oot-skulltulas");
+assert(gsBtn !== undefined && gsBtn.textContent === "Gold Skulltulas",
+  "OoT collection switcher offers the Gold Skulltulas tab");
+gsBtn.click();
+
+assert(document.title.includes("Gold Skulltulas"), "title updates for the Gold Skulltulas collection");
+assert(logo.getAttribute("src") === "assets/titles/oot.webp",
+  "header logo keeps OoT artwork for its Gold Skulltulas tab");
+assert(cards().length === 100, "Gold Skulltulas grid renders 100 cards");
+assert(byId["heart-row"].hidden === true, "heart-row tracker hidden for Gold Skulltulas");
+assert(byId["stats-total"].textContent === "/ 100", "Gold Skulltulas stats total reads / 100");
+assert(byId["stats-label"].textContent === "Gold Skulltulas", "stats label switches to Gold Skulltulas");
+assert(byId["result-count"].textContent.includes("Gold Skulltulas"),
+  "result count says Gold Skulltulas");
+assert(byId["world-filter"].hidden === true, "world filter hidden for Gold Skulltulas");
+assert(store["zelda-tracker-game"] === "oot-skulltulas",
+  "Gold Skulltulas game persisted to localStorage");
+assert(byId["count-collected"].textContent === "0", "Gold Skulltulas progress starts empty");
+
+// Search within the list: six Skulltulas live in Gerudo territory
+byId["search"].value = "gerudo";
+byId["search"].dispatch("input");
+assert(cards().length === 6, "Gold Skulltulas search \"gerudo\" finds 6");
+byId["search"].value = "";
+byId["search"].dispatch("input");
+
+// Lightbox: map-and-screenshot composite, how-to-find text as description,
+// no conditions list
+cards()[0].click();
+assert(byId["lightbox-location"].textContent === "Great Deku Tree (3F)",
+  "Gold Skulltulas lightbox shows the piece location");
+assert(byId["lightbox-num"].textContent === "#01 of 100",
+  "Gold Skulltulas lightbox number uses the 100-piece total");
+assert(byId["lightbox-img"].getAttribute("width") === "708",
+  "Gold Skulltulas lightbox image carries the composite's intrinsic width");
+assert(byId["lightbox-conds"].hidden === true,
+  "Gold Skulltulas lightbox hides the conditions list (the wiki page has none)");
+assert(byId["lightbox-desc"].textContent.length > 50,
+  "Gold Skulltulas lightbox shows the how-to-find text as description");
+byId["lightbox-toggle"].click();
+assert(JSON.parse(store[SKULLTULAS_KEY]).includes(1),
+  "Gold Skulltulas progress persisted under its own key");
+assert(JSON.parse(store[OOT_KEY]).length === 0,
+  "OoT heart progress untouched by Gold Skulltulas toggle");
+byId["lightbox-close"].click();
+
+// No heart-container math: a plain progress note instead
+assert(byId["stats-note"].textContent.includes("1 of 100 collected"),
+  "Gold Skulltulas progress note is a plain count (no heart containers)");
+byId["btn-all"].click();
+assert(byId["count-collected"].textContent === "100", "mark-all sets Gold Skulltulas count to 100");
+assert(byId["complete-banner"].hidden === false, "completion banner appears at 100/100");
+assert(byId["complete-text"].textContent.includes("Gold Skulltulas"),
+  "completion banner uses the Gold Skulltulas collection name");
+byId["btn-reset"].click();
+assert(byId["count-collected"].textContent === "0", "reset clears Gold Skulltulas progress");
 
 if (failures) { console.error(`\n${failures} failure(s)`); process.exit(1); }
 console.log("\nAll DOM tests passed.");

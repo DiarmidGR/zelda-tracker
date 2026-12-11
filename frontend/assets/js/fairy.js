@@ -59,6 +59,12 @@
   var px = 0, py = 0, x = 0, y = 0, vx = 0, vy = 0;
   var on = false, run = false, last = 0, moved = 0;
   var hot = null, sparkAt = 0, alive = 0;
+  /* Cached rect of the perched pressable. Reading it every frame would force
+   * a synchronous layout on every animation frame — costly while the grid is
+   * being rebuilt on a game switch. The rect only moves when the page layout
+   * changes (scroll, resize, re-render), so refresh it at most every 180ms
+   * and immediately whenever the perch target changes or the page scrolls. */
+  var perchRect = null, perchAt = 0;
 
   /* A spark: a tiny glowing dot that drifts out (--dx/--dy) and fades.
    * Bursts (a click) fly further and do not sag; ordinary shed sparks fall
@@ -84,6 +90,7 @@
   function aim(h) {
     if (h !== hot) {
       hot = h;
+      perchAt = 0; /* new perch target: refetch its rect on the next frame */
       el.classList.toggle("hot", !!h);
     }
   }
@@ -100,7 +107,8 @@
     if (hot && hot.isConnected) {
       /* perching: above the pressable (under it, when it sits at the very
        * top of the window), hovering within its width, gently bobbing */
-      var r = hot.getBoundingClientRect();
+      if (t - perchAt > 180) { perchRect = hot.getBoundingClientRect(); perchAt = t; }
+      var r = perchRect;
       gx = Math.max(r.left + 6, Math.min(r.right - 6, px)) + Math.cos(a * 1.6) * 12;
       gy = (r.top < 40 ? r.bottom + 13 : r.top - 13) + Math.sin(a * 3.2) * 4;
     } else if (t - moved > 900) {
@@ -150,6 +158,7 @@
   /* scrolling under a resting pointer changes what is under it: re-aim */
   window.addEventListener("scroll", function () {
     if (on) {
+      perchAt = 0; /* layout moved: the cached perch rect is stale */
       var u = document.elementFromPoint(px, py);
       aim(u && u.closest ? u.closest(PRESS) : null);
     }

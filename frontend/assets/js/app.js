@@ -460,6 +460,9 @@
     img.src = piece.image;
     img.alt = cap(LBL.item) + " " + piece.id + " thumbnail";
     img.loading = "lazy";
+    // Decode off the main thread so a burst of thumbnails (a game switch
+    // rebuilds the whole grid) never blocks a frame on image decoding.
+    img.decoding = "async";
     // Intrinsic dimensions so the browser reserves the image's box up front —
     // the grid does not shift as thumbnails load.
     if (piece.imageWidth && piece.imageHeight) {
