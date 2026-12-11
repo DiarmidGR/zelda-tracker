@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T15:59:04Z",
+  "title": "Design System: Zelda Tracker",
+  "extensions": {
+    "colorMeta": {
+      "bg": { "role": "ground", "displayName": "Pine-Night Ground", "canonical": "#0b201a", "tonalRamp": ["#050e0a", "#081511", "#0b201a", "#122b22", "#1a3a2d", "#2f5c47", "#6f9482", "#b8cdc0"] },
+      "panel": { "role": "surface", "displayName": "Panel Green", "canonical": "#14352a", "tonalRamp": ["#0a1a14", "#0f271e", "#14352a", "#1d4636", "#2f5c47", "#4c7a62", "#8aa999", "#d2ded7"] },
+      "panel-edge": { "role": "line", "displayName": "Panel Edge", "canonical": "#2f5c47", "tonalRamp": ["#172e24", "#203f31", "#2f5c47", "#3e7459", "#4c9670", "#6cba94", "#97c9ae", "#cbe5d7"] },
+      "hairline": { "role": "line", "displayName": "Hairline", "canonical": "rgba(47, 92, 71, 0.55)", "tonalRamp": ["#0d1a14", "#12211a", "#1a3529", "#2f5c47", "#547a68", "#7d9c8c", "#a9bfb3", "#d5dfd9"] },
+      "inset-well": { "role": "surface", "displayName": "Inset Well", "canonical": "rgba(5, 14, 10, 0.7)", "tonalRamp": ["#020504", "#040a07", "#07130f", "#0a1a14", "#10241b", "#1b3529", "#4a6154", "#9aa99f"] },
+      "text": { "role": "text", "displayName": "Cream", "canonical": "#f1ead9", "tonalRamp": ["#2e2a20", "#55503f", "#8c8570", "#b8b19c", "#d8d2c0", "#e8e2d1", "#f1ead9", "#f8f5ec"] },
+      "text-dim": { "role": "text", "displayName": "Dim Sage", "canonical": "#a4b29a", "tonalRamp": ["#1d211b", "#394134", "#5f6b56", "#828f78", "#a4b29a", "#bcc7b4", "#d6ddd0", "#edf0ea"] },
+      "moss-bright": { "role": "state", "displayName": "Moss-Bright", "canonical": "#4c9670", "tonalRamp": ["#111f18", "#1e3a2c", "#2e5c46", "#3d7a5b", "#4c9670", "#6fae8c", "#97c7ad", "#c4e0d1"] },
+      "teal": { "role": "tag", "displayName": "Teal", "canonical": "#6cba94", "tonalRamp": ["#172620", "#294537", "#3f6a54", "#579a77", "#6cba94", "#8accaa", "#aadcc3", "#cce9db"] },
+      "gold": { "role": "accent", "displayName": "Gold Thread", "canonical": "#d3ba7e", "tonalRamp": ["#2b2619", "#4d4429", "#7a6b42", "#a3905e", "#d3ba7e", "#dfcb96", "#e8d795", "#f3e9c4"] },
+      "gold-bright": { "role": "accent", "displayName": "Gold-Bright", "canonical": "#e8d795", "tonalRamp": ["#2f2a1c", "#544b2f", "#85774a", "#b3a26a", "#e8d795", "#eddfaa", "#f2e8bf", "#f8f2d9"] },
+      "red": { "role": "state", "displayName": "Heart-Red", "canonical": "#e5606b", "tonalRamp": ["#2e1416", "#52242a", "#8a3a42", "#bf4e58", "#e5606b", "#ea8189", "#f0a2a8", "#f7c3c7"] },
+      "sand-chip": { "role": "state", "displayName": "Sand Chip", "canonical": "#c9ae79", "tonalRamp": ["#292317", "#4a3f29", "#77653f", "#a08a5c", "#c9ae79", "#d5bf92", "#e0d0ab", "#efe7d4"] },
+      "sand-ink": { "role": "text", "displayName": "Sand Ink", "canonical": "#14291c", "tonalRamp": ["#060d09", "#0b1710", "#14291c", "#1d3a28", "#2d5238", "#4a7455", "#7ea088", "#b8ccc0"] },
+      "light-tag": { "role": "tag", "displayName": "Light Tag", "canonical": "#e3cd85", "tonalRamp": ["#2d291a", "#4f4729", "#7d7040", "#b0a05c", "#e3cd85", "#e9d799", "#efe2ae", "#f6eed0"] },
+      "dark-tag": { "role": "tag", "displayName": "Dark Tag", "canonical": "#8fb5a3", "tonalRamp": ["#1c2320", "#30403a", "#4d6a5e", "#6f9282", "#8fb5a3", "#a7c5b7", "#bfd6cb", "#dfeae5"] }
+    },
+    "typographyMeta": {
+      "body": { "displayName": "Body", "purpose": "Functional voice for every control, card, field, and body line: system sans at 1rem, line-height 1.5." },
+      "brand": { "displayName": "Brand Display", "purpose": "The identity voice: Georgia italic serif, weight 600, 0.02em tracking. Smaller and un-glowed; scales up on sign-in (clamp(2.1rem, 5.5vw, 3.25rem)) and down in the register dialog (1.45rem)." },
+      "label": { "displayName": "Label", "purpose": "Form labels and small labels at 0.875rem/600/0.03em; tags run the same spec at 0.78rem inside pills." }
+    },
+    "shadows": [
+      { "name": "float-sheet", "value": "0 10px 30px rgba(3, 10, 7, 0.55)", "purpose": "The offset+blur float token (--shadow); only the lightbox and register dialog wear it over their backdrops." },
+      { "name": "cta-lift", "value": "0 3px 10px rgba(2, 8, 6, 0.45)", "purpose": "The small lift under the cream CTA buttons (sign-in CTA, lightbox toggle) — the one pressed-able sheet control that carries a shadow." },
+      { "name": "logo-seat", "value": "0 2px 8px rgba(0, 0, 0, 0.55)", "purpose": "Drop-shadow seating the game logo artwork on the sheet." },
+      { "name": "artwork-seat", "value": "0 3px 4px rgba(0, 0, 0, 0.5)", "purpose": "Drop-shadow under card thumbnails; the lightbox screenshot uses 0 4px 8px in the same family." }
+    ],
+    "motion": [
+      { "name": "control", "value": "0.15s ease", "purpose": "Buttons, segmented pills, cards, card-heart: border/background/transform changes." },
+      { "name": "heart", "value": "0.2s ease", "purpose": "Mini-heart color and scale in the stats grid." },
+      { "name": "progress", "value": "0.35s ease", "purpose": "The progress fill easing its width." },
+      { "name": "logo-in", "value": "650ms ease-out both", "purpose": "The game-logo entrance fade, replayed only on game switch; reduced-motion users get an instant swap." },
+      { "name": "fairy-crossfade", "value": "0.28s / 0.45s ease", "purpose": "The fairy's blue-to-gold cross-fade and its appear/disappear opacity — part of the ornamental exception." },
+      { "name": "reduced-motion-floor", "value": "0.01ms !important on transition/animation duration", "purpose": "prefers-reduced-motion flattens every transition and animation; state changes still happen, instantly." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "480px", "purpose": "Sign-in panel padding tightens." },
+      { "name": "md", "value": "640px", "purpose": "Toolbar actions drop below; card grid tightens to minmax(160px, 1fr); stats center." },
+      { "name": "lg", "value": "700px", "purpose": "Header with artwork becomes a single compact row (fixed 220x150 logo box, 2.25rem gap)." }
+    ]
+  },
+  "components": [
+      {
+        "name": "Cream CTA",
+        "kind": "button",
+        "refersTo": "cta",
+        "description": "The sign-in/register call to action: cream fill, dark-green ink, ordinary case, small lift shadow.",
+        "html": "<button type=\"button\" class=\"ds-cta\">Sign in</button>",
+        "css": ".ds-cta { appearance: none; border: none; border-radius: 8px; background: #f1ead9; color: #14352a; font-family: \"Segoe UI\", system-ui, -apple-system, sans-serif; font-weight: 700; font-size: 1rem; padding: 0.85rem 1.3rem; cursor: pointer; box-shadow: 0 3px 10px rgba(2, 8, 6, 0.45); transition: background 0.15s ease, transform 0.15s ease; } .ds-cta:hover { background: #f8f3e6; transform: translateY(-1px); } .ds-cta:focus-visible { outline: 2px solid #e8d795; outline-offset: 2px; } .ds-cta:active { transform: none; }"
+      },
+      {
+        "name": "Lightbox Toggle CTA",
+        "kind": "button",
+        "refersTo": "toggle",
+        "description": "The lightbox's primary action: cream button that flips to a flat gold fill once the piece is collected.",
+        "html": "<button type=\"button\" class=\"ds-toggle\" aria-pressed=\"false\">Mark as collected</button>",
+        "css": ".ds-toggle { appearance: none; border: none; border-radius: 8px; background: #f1ead9; color: #14352a; font-family: \"Segoe UI\", system-ui, -apple-system, sans-serif; font-weight: 700; font-size: 0.9rem; padding: 0.65rem 1.3rem; cursor: pointer; box-shadow: 0 3px 10px rgba(2, 8, 6, 0.45); transition: background 0.15s ease, transform 0.15s ease; } .ds-toggle:hover { background: #f8f3e6; transform: translateY(-1px); } .ds-toggle:focus-visible { outline: 2px solid #e8d795; outline-offset: 2px; } .ds-toggle[aria-pressed=\"true\"] { background: #d3ba7e; color: #241c08; }"
+      },
+      {
+        "name": "Ghost Button",
+        "kind": "button",
+        "refersTo": "button-ghost",
+        "description": "The toolbar's working chips (mark all, reset, export, import) and the quiet sign-out corner utility.",
+        "html": "<button type=\"button\" class=\"ds-ghost\">Mark all</button> <button type=\"button\" class=\"ds-ghost ds-ghost-danger\">Reset</button>",
+        "css": ".ds-ghost { appearance: none; border: 1px solid #2f5c47; border-radius: 12px; background: rgba(7, 18, 13, 0.7); color: #f1ead9; font-family: \"Segoe UI\", system-ui, -apple-system, sans-serif; font-size: 0.9rem; padding: 0.5rem 0.9rem; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; } .ds-ghost:hover { border-color: #4c9670; background: rgba(76, 150, 112, 0.18); } .ds-ghost:focus-visible { outline: 2px solid #e8d795; outline-offset: 2px; } .ds-ghost:active { background: rgba(76, 150, 112, 0.28); } .ds-ghost.ds-ghost-danger:hover { border-color: #e5606b; background: rgba(229, 96, 107, 0.12); color: #ffb3b3; }"
+      },
+      {
+        "name": "Segmented Switcher / Filter",
+        "kind": "chip",
+        "refersTo": "chip-active",
+        "description": "Game/collection switchers and world/status filters: one clipped pill track; the active option is the sand chip.",
+        "html": "<div class=\"ds-segmented\" role=\"group\" aria-label=\"Filter by world\"><button type=\"button\" class=\"ds-seg-btn active\" aria-pressed=\"true\">All</button><button type=\"button\" class=\"ds-seg-btn\">Light World</button><button type=\"button\" class=\"ds-seg-btn\">Dark World</button></div>",
+        "css": ".ds-segmented { display: inline-flex; border: 1px solid #2f5c47; border-radius: 12px; overflow: hidden; background: rgba(5, 14, 10, 0.6); } .ds-seg-btn { appearance: none; border: none; background: transparent; color: #a4b29a; font-family: \"Segoe UI\", system-ui, -apple-system, sans-serif; font-size: 0.9rem; font-weight: 600; padding: 0.5rem 0.85rem; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; } .ds-seg-btn + .ds-seg-btn { border-left: 1px solid #2f5c47; } .ds-seg-btn:hover { color: #f1ead9; background: rgba(76, 150, 112, 0.16); } .ds-seg-btn.active { background: #c9ae79; color: #14291c; } .ds-seg-btn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #e8d795; }"
+      },
+      {
+        "name": "Search / Field Input",
+        "kind": "input",
+        "refersTo": "input",
+        "description": "Dark inset field with gold caret and gold focus ring — shared by the toolbar search and the sign-in fields.",
+        "html": "<input type=\"search\" class=\"ds-input\" placeholder=\"Search locations, items, descriptions…\" aria-label=\"Search\">",
+        "css": ".ds-input { width: 100%; padding: 0.55rem 0.9rem; border-radius: 12px; border: 1px solid #2f5c47; background: rgba(5, 14, 10, 0.7); color: #f1ead9; font-family: \"Segoe UI\", system-ui, -apple-system, sans-serif; font-size: 1rem; caret-color: #e8d795; } .ds-input::placeholder { color: #a4b29a; } .ds-input:focus { outline: none; border-color: #d3ba7e; box-shadow: 0 0 0 3px rgba(211, 186, 126, 0.25); }"
+      },
+      {
+        "name": "Collectible Card",
+        "kind": "card",
+        "description": "An index card on the journal sheet: hairline box, flat until touched, with the quick heart toggle over the thumbnail.",
+        "html": "<article class=\"ds-card\" tabindex=\"0\"><div class=\"ds-card-thumb\"><button type=\"button\" class=\"ds-card-heart\" aria-label=\"Mark collected\"><svg viewBox=\"0 0 32 29\" width=\"18\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M16 28.4 4.4 16.8C2.9 15.3 2 13.2 2 11 2 6.9 5.1 3.6 9 3.6c2.2 0 4.2 1.1 5.5 2.8l1.5 2 1.5-2c1.3-1.7 3.3-2.8 5.5-2.8 3.9 0 7 3.3 7 7.4 0 2.2-.9 4.3-2.4 5.8Z\"/></svg></button></div><div class=\"ds-card-body\"><p class=\"ds-card-num\">No. 07</p><p class=\"ds-card-loc\">Location name</p></div></article>",
+        "css": ".ds-card { border: 1px solid rgba(47, 92, 71, 0.55); border-radius: 12px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: transform 0.15s ease, border-color 0.15s ease; } .ds-card:hover, .ds-card:focus-visible { transform: translateY(-2px); border-color: #d3ba7e; outline: none; } .ds-card-thumb { position: relative; background: #0f2b20; } .ds-card-heart { position: absolute; top: 8px; left: 10px; width: 32px; height: 32px; border: none; border-radius: 50%; background: rgba(5, 14, 10, 0.75); color: #a4b29a; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; transition: color 0.15s ease, transform 0.15s ease, background 0.15s ease; } .ds-card-heart:hover, .ds-card-heart:focus-visible { color: #ef7f8a; background: rgba(5, 14, 10, 0.95); transform: scale(1.12); outline: none; } .ds-card-heart:focus-visible { box-shadow: 0 0 0 2px #d3ba7e; } .ds-card.ds-collected .ds-card-heart { color: #e5606b; } .ds-card-body { padding: 0.8rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; } .ds-card-num { font-weight: 700; color: #e8d795; font-size: 1rem; font-variant-numeric: tabular-nums; margin: 0; } .ds-card-loc { font-size: 0.95rem; font-weight: 600; color: #f1ead9; margin: 0; }"
+      },
+      {
+        "name": "World Tags",
+        "kind": "chip",
+        "description": "Light World / Dark World pills in the lightbox: background tint, border, and text all drawn from the tag color.",
+        "html": "<span class=\"ds-tag ds-tag-light\">Light World</span> <span class=\"ds-tag ds-tag-dark\">Dark World</span>",
+        "css": ".ds-tag { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-family: \"Segoe UI\", system-ui, -apple-system, sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em; } .ds-tag.ds-tag-light { background: rgba(227, 205, 133, 0.14); color: #e3cd85; border: 1px solid #e3cd85; } .ds-tag.ds-tag-dark { background: rgba(143, 181, 163, 0.16); color: #8fb5a3; border: 1px solid #8fb5a3; }"
+      },
+      {
+        "name": "Lightbox Dialog",
+        "kind": "custom",
+        "description": "One of the two floating surfaces: flat panel tone, panel-edge border, offset+blur shadow over a darkened backdrop.",
+        "html": "<section class=\"ds-lightbox\" aria-label=\"Item detail\"><button type=\"button\" class=\"ds-lightbox-close\" aria-label=\"Close\"><svg viewBox=\"0 0 16 16\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M3.5 3.5l9 9M12.5 3.5l-9 9\"/></svg></button><p class=\"ds-lightbox-num\">No. 07</p><h2>Location name</h2></section>",
+        "css": ".ds-lightbox { position: relative; border: 1px solid #2f5c47; border-radius: 14px; background: #14352a; color: #f1ead9; width: min(520px, calc(100% - 2rem)); box-shadow: 0 10px 30px rgba(3, 10, 7, 0.55); padding: 3rem 1.5rem 1.5rem; text-align: center; } .ds-lightbox-close { position: absolute; top: 0.6rem; right: 0.6rem; border: none; background: transparent; color: #a4b29a; cursor: pointer; padding: 0.4rem; border-radius: 8px; display: flex; align-items: center; justify-content: center; } .ds-lightbox-close:hover { color: #e8d795; } .ds-lightbox-close:focus-visible { outline: 2px solid #e8d795; outline-offset: 2px; } .ds-lightbox-num { color: #e8d795; font-weight: 700; letter-spacing: 0.05em; font-variant-numeric: tabular-nums; font-size: 0.95rem; margin: 0.5rem 0 0.15rem; } .ds-lightbox h2 { font-family: \"Segoe UI\", system-ui, -apple-system, sans-serif; font-size: 1.25rem; margin: 0 0 0.6rem; }"
+      },
+      {
+        "name": "Cursor Fairy",
+        "kind": "custom",
+        "description": "The world's single ornamental voice (documented exception): a winged light that flies blue and turns gold over pressables. Mouse only; never under reduced motion.",
+        "html": "<div class=\"ds-fay\"><div class=\"ds-fay-glow\"></div><div class=\"ds-fay-core\"></div></div>",
+        "css": ".ds-fay { position: fixed; left: 0; top: 0; z-index: 90; width: 0; height: 0; pointer-events: none; opacity: 1; transition: opacity 0.45s; } .ds-fay-glow { position: absolute; left: -52px; top: -52px; width: 104px; height: 104px; border-radius: 50%; mix-blend-mode: screen; background: radial-gradient(circle, rgba(150, 215, 255, 0.44), rgba(150, 215, 255, 0.13) 42%, transparent 70%); animation: ds-fay-breathe 2.2s ease-in-out infinite; } .ds-fay-core { position: absolute; left: -6.5px; top: -6.5px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle, #fff 0 42%, rgb(150, 215, 255) 78%); box-shadow: 0 0 9px 3px rgba(150, 215, 255, 0.95), 0 0 24px 9px rgba(150, 215, 255, 0.5); } .ds-fay.ds-hot .ds-fay-core { background: radial-gradient(circle, #fff 0 42%, rgb(255, 212, 120) 78%); box-shadow: 0 0 9px 3px rgba(255, 212, 120, 0.95), 0 0 24px 9px rgba(255, 212, 120, 0.5); } @keyframes ds-fay-breathe { 50% { transform: scale(1.15); opacity: 0.76; } } @media (prefers-reduced-motion: reduce) { .ds-fay-glow { animation: none; } }"
+      }
+    ],
+  "narrative": {
+    "northStar": "The Field Journal",
+    "overview": [
+      "One quiet sheet of deep pine night, set like a well-kept field journal. The page groups itself with hairline rules drawn in the panel-edge family — the journal's ruling lines — and hierarchy is carried by type scale, weight, and spacing rather than by containers. There is no landscape, no diorama, no background wash, and no floating gradient panel: the forest-and-sand identity of the original palette survives as color and type, stripped of scenery.",
+      "The world runs on a single warm accent. Gold is a thread, not a theme: it appears only where it does work — the collected count, the progress fill, the card numbers — and always flat. Selection and collection get their own honest states instead: sand chips mark the active option, heart-red marks what has been collected, and cream call-to-action buttons with dark-green ink mark what to press next. The only ornamental voice left is the cursor fairy, a documented exception that keeps one small winged light alive over the sheet.",
+      "The de-slop pass removed the background washes, the clip-path mountain silhouettes, and the gradient panels with inset highlights; the world survives as palette and type."
+    ],
+    "keyCharacteristics": [
+      "Flat pine-night ground (#0b201a); grouping by hairline rules, never by gradient panels or inset highlights",
+      "One gold thread (#d3ba7e / #e8d795), flat and reserved: count, progress fill, card numbers",
+      "Cream text (#f1ead9) with dim sage secondary (#a4b29a); sand chips (#c9ae79) for active options; heart-red (#e5606b) for collected states",
+      "Italic Georgia serif brand voice — smaller and un-glowed; system sans for everything functional",
+      "Offset-and-blur shadow reserved for the two surfaces that truly float: the lightbox and register dialog"
+    ],
+    "rules": [
+      { "name": "The Gold Thread Rule", "body": "Gold appears only where it does work — the count, the progress fill, the card numbers, the brand's gold word, the quiet link voice, and the focus ring — and it always ships flat. A gold element that decorates rather than marks progress, state, or pressability is out of world.", "section": "colors" },
+      { "name": "The Hairline Rule", "body": "Grouping is drawn, not built: hairline rules in the panel-edge family (rgba(47, 92, 71, 0.55) for boxes, #2f5c47 for controls) and flat surfaces. Gradient panels with inset highlights do not ship; the sheet stays one flat pine-night ground.", "section": "colors" },
+      { "name": "The One Floating Rule", "body": "Only the lightbox and the register dialog float, over their backdrops (rgba(4, 12, 9, 0.78)), carrying the offset+blur shadow token. Everything else is drawn on the sheet. Zero-offset colored halos are decoration and do not ship.", "section": "elevation" },
+      { "name": "The Zero-Halo Rule", "body": "Zero-offset colored glows and halos do not ship — the brand halo, the gold-word halo, and the progress-fill glow were removed in the de-slop pass. Documented exception: the cursor fairy keeps its radial breathing glow, wing drop-shadow, and spark glows as the world's single ornamental voice (mouse only, never under reduced motion).", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the ground flat: one pine-night sheet (#0b201a), grouped by hairline rules (rgba(47, 92, 71, 0.55)) and panel-edge control borders (#2f5c47).",
+      "Do reserve gold for the thread — count, progress fill, card numbers, brand word, quiet links, focus ring — and keep every gold surface flat.",
+      "Do mark the active option with the sand chip (#c9ae79 on #14291c) and collected states with heart-red (#e5606b); let grayscale-vs-color carry the card's collected signal.",
+      "Do set CTAs in cream (#f1ead9 with #14352a ink), ordinary case, weight and color doing the work.",
+      "Do keep the brand voice italic Georgia serif, 600, 0.02em — smaller and un-glowed.",
+      "Do replay the logo entrance fade (650ms ease-out) only on game switch, and let reduced-motion users get an instant swap.",
+      "Do theme the small stuff from the palette: scrollbar (panel-edge on transparent), caret (gold-bright), selection (gold family with dark ink), theme-color (#0b201a), color-scheme: dark.",
+      "Do keep the cursor fairy as the single ornamental exception, mouse-only and silent under reduced motion.",
+      "Do respect the shared stylesheet: signin.html's panel, fields, cream CTA, and register modal draw from the same classes — change a shared token, and both surfaces move together."
+    ],
+    "donts": [
+      "Don't add background washes, radial glows, clip-path silhouettes, or gradient panels with inset highlights — the de-slop pass removed all of them, and the world survives as palette and type.",
+      "Don't ship zero-offset colored halos; the offset+blur --shadow (0 10px 30px rgba(3, 10, 7, 0.55)) belongs only to the lightbox and register dialog over their backdrops.",
+      "Don't uppercase or letter-space CTAs, and don't re-glow the gold brand word — color, not halo, carries it.",
+      "Don't let gold drift into decoration beyond its reservation, and don't use gold for a state that sand or heart-red already owns.",
+      "Don't give sheet-level controls shadows; depth on the sheet is hairline and tone only (the cream CTA's 0 3px 10px lift and the fairy's glows are the standing exceptions).",
+      "Don't break the sign-in page while refining the tracker, and don't contradict PRODUCT.md: the Zelda Dungeon credit travels with the data, and the fan-made footer stays."
+    ]
+  }
+}

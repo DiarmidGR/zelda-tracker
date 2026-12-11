@@ -1,13 +1,15 @@
-/* Zelda Tracker — forest & sand styling
+/* Zelda Tracker — forest & sand styling, field-journal treatment
  * Class names match index.html, signin.html, and the card markup generated
  * by app.js.
  *
  * Theme notes (palette sampled from new-colors.jpg, a Zelda screenshot
  * mosaic built from dark forest-green and warm sand triangles):
- *  - deep pine-green night with hazy sage mountain silhouettes
- *  - rounded forest-green gradient "cards" holding all content
+ *  - one quiet sheet of deep pine-green night: flat ground, no background
+ *    washes, no silhouettes, no glows
+ *  - grouping by hairline rules in the panel-edge family instead of rounded
+ *    gradient panels — the page reads as a well-set field journal
+ *  - one gold thread: the count, the progress fill, and the card numbers
  *  - sand-on-dark for active/selected states (the tan triangles of the mosaic)
- *  - warm sand-gold accents and leaf-green (moss) interactive tints
  *  - cream call-to-action buttons with dark green text
  *  - italic serif display headings
  */
@@ -17,14 +19,12 @@
   /* Greens sampled from the mosaic's dark triangles (#0c201b, #102820,
    * #134536, #2a583d); sands from the light ones (#b1966f, #e0ce8b). */
   --bg: #0b201a;
-  --bg-alt: #10281f;
   --panel: #14352a;
-  --panel-top: #1a4636;
-  --panel-bottom: #113026;
   --panel-edge: #2f5c47;
+  /* Hairline rules in the panel-edge family — the journal's grouping lines. */
+  --hairline: rgba(47, 92, 71, 0.55);
   --text: #f1ead9;
   --text-dim: #a4b29a;
-  --moss: #3a7a58;
   --moss-bright: #4c9670;
   --teal: #6cba94;
   --gold: #d3ba7e;
@@ -33,7 +33,10 @@
   --light-tag: #e3cd85;
   --dark-tag: #8fb5a3;
   --radius: 12px;
-  --shadow: 0 6px 20px rgba(3, 10, 7, 0.5);
+  /* Offset, soft-blur shadow reserved for the few things that truly float —
+   * the lightbox and register dialog over their backdrops. Zero-offset
+   * colored halos are decoration and do not ship. */
+  --shadow: 0 10px 30px rgba(3, 10, 7, 0.55);
 }
 
 * {
@@ -51,49 +54,11 @@ body {
   margin: 0;
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   background: var(--bg);
-  background-image:
-    radial-gradient(60% 40% at 15% 5%, rgba(211, 186, 126, 0.06), transparent 60%),
-    radial-gradient(50% 45% at 85% 25%, rgba(95, 174, 135, 0.08), transparent 60%),
-    radial-gradient(55% 50% at 75% 95%, rgba(45, 110, 80, 0.2), transparent 65%);
-  background-attachment: fixed;
   color: var(--text);
   line-height: 1.5;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-}
-
-/* Hazy mountain silhouettes near the horizon, tinted with the sage greens
- * of the palette. Purely decorative. */
-body::before,
-body::after {
-  content: "";
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-body::before {
-  height: 46vh;
-  background: linear-gradient(180deg, rgba(139, 164, 146, 0.12), rgba(139, 164, 146, 0.03));
-  clip-path: polygon(
-    0 70%, 6% 52%, 12% 62%, 20% 44%, 28% 58%, 36% 38%,
-    46% 56%, 55% 34%, 64% 52%, 73% 40%, 82% 56%, 91% 46%,
-    100% 60%, 100% 100%, 0 100%
-  );
-}
-
-body::after {
-  height: 30vh;
-  background: linear-gradient(180deg, rgba(88, 124, 102, 0.12), rgba(12, 30, 22, 0.3));
-  clip-path: polygon(
-    0 82%, 8% 66%, 16% 76%, 26% 58%, 36% 74%, 47% 54%,
-    58% 70%, 69% 50%, 80% 68%, 90% 60%, 100% 72%,
-    100% 100%, 0 100%
-  );
 }
 
 .wrap {
@@ -106,13 +71,12 @@ body::after {
   color: #14291c;
 }
 
-/* Shared panel look — the big rounded forest-green cards of the mosaic ------ */
+/* Shared panel look — the journal's grouping rule: a hairline box drawn on
+ * the sheet, not a floating card. No gradient, no float, no inset highlight. */
 
 .panel {
-  background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
-  border: 1px solid var(--panel-edge);
+  border: 1px solid var(--hairline);
   border-radius: 14px;
-  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 /* ------------------------------------------------------------------ *
@@ -121,10 +85,7 @@ body::after {
 
 .site-header {
   position: relative; /* anchors the sign-out corner utility */
-  background:
-    radial-gradient(70% 90% at 50% -20%, rgba(58, 122, 88, 0.3), transparent 70%),
-    linear-gradient(180deg, #16402f, #0d241a);
-  border-bottom: 2px solid rgba(211, 186, 126, 0.5);
+  border-bottom: 1px solid var(--hairline);
   padding: 1.5rem 0;
   text-align: center;
 }
@@ -142,15 +103,17 @@ body::after {
   font-family: Georgia, "Times New Roman", serif;
   font-style: italic;
   font-weight: 600;
-  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  /* The journal keeps its brand voice but drops the halo: smaller and
+   * un-glowed, the italic serif carries the identity on its own. */
+  font-size: clamp(1.5rem, 3.6vw, 2.1rem);
   letter-spacing: 0.02em;
   color: var(--text);
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5), 0 0 24px rgba(76, 150, 112, 0.35);
 }
 
+/* The gold word stays gold — it is the page's one warm accent in the brand
+ * line — but loses its glow; colour, not halo, carries it. */
 .gold {
   color: var(--gold-bright);
-  text-shadow: 0 0 14px rgba(232, 215, 149, 0.45);
 }
 
 .subtitle {
@@ -311,7 +274,6 @@ body::after {
 
 .mini-heart.full {
   color: var(--red);
-  text-shadow: 0 0 6px rgba(229, 96, 107, 0.55);
   transform: scale(1.12);
 }
 
@@ -355,9 +317,9 @@ body::after {
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  /* The gold thread's longest run: flat gold, no glow. */
+  background: var(--gold);
   border-radius: 999px;
-  box-shadow: 0 0 10px rgba(211, 186, 126, 0.45);
   transition: width 0.35s ease;
 }
 
@@ -370,8 +332,10 @@ body::after {
 .complete-banner {
   margin: 1rem 0 0;
   padding: 0.7rem 1.2rem;
-  background: linear-gradient(90deg, rgba(211, 186, 126, 0.12), rgba(232, 215, 149, 0.22), rgba(211, 186, 126, 0.12));
-  border-color: rgba(211, 186, 126, 0.8);
+  /* Completion earns the page's one warm moment: a gold hairline and a
+   * whisper of gold tint, no gradient wash. */
+  background: rgba(211, 186, 126, 0.08);
+  border-color: var(--gold);
   color: var(--gold-bright);
   font-weight: 600;
   text-align: center;
@@ -435,7 +399,6 @@ body::after {
   padding: 0.5rem 0.85rem;
   font-size: 0.9rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 }
@@ -450,11 +413,10 @@ body::after {
 }
 
 .segmented button.active {
-  /* Sand chip with dark-green label: the darker stop (#ab9060) keeps the
-   * label above 4.5:1 while the hue stays in the mosaic's tan family. */
-  background: linear-gradient(180deg, #c9ae79, #ab9060);
+  /* Sand chip with dark-green label, flat: the functional state carries the
+   * selection, and #c9ae79 keeps the label well above 4.5:1 on the dark ink. */
+  background: #c9ae79;
   color: #14291c;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 .toolbar-actions {
@@ -520,33 +482,29 @@ body::after {
 }
 
 .card {
-  background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
-  border: 1px solid var(--panel-edge);
+  /* An index card on the journal sheet: hairline box, flat until touched. */
+  border: 1px solid var(--hairline);
   border-radius: var(--radius);
   overflow: hidden;
   cursor: pointer;
-  box-shadow: var(--shadow);
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.15s ease, border-color 0.15s ease;
   display: flex;
   flex-direction: column;
 }
 
 .card:hover,
 .card:focus-visible {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: var(--gold);
-  box-shadow: 0 8px 22px rgba(2, 8, 6, 0.6), 0 0 14px rgba(211, 186, 126, 0.2);
   outline: none;
 }
 
 .card-thumb {
   position: relative;
   /* Full-bleed thumbnail: the screenshot spans the whole card width and
-   * sets its own height, so no dead space around it. The gradient shows
-   * only while the image is still loading. */
-  background:
-    radial-gradient(circle at 50% 45%, rgba(58, 122, 88, 0.25), transparent 65%),
-    #0f2b20;
+   * sets its own height, so no dead space around it. The flat forest tone
+   * shows only while the image is still loading. */
+  background: #0f2b20;
 }
 
 .card-thumb img {
@@ -561,9 +519,9 @@ body::after {
   filter: grayscale(0.85) brightness(0.6) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
 }
 
-.card.collected .card-thumb img {
-  filter: drop-shadow(0 0 10px rgba(229, 96, 107, 0.6));
-}
+/* Collected thumbnails need no treatment of their own: the base rule above
+ * keeps the neutral shadow and full colour, which — against the grayscale,
+ * dimmed uncollected state and the red heart button — is the signal. */
 
 /* Small transparent item sprites (upgrade lists): centre the native 64px
  * artwork instead of stretching it full-bleed like a heart-piece screenshot,
@@ -618,7 +576,6 @@ body::after {
 
 .card.collected .card-heart {
   color: var(--red);
-  text-shadow: 0 0 8px rgba(229, 96, 107, 0.75);
 }
 
 .card-body {
@@ -672,8 +629,8 @@ body::after {
 
 .site-footer {
   margin-top: auto;
-  border-top: 2px solid rgba(211, 186, 126, 0.5);
-  background: linear-gradient(180deg, #0e241b, #0a1a13);
+  /* The journal's closing rule: one hairline across the sheet, no band. */
+  border-top: 1px solid var(--hairline);
   padding: 1rem 0;
   text-align: center;
   color: var(--text-dim);
@@ -686,7 +643,7 @@ body::after {
 }
 
 /* ------------------------------------------------------------------ *
- * Sign in (signin.html) — one panel floating over the night scene    *
+ * Sign in (signin.html) — one hairline panel set on the night sheet  *
  * ------------------------------------------------------------------ */
 
 /* The column centres itself in whatever room is left above the footer:
@@ -709,17 +666,16 @@ body::after {
   font-size: clamp(2.1rem, 5.5vw, 3.25rem);
   letter-spacing: 0.02em;
   color: var(--text);
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5), 0 0 24px rgba(76, 150, 112, 0.35);
 }
 
 .signin .subtitle {
   margin-top: 0.5rem;
 }
 
-/* The heart is the pivot between the identity and the door. */
+/* The heart is the pivot between the identity and the door — its red
+ * carries the moment; no halo. */
 .signin-heart {
   margin-top: 1.5rem;
-  filter: drop-shadow(0 0 8px rgba(229, 96, 107, 0.55));
 }
 
 .signin-panel {
@@ -774,15 +730,15 @@ body::after {
   color: var(--red);
 }
 
-/* The cream call to action, one step larger than the card toggle. */
+/* The cream call to action, one step larger than the card toggle. Cream on
+ * dark-green ink stays; the uppercase letter-spaced shout is retired — the
+ * journal sets its CTAs in ordinary case, weight and colour carrying them. */
 .btn-signin {
   appearance: none;
   border: none;
   border-radius: 8px;
   background: #f1ead9;
   color: #14352a;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   font-weight: 700;
   font-size: 1rem;
   padding: 0.85rem 1.3rem;
@@ -846,15 +802,17 @@ body::after {
 }
 
 /* ------------------------------------------------------------------ *
- * Register modal (signin.html) — the sign-in panel's language in a   *
- * native <dialog>: forest-green gradient, dark inset fields, cream   *
- * CTA, and the lightbox's backdrop and close-button treatment.       *
+ * Register modal (signin.html) — the sign-in panel's language in a  *
+ * native <dialog>: flat forest surface, dark inset fields, cream     *
+ * CTA, and the lightbox's backdrop and close-button treatment.      *
  * ------------------------------------------------------------------ */
 
 .register-modal {
   border: 1px solid var(--panel-edge);
   border-radius: 14px;
-  background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
+  /* The one place a surface genuinely floats — over the backdrop — so it
+   * gets the sheet's flat panel tone and the offset shadow, no gradient. */
+  background: var(--panel);
   color: var(--text);
   padding: 0;
   width: min(460px, calc(100% - 2rem));
@@ -863,7 +821,7 @@ body::after {
   max-height: calc(100vh - 2rem);
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
-  box-shadow: 0 10px 40px rgba(2, 8, 6, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  box-shadow: var(--shadow);
 }
 
 .register-modal::backdrop {
@@ -885,7 +843,6 @@ body::after {
   letter-spacing: 0.02em;
   text-align: center;
   color: var(--text);
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
 }
 
 /* Same quiet corner close as the lightbox. */
@@ -935,9 +892,11 @@ body::after {
  * ------------------------------------------------------------------ */
 
 .lightbox {
-  border: 1px solid #3a6b52;
+  border: 1px solid var(--panel-edge);
   border-radius: 14px;
-  background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
+  /* Same floating-surface treatment as the register dialog: flat forest
+   * tone, offset shadow — the backdrop already darkens the sheet. */
+  background: var(--panel);
   color: var(--text);
   padding: 0;
   width: min(520px, calc(100% - 2rem));
@@ -946,7 +905,7 @@ body::after {
   max-height: calc(100vh - 2rem);
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
-  box-shadow: 0 10px 40px rgba(2, 8, 6, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  box-shadow: var(--shadow);
 }
 
 .lightbox::backdrop {
@@ -1083,15 +1042,14 @@ a.tag.link:hover {
   font-style: italic;
 }
 
-/* The primary call to action — cream button with dark text, flipping to
- * sand once the piece is collected. */
+/* The primary call to action — cream button with dark text, set in ordinary
+ * case like the rest of the journal; it flips to a flat gold fill once the
+ * piece is collected. */
 .btn-toggle {
   border: none;
   border-radius: 8px;
   background: #f1ead9;
   color: #14352a;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   font-weight: 700;
   padding: 0.65rem 1.3rem;
   font-size: 0.9rem;
@@ -1105,7 +1063,7 @@ a.tag.link:hover {
 }
 
 .btn-toggle[aria-pressed="true"] {
-  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  background: var(--gold);
   color: #241c08;
 }
 
