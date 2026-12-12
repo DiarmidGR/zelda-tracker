@@ -311,6 +311,12 @@ GAMES = [
         "category_overrides": {
             "Items (Main)": "Items",
         },
+        # Pieces Link already has at the start of the game — worn or carried
+        # from the outset, never found. They count as collected always and are
+        # not toggleable off. Names resolve against the extracted pieces'
+        # locations; every name must match exactly one piece or extraction
+        # fails loudly.
+        "default_items": ["Kokiri Tunic", "Kokiri Boots"],
         # The five Switch 2 bottles. The Items page's bottle section predates
         # the remake's fifth bottle (the Potion Shop one), so the bottles are
         # sourced from the wiki's dedicated Bottles page instead; the artwork
@@ -377,6 +383,10 @@ GAMES = [
         "rename": {
             "Bombs": "Bomb Capacity",
         },
+        # Link's starting outfit — worn from the outset, never found. Counts
+        # as collected always and is not toggleable off; the name resolves
+        # against the extracted pieces' locations or extraction fails loudly.
+        "default_items": ["Green Jerkin"],
         # Upgrades have no light/dark dimension.
         "world": None,
     },
@@ -412,6 +422,9 @@ GAMES = [
         # Only these sections of the Items page are tracked; the page also
         # lists Bottle, Misc, Dungeon, and Quest items, which stay out.
         "sections": ["Equipment", "Inventory"],
+        # Link's starting outfit — the same piece the Upgrades list carries,
+        # so it is given by default here too and the two tabs stay in step.
+        "default_items": ["Green Jerkin"],
         # Items that also appear on the Upgrades page under a slightly
         # different name (singular vs plural, or a renamed display label).
         # Both names must resolve to a piece on the sync collection or
@@ -1262,6 +1275,21 @@ def extract_game(cfg: dict, registry: dict) -> dict:
     if not pieces:
         sys.exit(f"{cfg['id']}: extracted 0 pieces — parser needs updating?")
 
+    # Pieces given by default resolve from their config names to piece ids
+    # here, so a typo or a renamed wiki heading fails loudly instead of
+    # silently dropping the default.
+    default_ids = []
+    by_location = {}
+    for p in pieces:
+        by_location.setdefault(p["location"], []).append(p["id"])
+    for name in cfg.get("default_items", []):
+        matches = by_location.get(name)
+        if not matches:
+            sys.exit(f"{cfg['id']}: default item {name!r} matches no extracted piece")
+        if len(matches) > 1:
+            sys.exit(f"{cfg['id']}: default item {name!r} matches multiple pieces: {matches}")
+        default_ids.append(matches[0])
+
     logo = cfg.get("title_logo")
     if logo and not (WEB / logo).exists():
         sys.exit(f"{cfg['id']}: title logo missing on disk: {logo}")
@@ -1274,7 +1302,7 @@ def extract_game(cfg: dict, registry: dict) -> dict:
     if collection_icon and not (WEB / collection_icon).exists():
         sys.exit(f"{cfg['id']}: collection icon missing on disk: {collection_icon}")
 
-    return {
+    game = {
         "id": cfg["id"],
         "title": cfg["title"],
         "titleLogo": logo,
@@ -1287,6 +1315,11 @@ def extract_game(cfg: dict, registry: dict) -> dict:
         "labels": cfg["labels"],
         "heartPieces": pieces,
     }
+    # Emitted only where the collection has given-by-default pieces; the app
+    # counts them as collected from the start and refuses to toggle them off.
+    if default_ids:
+        game["defaultIds"] = default_ids
+    return game
 
 
 def main() -> None:

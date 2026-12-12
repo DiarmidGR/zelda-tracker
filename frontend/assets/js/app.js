@@ -43,6 +43,10 @@
   var pieceById = new Map(); // piece id -> piece, for the current game
   var hasWorld = false;   // does the current game have a light/dark dimension?
   var collected = new Set();
+  // Piece ids given to the player by default in the current collection (worn
+  // from the outset, etc.). They always count as collected and refuse to be
+  // toggled off; refreshed from game.defaultIds in switchGame().
+  var defaultIds = new Set();
   var filters = { query: "", world: "all", status: "all" };
   // Nouns for the current game's collectibles ("heart pieces" vs "upgrades");
   // refreshed from game.labels in switchGame().
@@ -169,6 +173,10 @@
       if (!partner || kept.has(p.id)) return;
       if (readStore(partner.game).has(partner.piece.id)) kept.add(p.id);
     });
+    // Pieces given by default count as collected no matter what the store
+    // holds — the store only ever carries progress the player made, so old
+    // saves and exports alike pick the defaults up from here.
+    (g.defaultIds || []).forEach(function (id) { kept.add(id); });
     return kept;
   }
 
@@ -447,6 +455,18 @@
     return span;
   }
 
+  // "Given by default" tag for the lightbox: pieces Link starts with (worn
+  // from the outset) carry it so the fixed toggle reads as a fact, not a
+  // missing control. Cards skip it — their tag slots belong to the world and
+  // category tags.
+  function givenTag(piece) {
+    if (!defaultIds.has(piece.id)) return null;
+    var span = document.createElement("span");
+    span.className = "tag given";
+    span.textContent = "Given by default";
+    return span;
+  }
+
   // Heart row: one little heart per piece, filled as you collect. The column
   // count is chosen to divide the piece count evenly (fewest rows first,
   // capped at 12 so the row stays inside the stats panel), so every row comes
@@ -469,11 +489,12 @@
   }
 
   // Accessible label for the quick-toggle heart button on a card.
-  function heartLabel(piece, isCollected) {
-    return cap(LBL.item) + " " + piece.id + " (" + piece.location + "): " +
-      (isCollected
-        ? "collected — activate to mark as not collected"
-        : "not collected — activate to mark as collected");
+  function heartLabel(piece, isCollected, isDefault) {
+    var base = cap(LBL.item) + " " + piece.id + " (" + piece.location + "): ";
+    if (isDefault) return base + "given by default — always collected";
+    return base + (isCollected
+      ? "collected — activate to mark as not collected"
+      : "not collected — activate to mark as collected");
   }
 
   // Single source of truth for everything on a card that depends on the
@@ -481,6 +502,7 @@
   // place whenever the collected set changes.
   function applyCardState(card, piece) {
     var isCollected = collected.has(piece.id);
+    var isDefault = defaultIds.has(piece.id);
     card.classList.toggle("collected", isCollected);
     card.setAttribute("aria-label",
       cap(LBL.item) + " " + piece.id + ": " + piece.location +
@@ -490,7 +512,12 @@
     var heart = card.querySelector(".card-heart");
     heart.textContent = isCollected ? "\u2665" : "\u2661"; // ♥ / ♡
     heart.setAttribute("aria-pressed", String(isCollected));
-    heart.setAttribute("aria-label", heartLabel(piece, isCollected));
+    heart.setAttribute("aria-label", heartLabel(piece, isCollected, isDefault));
+    // Given-by-default pieces are fixed: the heart stays filled and says so,
+    // with no pressable affordance — the tooltip carries the reason to the
+    // pointer, the label to screen readers.
+    heart.setAttribute("aria-disabled", String(isDefault));
+    heart.title = isDefault ? "Given by default — always collected" : "";
   }
 
   // Re-apply card state without re-rendering the grid, so keyboard focus
@@ -685,6 +712,8 @@
   }
 
   function togglePiece(id) {
+    // Given-by-default pieces are fixed: always collected, never toggleable.
+    if (defaultIds.has(id)) return;
     if (collected.has(id)) collected.delete(id);
     else collected.add(id);
     saveCollected();
@@ -721,6 +750,8 @@
     if (tag) elLbTags.appendChild(tag);
     var catTag = categoryTag(piece);
     if (catTag) elLbTags.appendChild(catTag);
+    var given = givenTag(piece);
+    if (given) elLbTags.appendChild(given);
 
     if (piece.locationUrl) {
       var link = document.createElement("a");
@@ -759,10 +790,15 @@
 
   function updateLightboxToggle() {
     var isCollected = collected.has(lightboxPiece.id);
-    elLbToggle.textContent = isCollected
-      ? "\u2713 Collected \u2014 mark as not collected"
-      : "\u2661 Mark as collected";
+    var isDefault = defaultIds.has(lightboxPiece.id);
+    // Given-by-default pieces state the fact instead of offering an action.
+    elLbToggle.textContent = isDefault
+      ? "\u2713 Collected \u2014 given by default"
+      : (isCollected
+        ? "\u2713 Collected \u2014 mark as not collected"
+        : "\u2661 Mark as collected");
     elLbToggle.setAttribute("aria-pressed", String(isCollected));
+    elLbToggle.setAttribute("aria-disabled", String(isDefault));
   }
 
   $("lightbox-close").addEventListener("click", function () {
@@ -1023,6 +1059,7 @@
     try { localStorage.setItem(GAME_STORE_KEY, game.id); } catch (e) { /* ignore */ }
     writeHash(game.id);
 
+    defaultIds = new Set(game.defaultIds || []);
     collected = loadCollected(game);
     filters = { query: "", world: "all", status: "all" };
     elSearch.value = "";
@@ -1070,9 +1107,15 @@
   });
 
   $("btn-reset").addEventListener("click", function () {
-    if (!window.confirm("Clear all progress for " + game.title +
-        "? Every " + LBL.item + " will be marked as not collected.")) return;
+    var msg = "Clear all progress for " + game.title +
+        "? Every " + LBL.item + " will be marked as not collected.";
+    if (defaultIds.size) {
+      msg += " " + cap(LBL.itemPlural) + " given by default stay collected.";
+    }
+    if (!window.confirm(msg)) return;
     collected.clear();
+    // Given-by-default pieces survive the reset — they were never progress.
+    defaultIds.forEach(function (id) { collected.add(id); });
     saveCollected();
     renderStats();
     renderGrid();
@@ -1129,6 +1172,9 @@
 
         if (target !== game) switchGame(target.id);
         collected = new Set(clean);
+        // Exports made before a piece became given-by-default (or any file
+        // missing them) still get the defaults folded back in.
+        defaultIds.forEach(function (id) { collected.add(id); });
         saveCollected();
         renderStats();
         renderGrid();

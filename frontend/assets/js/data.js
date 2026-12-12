@@ -4198,6 +4198,10 @@ window.ZELDA_GAMES = [
         "sprite": true,
         "pixelated": false
       }
+    ],
+    "defaultIds": [
+      25,
+      38
     ]
   },
   {
@@ -4550,6 +4554,9 @@ window.ZELDA_GAMES = [
           "id": 13
         }
       }
+    ],
+    "defaultIds": [
+      14
     ]
   },
   {
@@ -5202,6 +5209,9 @@ window.ZELDA_GAMES = [
         "sprite": true,
         "pixelated": true
       }
+    ],
+    "defaultIds": [
+      8
     ]
   },
   {

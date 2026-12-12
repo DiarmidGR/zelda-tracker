@@ -116,6 +116,36 @@ for (const g of games || []) {
 }
 ok("all sync references point at known collections");
 
+// 3b. Given-by-default pieces: every collection that hands the player items
+//     at the start declares them in defaultIds. The declared ids must resolve
+//     to exactly the expected items (matched by location, so an id reshuffle
+//     can't mask a regression), and no other collection may declare any.
+const expectedDefaults = {
+  "oot-items": ["Kokiri Tunic", "Kokiri Boots"],
+  "alttp-upgrades": ["Green Jerkin"],
+  "alttp-items": ["Green Jerkin"],
+};
+for (const g of games || []) {
+  const declared = g.defaultIds;
+  const wantNames = expectedDefaults[g.id];
+  if (wantNames) {
+    if (!Array.isArray(declared)) {
+      fail(`${g.id}: expected defaultIds, got ${JSON.stringify(declared)}`);
+      continue;
+    }
+    const byId = new Map(g.heartPieces.map((p) => [p.id, p]));
+    const names = declared.map((id) => (byId.get(id) ? byId.get(id).location : undefined));
+    if (names.some((n) => n === undefined)) {
+      fail(`${g.id}: defaultIds contains an unknown piece id`);
+    } else if (names.slice().sort().join(", ") !== wantNames.slice().sort().join(", ")) {
+      fail(`${g.id}: defaultIds resolve to ${JSON.stringify(names)}, expected ${JSON.stringify(wantNames)}`);
+    }
+  } else if (declared !== undefined) {
+    fail(`${g.id}: unexpected defaultIds ${JSON.stringify(declared)}`);
+  }
+}
+ok("given-by-default pieces resolve to the expected items");
+
 // 4. All files referenced by index.html exist.
 for (const m of html.matchAll(/(?:href|src)="(assets\/[^"]+)"/g)) {
   if (!fs.existsSync(path.join(web, m[1]))) fail(`index.html references missing file: ${m[1]}`);

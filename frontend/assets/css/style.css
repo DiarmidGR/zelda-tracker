@@ -669,6 +669,20 @@ body {
   color: var(--red);
 }
 
+/* Given-by-default pieces: the heart is fixed — filled, with no pressable
+ * affordance. Hover and focus keep the collected red and drop the lift; the
+ * focus ring stays so keyboard users still see where they are. */
+.card-heart[aria-disabled="true"] {
+  cursor: default;
+}
+
+.card-heart[aria-disabled="true"]:hover,
+.card-heart[aria-disabled="true"]:focus-visible {
+  color: var(--red);
+  background: rgba(5, 14, 10, 0.75);
+  transform: none;
+}
+
 .card-body {
   padding: 0.8rem 1rem 1rem;
   display: flex;
@@ -1123,6 +1137,15 @@ body {
   border: 1px solid var(--gold);
 }
 
+/* Given-by-default tag: the dim-sage family — a statement of fact rather
+ * than a state the player earned, so it stays out of the gold and red
+ * voices. */
+.tag.given {
+  background: rgba(164, 178, 154, 0.12);
+  color: var(--text-dim);
+  border: 1px solid var(--text-dim);
+}
+
 a.tag.link {
   background: rgba(95, 174, 135, 0.12);
   color: var(--teal);
@@ -1175,6 +1198,18 @@ a.tag.link:hover {
 .btn-toggle[aria-pressed="true"] {
   background: var(--gold);
   color: #241c08;
+}
+
+/* Given-by-default pieces: the toggle states the fact instead of offering
+ * an action — it keeps its gold pressed fill, drops the hover lift, and
+ * stops offering a pointer. */
+.btn-toggle[aria-disabled="true"] {
+  cursor: default;
+}
+
+.btn-toggle[aria-disabled="true"]:hover {
+  background: var(--gold);
+  transform: none;
 }
 
 /* ------------------------------------------------------------------ *

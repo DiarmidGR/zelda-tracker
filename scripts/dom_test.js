@@ -152,12 +152,13 @@ const localStorage = {
 };
 
 const alerts = [];
+const confirms = [];
 // app.js registers its window listeners (account sync, hashchange) here;
 // the suite never fires the auth event — the sync code stays offline — but
 // fires hashchange by hand to model back/forward jumps and URL edits.
 const windowHandlers = {};
 const windowStub = {
-  confirm: () => true,
+  confirm: (m) => { confirms.push(m); return true; },
   alert: (m) => alerts.push(m),
   addEventListener: (type, fn) => { (windowHandlers[type] ||= []).push(fn); },
   Blob: class { constructor(parts) { this.parts = parts; } },
@@ -424,6 +425,34 @@ const upgThumbImg = cards()[0].querySelector(".card-thumb")
 assert(upgThumbImg.classList.contains("pixelated"),
   "ALttP upgrades are pixel art and keep the pixelated treatment");
 
+// Green Jerkin is given by default: Link starts with it, so it counts as
+// collected from the outset and its heart is fixed.
+assert(byId["count-collected"].textContent === "1",
+  "upgrades progress starts at the default Green Jerkin");
+const jerkinCard = cards().find((c) => c.dataset.id === "14");
+const jerkinHeart = jerkinCard.querySelector(".card-heart");
+assert(jerkinHeart.textContent === "\u2665", "the default Green Jerkin shows a filled heart");
+assert(jerkinHeart.getAttribute("aria-disabled") === "true",
+  "the default Green Jerkin's heart is marked fixed");
+assert(jerkinHeart.getAttribute("aria-label").includes("given by default"),
+  "the fixed heart's label says it is given by default");
+jerkinHeart.click();
+assert(byId["count-collected"].textContent === "1",
+  "clicking the fixed heart changes nothing");
+
+// The fixed piece in the lightbox: a Given by default tag and a toggle that
+// states the fact instead of offering an action.
+jerkinCard.click();
+assert(byId["lightbox-tags"].children.some((t) => t.textContent === "Given by default"),
+  "the given piece's lightbox carries a Given by default tag");
+assert(byId["lightbox-toggle"].getAttribute("aria-disabled") === "true" &&
+  byId["lightbox-toggle"].textContent === "\u2713 Collected \u2014 given by default",
+  "the given piece's lightbox toggle states it is given by default");
+byId["lightbox-toggle"].click();
+assert(byId["count-collected"].textContent === "1",
+  "the fixed lightbox toggle changes nothing");
+byId["lightbox-close"].click();
+
 // 16 of the 18 upgrades carry an equipment-category tag; Bomb Capacity and
 // the Magic Meter are standalone sections with no category.
 assert(cards().filter((c) => c.querySelectorAll(".tag").length > 0).length === 16,
@@ -459,7 +488,7 @@ assert(JSON.parse(store[ALttp_KEY]).length === 0, "ALttP heart progress untouche
 byId["lightbox-close"].click();
 
 // No heart-container math: a plain progress note instead
-assert(byId["stats-note"].textContent.includes("1 of 18 collected"),
+assert(byId["stats-note"].textContent.includes("2 of 18 collected"),
   "upgrades progress note is a plain count (no heart containers)");
 byId["btn-all"].click();
 assert(byId["stats-note"].textContent.includes("18 of 18 collected"),
@@ -468,7 +497,10 @@ assert(byId["complete-banner"].hidden === false, "completion banner appears at 1
 assert(byId["complete-text"].textContent.includes("Upgrades"),
   "completion banner uses the upgrades collection name");
 byId["btn-reset"].click();
-assert(byId["count-collected"].textContent === "0", "reset clears upgrades progress");
+assert(byId["count-collected"].textContent === "1",
+  "reset clears upgrades progress but keeps the default Green Jerkin");
+assert(confirms[confirms.length - 1].includes("given by default stay collected"),
+  "the reset warning names the items that stay collected");
 
 // Switching back to the Heart Pieces tab restores the heart-row tracker
 const heartBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "alttp-heartpieces");
@@ -502,7 +534,11 @@ assert(byId["stats-label"].textContent === "Items", "stats label switches to Ite
 assert(byId["result-count"].textContent.includes("items"), "result count says items");
 assert(byId["world-filter"].hidden === true, "world filter hidden for items");
 assert(store["zelda-tracker-game"] === "alttp-items", "items game persisted to localStorage");
-assert(byId["count-collected"].textContent === "0", "items progress starts empty");
+assert(byId["count-collected"].textContent === "1",
+  "items progress starts at the default Green Jerkin");
+const jerkinItemHeart = cards().find((c) => c.dataset.id === "8").querySelector(".card-heart");
+assert(jerkinItemHeart.getAttribute("aria-disabled") === "true",
+  "the default Green Jerkin's heart is fixed on the items tab too");
 
 // Every item card carries exactly one category tag: Equipment or Inventory.
 assert(cards().every((c) => {
@@ -535,7 +571,8 @@ byId["lightbox-close"].click();
 
 const silverHeart = cards().find((c) => c.dataset.id === "18").querySelector(".card-heart");
 silverHeart.click();
-assert(byId["count-collected"].textContent === "1", "toggling Silver Arrow collects it");
+assert(byId["count-collected"].textContent === "2",
+  "toggling Silver Arrow collects it beside the default jerkin");
 assert(JSON.parse(store[ITEMS_KEY]).includes(18), "Silver Arrow persisted on the items tab");
 assert(JSON.parse(store[UPGRADES_KEY]).includes(2),
   "Silver Arrows mirrored as collected on the upgrades tab");
@@ -545,12 +582,15 @@ const upgBtn2 = byId["collection-switch"].children.find((b) => b.dataset.collect
 upgBtn2.click();
 assert(cards().find((c) => c.dataset.id === "2").classList.contains("collected"),
   "upgrades tab shows the mirrored Silver Arrows as collected");
-assert(byId["count-collected"].textContent === "1", "upgrades tab counts the mirrored piece");
+assert(byId["count-collected"].textContent === "2",
+  "upgrades tab counts the mirrored piece beside its default");
 
 // Un-toggling on the upgrades tab mirrors back.
 const upgSilverHeart = cards().find((c) => c.dataset.id === "2").querySelector(".card-heart");
 upgSilverHeart.click();
-assert(JSON.parse(store[UPGRADES_KEY]).length === 0, "un-toggling clears the upgrades store");
+assert(JSON.parse(store[UPGRADES_KEY]).length === 1 &&
+  JSON.parse(store[UPGRADES_KEY]).includes(14),
+  "un-toggling leaves only the default jerkin in the upgrades store");
 assert(!JSON.parse(store[ITEMS_KEY]).includes(18),
   "un-toggling mirrors back onto the items tab");
 
@@ -569,8 +609,12 @@ assert(!upgStore.includes(1) && !upgStore.includes(4),
 
 // Reset on items clears the mirrored upgrades pieces too.
 byId["btn-reset"].click();
-assert(JSON.parse(store[ITEMS_KEY]).length === 0, "reset clears items progress");
-assert(JSON.parse(store[UPGRADES_KEY]).length === 0, "reset mirrors onto the upgrades tab");
+assert(JSON.parse(store[ITEMS_KEY]).length === 1 &&
+  JSON.parse(store[ITEMS_KEY]).includes(8),
+  "reset clears items progress but keeps the default jerkin");
+assert(JSON.parse(store[UPGRADES_KEY]).length === 1 &&
+  JSON.parse(store[UPGRADES_KEY]).includes(14),
+  "reset mirrors the default jerkin onto the upgrades tab");
 
 /* ------------------------------------------------------------------ *
   * Switch to Ocarina of Time (Switch 2)                               *
@@ -758,6 +802,10 @@ assert(ootCount.textContent === "0/27" && !ootCount.classList.contains("complete
 const gsCount = byId["collection-switch"].children.find((b) => b.dataset.collection === "oot-skulltulas")
   .querySelector(".tab-count");
 assert(gsCount.textContent === "0/100", "sibling tabs carry their own counts");
+const ootItemsChip = byId["collection-switch"].children.find((b) => b.dataset.collection === "oot-items")
+  .querySelector(".tab-count");
+assert(ootItemsChip.textContent === "2/55",
+  "the OoT Items tab counts its two given pieces from the start");
 
 /* ------------------------------------------------------------------ *
  * Switch to Ocarina of Time — Items (and progress sync)              *
@@ -785,6 +833,22 @@ assert(!store[OOT_ITEMS_KEY] || JSON.parse(store[OOT_ITEMS_KEY]).length === 0,
 const ootItemsIcon = ootItemsBtn.querySelector(".collection-icon");
 assert(ootItemsIcon && ootItemsIcon.getAttribute("src") === "assets/icons/items.png",
   "OoT Items tab shows the slingshot emblem");
+
+// The two given-by-default pieces — Kokiri Tunic and Kokiri Boots, worn from
+// the outset: counted from the start, fixed on their cards, and kept out of
+// the "not collected" filter.
+assert(byId["count-collected"].textContent === "2",
+  "OoT Items progress starts at the two given pieces");
+const tunicCard = cards().find((c) => c.dataset.id === "25");
+const tunicHeart = tunicCard.querySelector(".card-heart");
+assert(tunicHeart.textContent === "\u2665" && tunicHeart.getAttribute("aria-disabled") === "true",
+  "Kokiri Tunic shows a filled, fixed heart");
+tunicHeart.click();
+assert(byId["count-collected"].textContent === "2",
+  "clicking the fixed heart changes nothing");
+statusBtns[2].click(); // remaining
+assert(cards().length === 53, "the not-collected filter leaves the given pieces out");
+statusBtns[0].click(); // back to all
 
 // The 55 items span four categories: the page's main item list, Equipment,
 // the tracked Collection section, and the five bottles from the Bottles page.
@@ -820,6 +884,19 @@ assert(byId["lightbox-conds"].hidden === true,
   "OoT Items lightbox hides the conditions list");
 assert(byId["lightbox-desc"].textContent.length > 50,
   "OoT Items lightbox shows a description");
+byId["lightbox-close"].click();
+
+// The given piece in the lightbox: a Given by default tag and a toggle that
+// states the fact instead of offering an action.
+tunicCard.click();
+assert(byId["lightbox-tags"].children.some((t) => t.textContent === "Given by default"),
+  "the given piece's lightbox carries a Given by default tag");
+assert(byId["lightbox-toggle"].getAttribute("aria-disabled") === "true" &&
+  byId["lightbox-toggle"].textContent === "\u2713 Collected \u2014 given by default",
+  "the given piece's lightbox toggle states it is given by default");
+byId["lightbox-toggle"].click();
+assert(byId["count-collected"].textContent === "2",
+  "the fixed lightbox toggle changes nothing");
 byId["lightbox-close"].click();
 
 /* Progress sync: the five overlapping pieces mirror onto the Upgrades tab.
@@ -859,7 +936,10 @@ assert(ootUpgStore.length === 5 &&
 
 // Reset on items clears the mirrored upgrades pieces too.
 byId["btn-reset"].click();
-assert(JSON.parse(store[OOT_ITEMS_KEY]).length === 0, "reset clears OoT Items progress");
+assert(JSON.parse(store[OOT_ITEMS_KEY]).length === 2 &&
+  JSON.parse(store[OOT_ITEMS_KEY]).includes(25) &&
+  JSON.parse(store[OOT_ITEMS_KEY]).includes(38),
+  "reset clears OoT Items progress but keeps the two given pieces");
 assert(JSON.parse(store[OOT_UPGRADES_KEY]).length === 0,
   "reset mirrors onto the OoT Upgrades tab");
 
