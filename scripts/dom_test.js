@@ -109,7 +109,8 @@ class El {
 }
 
 const ids = [
-  "site-header", "game-switch", "collection-switch", "game-subtitle", "game-logo", "heart-row", "count-collected",
+  "site-header", "game-switch", "collection-switch", "game-subtitle", "game-logo", "active-game",
+  "heart-row", "count-collected",
   "stats-total",
   "stats-label", "progress-bar", "progress-fill", "stats-note", "search",
   "world-filter", "result-count", "complete-banner", "complete-text", "grid",
@@ -197,6 +198,8 @@ assert(logo.hidden === false && logo.alt === "A Link to the Past", "header logo 
 assert(logo.classList.contains("in"), "header logo plays its entrance animation");
 assert(byId["site-header"].classList.contains("has-logo"), "header gets has-logo class for games with artwork");
 assert(byId["game-subtitle"].textContent === "Collectible tracker", "subtitle simplifies when artwork is shown");
+assert(byId["active-game"].textContent === "A Link to the Past",
+  "the narrow-screen game name line names the active game");
 assert(byId["heart-row"].children.length === 24, "heart row renders 24 mini-hearts");
 assert(byId["heart-row"].hidden === false, "heart row visible for a heart-piece collection");
 assert(byId["heart-row"].style.gridTemplateColumns === "repeat(12, auto)",
@@ -323,6 +326,8 @@ assert(byId["collection-switch"].children[0].querySelectorAll(".collection-icon"
 
 assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker across game switches");
 assert(logo.getAttribute("src") === "assets/titles/tp.webp", "header logo switches to TP artwork");
+assert(byId["active-game"].textContent === "Twilight Princess",
+  "the narrow-screen game name line follows the game switch");
 assert(cards().length === 45, "TP grid renders 45 cards");
 assert(byId["heart-row"].children.length === 45, "TP heart row renders 45 mini-hearts");
 assert(byId["heart-row"].style.gridTemplateColumns === "repeat(9, auto)",

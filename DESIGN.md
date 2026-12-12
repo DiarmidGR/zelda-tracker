@@ -25,7 +25,7 @@ typography:
     lineHeight: 1.5
   brand:
     fontFamily: "Georgia, \"Times New Roman\", serif"
-    fontSize: "clamp(1.5rem, 3.6vw, 2.1rem)"
+    fontSize: "clamp(1.3rem, 2.6vw, 1.7rem)"
     fontWeight: 600
     letterSpacing: "0.02em"
   label:
@@ -129,7 +129,7 @@ A dark forest palette sampled from a Zelda screenshot mosaic — dark greens for
 **Body / Label Fonts:** "Segoe UI", system-ui, -apple-system, sans-serif at 1rem with 1.5 line-height — the functional voice for every control, card, and field. **Brand Display Font:** Georgia, "Times New Roman", serif — always italic, weight 600, 0.02em tracking. The italic serif carries the identity alone: smaller than the old glow-treated brand and un-glowed, it never needs a halo to read as the world's voice.
 
 ### Hierarchy
-- **Brand** (italic serif 600, clamp(1.5rem, 3.6vw, 2.1rem), 0.02em): the header identity; the gold word inside it stays gold but loses its glow. The sign-in brand scales the same voice up to clamp(2.1rem, 5.5vw, 3.25rem); the register dialog scales it down to 1.45rem.
+- **Brand** (italic serif 600, clamp(1.3rem, 2.6vw, 1.7rem), 0.02em): the identity bar's brand, compact enough to share the bar with the account utility; the gold word inside it stays gold but loses its glow. The sign-in brand scales the same voice up to clamp(2.1rem, 5.5vw, 3.25rem); the register dialog scales it down to 1.45rem.
 - **Body** (sans 1rem, 1.5): fields, buttons at 0.9–1rem, card locations at 0.95rem/600.
 - **Secondary** (dim sage): subtitles at 1.05rem, stats notes and conditions at 0.9rem, footer at 0.85rem.
 - **Label** (sans 0.875rem, 600, 0.03em): form labels and small caps-less labels; tags run 0.78rem/600/0.03em in pills.
@@ -138,13 +138,13 @@ A dark forest palette sampled from a Zelda screenshot mosaic — dark greens for
 
 ## Layout
 
-One centered column — `.wrap` at `min(1100px, 100% - 2rem)` — with a flex-column body that pins the footer to the bottom. The header stacks on narrow screens and becomes a single compact row at ≥700px when the game has artwork: the logo holds a fixed 220×150 box (object-fit letterboxed) so swapping games never reflows the text beside it, with a 2.25rem gap. Each switcher tier sits on its own centered line so the two never flow together.
+One centered column — `.wrap` at `min(1100px, 100% - 2rem)` — with a flex-column body that pins the footer to the bottom. The header is a tab-bar nav in three stacked bands, each fixed in shape so switching games or collections never reflows it: an identity bar (brand left, account utility right), the game tab row — the journal's pill track stretched full-width, one evenly-spread tab per game — and a band pairing the selected game's title artwork in a fixed 220×150 slot (object-fit contain; 150×104 at ≤640px) with a left-anchored column of subtitle over collection chips. The chips keep their natural width and the column never re-centres, so a game with more or fewer collections lands the same way.
 
 - **Stats strip:** flex-wrap panel, 0.75rem/1.5rem gaps; the heart grid is a 12-column auto grid (4px gaps) that app.js refines to a divisor of the piece count so every row comes out full.
 - **Toolbar:** flex-wrap panel with 0.75rem/1rem gaps; actions push right with `margin-left: auto` (dropping back at ≤640px).
 - **Card grid:** `repeat(auto-fill, minmax(230px, 1fr))`, 1rem gaps; tightens to minmax(160px, 1fr) at ≤640px.
 - **Sign-in:** a self-centering flex column (flex: 1) above the footer; the panel holds `min(460px, 100%)` and tightens its padding at ≤480px. Both dialogs cap at `calc(100dvh - 2rem)` and scroll internally on short viewports.
-- **Breakpoints:** 700px (header row), 640px (toolbar/grid), 480px (sign-in padding), plus `pointer: coarse` rules that grow touch targets (segmented buttons to 0.65rem/0.95rem padding, card-heart to 40px, quiet triggers to comfortable chips).
+- **Breakpoints:** 1000px (game tabs drop to emblems and the active-game name line appears beneath the row), 640px (toolbar/grid; artwork slot shrinks to 150×104), 480px (sign-in padding), plus `pointer: coarse` rules that grow touch targets (segmented buttons to 0.65rem/0.95rem padding, card-heart to 40px, quiet triggers to comfortable chips).
 - **Spacing rhythm:** rem-based throughout — 0.4–0.9rem inside components, 1–1.5rem between sections, 1.25rem above main bands. No pixel-token spacing scale; the rhythm is the observed rem family.
 
 ## Elevation & Depth
@@ -165,9 +165,11 @@ Four radii, no more: 8px for pressed-able lifts (CTAs, close buttons), 12px (`--
 
 ## Components
 
-**Sign-out corner utility** — the header's quiet voice, one step quieter than the toolbar chip: a `.btn` ghost at 0.85rem with 0.3rem/0.75rem padding pinned top-left (account.js flips it between Sign in and Sign out). Hover and focus inherit the ghost button and the global ring; coarse pointers grow it back to a comfortable target.
+**Header — the journal's cover strip:** three stacked bands on the pine sheet, closed by one hairline rule into `<main>`: the identity bar (italic serif brand left, quiet sign-out right), the game tab row, and the artwork band. The tab row is the pill track stretched full-width — evenly-spread cells, sand chip on the active game — so all five games are visible at every width; below 1000px the cells carry emblems alone and one fixed centered line names the active game beneath them. The band holds the game's title artwork in its fixed slot beside the subtitle and the collection chips; the artwork's entrance fade replays on game switch and never moves the band.
 
-**Segmented switchers & filters** — the pill group: one panel-edge bordered, overflow-hidden track on an inset-well ground, transparent buttons in dim sage at 600 weight. Hover warms to cream text on a moss tint (rgba(76, 150, 112, 0.16)); the active option flips to the sand chip (#c9ae79 fill, #14291c ink) — flat, no gradient. Focus is an inset gold ring because the pill clips outer outlines. The game switcher carries 28px square Zelda Dungeon emblems beside each name; collection buttons run one step smaller (0.85rem).
+**Sign-out utility** — the identity bar's quiet voice, one step quieter than the toolbar chip: a `.btn` ghost at 0.85rem with 0.35rem/0.8rem padding on the bar's right edge (account.js flips it between Sign in and Sign out). Hover and focus inherit the ghost button and the global ring; coarse pointers grow it back to a comfortable target.
+
+**Segmented switchers & filters** — the pill group: one panel-edge bordered, overflow-hidden track on an inset-well ground, transparent buttons in dim sage at 600 weight. Hover warms to cream text on a moss tint (rgba(76, 150, 112, 0.16)); the active option flips to the sand chip (#c9ae79 fill, #14291c ink) — flat, no gradient. Focus is an inset gold ring because the pill clips outer outlines. The game switcher is the header's tab bar: 26px square Zelda Dungeon emblems beside each name at ≥1000px, emblems alone below, with every tab keeping its full name in `aria-label` and `title`. Collection buttons run one step smaller (0.85rem), keep their natural width without wrapping mid-label, and sit in a strip that scrolls sideways on narrow screens while app.js keeps the active chip in view.
 
 **Ghost buttons** — the toolbar's working chips (.btn): inset-well ground, panel-edge border, 12px radius, 0.5rem/0.9rem padding. Hover lifts the border to moss-bright on a moss tint; `.btn-danger` hovers red instead (red border, red tint, #ffb3b3 text). No fill, no shadow until pressed-able CTAs.
 

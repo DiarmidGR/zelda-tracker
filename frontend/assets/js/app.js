@@ -376,6 +376,7 @@
   var elSubtitle = $("game-subtitle");
   var elLogo = $("game-logo");
   var elHeader = $("site-header");
+  var elActiveGame = $("active-game");
   var elHeartRow = $("heart-row");
   var elCount = $("count-collected");
   var elStatsTotal = $("stats-total");
@@ -835,7 +836,16 @@
         icon.setAttribute("alt", "");
         b.appendChild(icon);
       }
-      b.appendChild(document.createTextNode(grp.title));
+      // The game name rides in its own span so a squeezed tab can
+      // ellipsize it instead of wrapping; the button's aria-label and title
+      // carry the full name for the emblem-only narrow-screen tabs (CSS
+      // hides the span below 1000px).
+      var name = document.createElement("span");
+      name.className = "game-name";
+      name.textContent = grp.title;
+      b.appendChild(name);
+      b.setAttribute("aria-label", grp.title);
+      b.setAttribute("title", grp.title);
       b.dataset.game = grp.id;
       b.addEventListener("click", function () {
         var first = GAMES.find(function (g) { return g.gameId === grp.id; });
@@ -954,6 +964,8 @@
       elLogo.classList.remove("in");
       elSubtitle.textContent = game.gameTitle + " \u2014 collectible tracker";
     }
+    // The narrow-screen name line beneath the emblem-only game tabs.
+    elActiveGame.textContent = game.gameTitle;
     elStatsTotal.textContent = "/ " + total;
     elProgressBar.setAttribute("aria-valuemax", String(total));
     elBtnAll.setAttribute("title", "Mark all " + total + " " + LBL.itemPlural + " as collected");
@@ -979,6 +991,26 @@
     });
   }
 
+  // On narrow screens the collection strip scrolls sideways; after a rebuild
+  // (a game switch, or a hash jump) the active chip must be visible, so the
+  // strip's scrollLeft is nudged just far enough to bring it into view. Only
+  // the strip moves — never the page — and environments without layout
+  // geometry simply skip the nudge.
+  function keepActiveChipInView() {
+    var strip = elCollectionSwitch.parentNode;
+    var btn = null;
+    collectionButtons.forEach(function (b) {
+      if (b.classList.contains("active")) btn = b;
+    });
+    if (!strip || !btn) return;
+    if (typeof btn.getBoundingClientRect !== "function" ||
+        typeof strip.getBoundingClientRect !== "function") return;
+    var bRect = btn.getBoundingClientRect();
+    var sRect = strip.getBoundingClientRect();
+    if (bRect.left < sRect.left) strip.scrollLeft += bRect.left - sRect.left;
+    else if (bRect.right > sRect.right) strip.scrollLeft += bRect.right - sRect.right;
+  }
+
   // Load the named game (falling back to the first game when the id is
   // unknown or missing) and rebuild every piece of game-dependent UI.
   function switchGame(id) {
@@ -997,6 +1029,7 @@
 
     buildCollectionSwitch(game);
     syncGameSwitch();
+    keepActiveChipInView();
     syncFilterButtons();
     applyGameChrome();
     buildHeartRow();

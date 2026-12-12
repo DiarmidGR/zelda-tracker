@@ -12,21 +12,32 @@
 <body>
 
 <header class="site-header" id="site-header">
-  <!-- The corner utility: guests see the quiet walk to the sign-in door;
-       account.js flips it to a real sign-out once the visitor is signed in.
-       Kept quiet so the identity band stays the hero. -->
-  <a class="btn signout" id="sign-out" href="signin.html">Sign in</a>
-  <div class="wrap">
-    <!-- The selected game's title artwork; hidden until app.js finds a logo
-         for the current game (games without artwork keep the text title). -->
-    <img id="game-logo" class="game-logo" alt="" hidden>
-    <div class="header-text">
-      <h1 class="brand">The Legend of <span class="gold">Zelda</span></h1>
-      <p class="subtitle" id="game-subtitle">Collectible tracker</p>
+  <!-- The identity bar: brand left, account utility right. Guests see the
+       quiet walk to the sign-in door; account.js flips it to a real
+       sign-out once the visitor is signed in. -->
+  <div class="wrap header-bar">
+    <h1 class="brand">The Legend of <span class="gold">Zelda</span></h1>
+    <a class="btn signout" id="sign-out" href="signin.html">Sign in</a>
+  </div>
 
-      <div class="switch-line">
-        <div class="segmented game-switch" id="game-switch" role="group" aria-label="Choose a game"></div>
-      </div>
+  <!-- The game tab bar: one tab per game, evenly spread so all of them are
+       visible at every width — the selection is never hidden in overflow. -->
+  <div class="wrap nav-row">
+    <div class="segmented game-switch" id="game-switch" role="group" aria-label="Choose a game"></div>
+    <!-- Below 1000px the tabs become emblems alone and this line names the
+         active game beneath them. Hidden on wide screens, where every tab
+         already carries its name; app.js keeps the text in step with the
+         selection. -->
+    <p class="active-game" id="active-game" aria-hidden="true"></p>
+  </div>
+
+  <!-- The band: the selected game's title artwork in a fixed-size slot
+       beside the collection chips. Hidden until app.js finds a logo for
+       the current game (games without artwork keep the text title). -->
+  <div class="wrap header-band">
+    <img id="game-logo" class="game-logo" alt="" hidden>
+    <div class="band-text">
+      <p class="subtitle" id="game-subtitle">Collectible tracker</p>
       <div class="switch-line">
         <div class="segmented collection-switch" id="collection-switch" role="group" aria-label="Choose a collection"></div>
       </div>
