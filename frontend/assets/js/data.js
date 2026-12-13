@@ -387,710 +387,6 @@ window.ZELDA_GAMES = [
     ]
   },
   {
-    "id": "tp-heartpieces",
-    "title": "Twilight Princess",
-    "titleLogo": "assets/titles/tp.webp",
-    "navIcon": "assets/icons/tp.png",
-    "collectionIcon": "assets/icons/heartpiece.png",
-    "piecesPerContainer": 5,
-    "heartRow": true,
-    "gameId": "tp",
-    "gameTitle": "Twilight Princess",
-    "labels": {
-      "item": "heart piece",
-      "itemPlural": "heart pieces",
-      "collection": "Heart Pieces"
-    },
-    "heartPieces": [
-      {
-        "id": 1,
-        "image": "assets/hearts/tp-heartpieces/heart-01.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Faron Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Faron_Woods_(Twilight_Princess)",
-        "conditions": [
-          "Lantern"
-        ],
-        "conditionText": "Acquire the Lantern",
-        "world": null,
-        "category": null,
-        "description": "In the deeper part of Faron Woods, you'll find a cave to the northeast where you initially find a Small Key. If you fail to get it your first time through, you'll have to use the Lantern to get through the fog and make your way to the cave. Inside, light the two torches to make a large chest appear on the platform containing your first heart piece."
-      },
-      {
-        "id": 2,
-        "image": "assets/hearts/tp-heartpieces/heart-02.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Forest Temple",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Forest_Temple_(Twilight_Princess)",
-        "conditions": [
-          "Bombs (Optional)"
-        ],
-        "conditionText": "Acquire Bombs (Optional)",
-        "world": null,
-        "category": null,
-        "description": "In the room with the Bomblings and Deku Likes, one of the Deku Likes is blocking an alcove with a large chest. To defeat it, you can climb up to the platform above it, hit the nearby Bombling and drop it over the edge so it swallows it. Alternatively, you can return later when you have Bombs. NOTE: If you complete the Forest Temple without getting this piece, you'll need the Clawshot to return to this room."
-      },
-      {
-        "id": 3,
-        "image": "assets/hearts/tp-heartpieces/heart-03.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Forest Temple",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Forest_Temple_(Twilight_Princess)",
-        "conditions": [
-          "Gale Boomerang"
-        ],
-        "conditionText": "Acquire the Gale Boomerang",
-        "world": null,
-        "category": null,
-        "description": "In the room with the Tile Worms, blow out all the torches using the Gale Boomerang to reveal a hidden alcove with a large chest, open it to obtain the third heart piece. NOTE: If you complete the Forest Temple without getting this piece, you'll need the Clawshot to return to this room."
-      },
-      {
-        "id": 4,
-        "image": "assets/hearts/tp-heartpieces/heart-04.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Hyrule Field (North of Faron Woods)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Field_(Twilight_Princess)",
-        "conditions": [
-          "Gale Boomerang"
-        ],
-        "conditionText": "Acquire the Gale Boomerang",
-        "world": null,
-        "category": null,
-        "description": "In the portion of Hyrule Field just north of Faron Woods, go straight forward (from Faron Province) and you'll come to a rise with two Bulblin Warriors. After defeating them, look at the tree to the north (before the bridge) and you'll find a Piece of Heart in its branches. Use the Gale Boomerang to bring it over."
-      },
-      {
-        "id": 5,
-        "image": "assets/hearts/tp-heartpieces/heart-05.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Kakariko Gorge",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Gorge",
-        "conditions": [
-          "Gale Boomerang"
-        ],
-        "conditionText": "Acquire the Gale Boomerang",
-        "world": null,
-        "category": null,
-        "description": "In the portion of Hyrule Field just south of Kakariko Village, there are two large rock formations in the distance towards the center of Hyrule. There's a Piece of Heart atop the larger one, so use the Gale Boomerang to bring it over."
-      },
-      {
-        "id": 6,
-        "image": "assets/hearts/tp-heartpieces/heart-06.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Ordon Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ordon_Village",
-        "conditions": [
-          "Regain possession of Epona"
-        ],
-        "conditionText": "Regain possession of Epona",
-        "world": null,
-        "category": null,
-        "description": "After restoring light to the Eldin Province and recovering Epona, you can return to Ordon Village and help Fado herd the goats during the day. If you can manage to herd all 20 goats in under three minutes, he'll gift you with this Piece of Heart."
-      },
-      {
-        "id": 7,
-        "image": "assets/hearts/tp-heartpieces/heart-07.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Goron Mines",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Goron_Mines",
-        "conditions": [
-          "Iron Boots"
-        ],
-        "conditionText": "Acquire the Iron Boots",
-        "world": null,
-        "category": null,
-        "description": "In the room where you walk around on the ceiling due to the large magnetic field, you can walk to the far northeast corner and find a hidden platform with a large chest containing the Piece of Heart."
-      },
-      {
-        "id": 8,
-        "image": "assets/hearts/tp-heartpieces/heart-08.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Goron Mines",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Goron_Mines",
-        "conditions": [
-          "Iron Boots"
-        ],
-        "conditionText": "Acquire the Iron Boots",
-        "world": null,
-        "category": null,
-        "description": "In the room just north of the large central chamber, the room is divided into two areas. On the north side of the room there are two Beamos in the center, while along the west wall there is a magnetic field. Walk up it using the Iron Boots and turn south to find a platform with a large chest containing the heart piece."
-      },
-      {
-        "id": 9,
-        "image": "assets/hearts/tp-heartpieces/heart-09.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(Twilight_Princess)",
-        "conditions": [
-          "Hero's Bow"
-        ],
-        "conditionText": "Acquire the Hero's Bow",
-        "world": null,
-        "category": null,
-        "description": "After completing the Goron Mines, Talo can be found atop the highest building in the village. To get up there, speak with the Goron at the building's base and climb up the ladder. Speak with Talo, who will ask you to teach him how to use the bow. You'll appear down near the Sanctuary along with Malo. After shooting two relatively easy targets, Talo will yell at you to shoot a pole at the corner of the high building. Just aim carefully at the corner of the building itself, pull the bowstring all the way back, raise your cross arrow a bit and release. Malo will gift you with a Piece of Heart if you can hit it."
-      },
-      {
-        "id": 10,
-        "image": "assets/hearts/tp-heartpieces/heart-10.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(Twilight_Princess)",
-        "conditions": [
-          "Hero's Bow",
-          "Bombs",
-          "Gale Boomerang"
-        ],
-        "conditionText": "Acquire the Hero's Bow, Bombs, Gale Boomerang",
-        "world": null,
-        "category": null,
-        "description": "There are some boulders just above the Eldin Spring. Once you buy Bombs from Barnes Bombs, you can combine them with the Hero's Bow to create Bomb Arrows. Blast the boulders to reveal a Piece of Heart. Use the Gale Boomerang to bring it down."
-      },
-      {
-        "id": 11,
-        "image": "assets/hearts/tp-heartpieces/heart-11.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(Twilight_Princess)",
-        "conditions": [
-          "Bombs",
-          "Iron Boots"
-        ],
-        "conditionText": "Acquire Bombs, Iron Boots",
-        "world": null,
-        "category": null,
-        "description": "Blow up the boulder near the Eldin Spring and follow the path to drop down into the spring itself. Put on the Iron Boots to sink down where you can find a large chest containing the heart piece."
-      },
-      {
-        "id": 12,
-        "image": "assets/hearts/tp-heartpieces/heart-12.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Death_Mountain",
-        "conditions": [
-          "Complete the Goron Mines"
-        ],
-        "conditionText": "Complete the Goron Mines",
-        "world": null,
-        "category": null,
-        "description": "Once you have completed the Goron Mines, there will be Gorons along the trail leading up to Death Mountain. These friendly dudes will allow you to get on their back and shoot you up the ledges. From Kakariko Village, speak with the second Goron you come to, get on his back and face off to the left instead. Hold forward on the analog stick and you'll be able to grab onto the ledge and pull yourself up. Follow this higher path to the north and you'll find an alcove off to the left. Enter and drop down to find a large chest containing a Piece of Heart."
-      },
-      {
-        "id": 13,
-        "image": "assets/hearts/tp-heartpieces/heart-13.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Kakariko Gorge Cavern",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Gorge_Cavern",
-        "conditions": [
-          "Bombs",
-          "Lantern"
-        ],
-        "conditionText": "Acquire Bombs, Lantern",
-        "world": null,
-        "category": null,
-        "description": "In the southern area of Kakariko Gorge is a boulder blocking a cave. Blow it up, enter, and use your Lantern to navigate through this enemy-filled area. At the forks, go: right, right, left, right to find a dead end with a Skulltula. Defeat it, then light the torches to make a large chest appear containing a Piece of Heart."
-      },
-      {
-        "id": 14,
-        "image": "assets/hearts/tp-heartpieces/heart-14.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Hyrule Field (North of Kakariko Village)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Field_(Twilight_Princess)",
-        "conditions": [
-          "Hero's Bow",
-          "Bombs"
-        ],
-        "conditionText": "Acquire the Hero's Bow, Bombs",
-        "world": null,
-        "category": null,
-        "description": "When you exit Kakariko Village to the north, you'll arrive in a large portion of Hyrule Field to the east of Castle Town. You'll find some boulders in this rocky area. Blow them up with Bombs and follow the path to some vines and more boulders. Use Bomb Arrows to blow up the boulders on the ledge, then jump across the gap to grab the vines. Pull yourself up and continue on to find a large chest on a ledge containing the heart piece."
-      },
-      {
-        "id": 15,
-        "image": "assets/hearts/tp-heartpieces/heart-15.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Castle Town",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Castle_Town",
-        "conditions": [
-          "Enough Rupees to donate to Charlo (1,000)"
-        ],
-        "conditionText": "Enough Rupees to donate to Charlo (1,000)",
-        "world": null,
-        "category": null,
-        "description": "In Castle Town, there's an old man by the name of Charlo hanging out near the west exit just north of Purlo's tent. When you speak with him, he'll ask you to donate. By giving him 1,000 Rupees, you'll be rewarded with a Piece of Heart. If you are short of Rupees, you can exchange any Golden Bugs you may have with Agitha in Castle Town."
-      },
-      {
-        "id": 16,
-        "image": "assets/hearts/tp-heartpieces/heart-16.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Hena's Fishing Hole",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Hena%27s_Fishing_Hole",
-        "conditions": [
-          "Enough Rupees to go fishing (20)"
-        ],
-        "conditionText": "Enough Rupees to go fishing (20)",
-        "world": null,
-        "category": null,
-        "description": "When in Hena's Fishing Hole, look towards the central pillars to see a Piece of Heart atop the rock formation. When in the boat, you can use the Fishing Rod to bring it over to you. Alternatively, you could use the Gale Boomerang and lock on from the shore."
-      },
-      {
-        "id": 17,
-        "image": "assets/hearts/tp-heartpieces/heart-17.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Isle of Riches",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Isle_of_Riches",
-        "conditions": [
-          "Enough Rupees to play Falbi's Flight-by-Fowl (20)"
-        ],
-        "conditionText": "Enough Rupees to play Falbi's Flight-by-Fowl (20)",
-        "world": null,
-        "category": null,
-        "description": "In Lake Hylia, speak with Fyer to get shot up to the top of Lake Hylia (Hyrule Field). From here, you can play Falbi's Flight-by-Fowl to glide with a Cucco to the Isle of Riches. Use the analog stick to move around and slow down. The second to top tier (the highest and smallest one that isn't spinning) has a large chest that contains a Piece of Heart."
-      },
-      {
-        "id": 18,
-        "image": "assets/hearts/tp-heartpieces/heart-18.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Lake Hylia Cavern",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_Cavern",
-        "conditions": [
-          "Bombs",
-          "Lantern"
-        ],
-        "conditionText": "Acquire Bombs, Lantern",
-        "world": null,
-        "category": null,
-        "description": "In the southern portion of Lake Hylia is a ladder. Climb up it and blow up the boulder to the south to reveal a cavern. Inside, you'll need your Lantern to see through the darkness, as well as bombs to clear boulders in the way. At the end of the lengthy cavern, you'll finally come to a large chest containing a Piece of Heart."
-      },
-      {
-        "id": 19,
-        "image": "assets/hearts/tp-heartpieces/heart-19.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Lakebed Temple",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lakebed_Temple",
-        "conditions": [
-          "Clawshot"
-        ],
-        "conditionText": "Acquire the Clawshot",
-        "world": null,
-        "category": null,
-        "description": "Once you have restored the water flow from both the east and west sides, you can turn the stairs so that water flows into the lower east section. Return to the room with the rotating platforms and stalactites you had to shoot down for a small key earlier. By filling this area with water, it raises a bridge that was an obstacle earlier and allows us to access a new area. Once you get there, stand on the switch to open the gate up ahead, then use the Clawshot on target to get on the other side before the gate closes. Open the large chest for a Piece of Heart."
-      },
-      {
-        "id": 20,
-        "image": "assets/hearts/tp-heartpieces/heart-20.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Lakebed Temple",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lakebed_Temple",
-        "conditions": [
-          "Clawshot"
-        ],
-        "conditionText": "Acquire the Clawshot",
-        "world": null,
-        "category": null,
-        "description": "In the middle of the ceiling of the large central chamber (with the spinning staircase) is a giant chandelier. You can get up there by using the various targets in all of the compass directions. On top, you will find a large chest with the heart piece."
-      },
-      {
-        "id": 21,
-        "image": "assets/hearts/tp-heartpieces/heart-21.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Sacred Grove",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Sacred_Grove",
-        "conditions": [
-          "Master Sword",
-          "Shadow Crystal",
-          "Bombs"
-        ],
-        "conditionText": "Acquire the Master Sword, Shadow Crystal, Bombs",
-        "world": null,
-        "category": null,
-        "description": "Once you have acquired the Master Sword and Shadow Crystal, you can enter the small area to the side where we fought Skull Kid the first time. There is a large boulder here that you can blow up with Bombs to reveal a sparkly spot you can see in wolf form. Dig down into it to find a cavern filled with Baba Serpents. Defeat them all (use the Gale Boomerang on the ones hanging from the ceiling) to make a large chest appear containing the heart piece. NOTE: If you fail to get this the first time through, you can always get it later when you return to the Sacred Grove and unlock the Twilight Portal."
-      },
-      {
-        "id": 22,
-        "image": "assets/hearts/tp-heartpieces/heart-22.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "West Castle Town Bridge",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/West_Castle_Town_Bridge",
-        "conditions": [
-          "Progress in the Malo Mart side quest"
-        ],
-        "conditionText": "Progress in the Malo Mart side quest",
-        "world": null,
-        "category": null,
-        "description": "The Goron at the bridge leading from Castle Town to the portion of Hyrule Field just north of Kakariko Village will leave this behind as thanks for energizing him with Hot Spring Water. Check our Malo Mart guide for detailed instructions on how to get this Piece of Heart."
-      },
-      {
-        "id": 23,
-        "image": "assets/hearts/tp-heartpieces/heart-23.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Lanayru Spring",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lanayru_Spring",
-        "conditions": [
-          "Clawshot",
-          "Lantern"
-        ],
-        "conditionText": "Acquire the Clawshot, Lantern",
-        "world": null,
-        "category": null,
-        "description": "After you've acquired the Clawshot, you can enter Lanayru Spring in Lake Hylia, and to either the left or right, you'll find some vines. Use the Clawshot to get across and follow it to a hidden room in the back (far south). Inside, light the two torches with your Lantern to make a large chest appear containing the heart piece."
-      },
-      {
-        "id": 24,
-        "image": "assets/hearts/tp-heartpieces/heart-24.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Lake Hylia",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_(The_Minish_Cap)",
-        "conditions": [
-          "Master Sword",
-          "Shadow Crystal"
-        ],
-        "conditionText": "Acquire the Master Sword, Shadow Crystal",
-        "world": null,
-        "category": null,
-        "description": "After you have restored light to the Lanayru Province and obtained the Master Sword and Shadow Crystal, you can return to Lake Hylia and meet up with a new character named Plumm. Simply approach any Hawk Grass while in wolf form to make him appear. He has a mini-game available for free in which you ride a Kargarok up Zora's River popping balloons. Get only oranges or only strawberries to get over 10,000 points, and he'll give you a Piece of Heart in reward."
-      },
-      {
-        "id": 25,
-        "image": "assets/hearts/tp-heartpieces/heart-25.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Bridge of Eldin Cavern",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Bridge_of_Eldin_Cavern",
-        "conditions": [
-          "Clawshot",
-          "Iron Boots"
-        ],
-        "conditionText": "Acquire the Clawshot, Iron Boots",
-        "world": null,
-        "category": null,
-        "description": "Just north of the Bridge of Eldin is an upper platform that you can reach with the Clawshot (by latching onto the target against the wall). Follow this path to the east to find a cavern. Inside, follow the very obvious path, jumping down and using the Iron Boots to get sucked into the magnetic fields. At the end of the cavern (at the very bottom), you will find a large chest with your prize."
-      },
-      {
-        "id": 26,
-        "image": "assets/hearts/tp-heartpieces/heart-26.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Bulblin Fortress",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Bulblin_Fortress",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "In the Gerudo Desert, just before entering the Arbiter's Grounds is the Bulblin Fortress. In the northeast corner some Bulblins are roasting a Bullbo over a fire. Slash the Bullbo with your sword until it explodes, revealing a Piece of Heart. Brutal!"
-      },
-      {
-        "id": 27,
-        "image": "assets/hearts/tp-heartpieces/heart-27.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Arbiter's Grounds",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Arbiter%27s_Grounds",
-        "conditions": [
-          "Clawshot"
-        ],
-        "conditionText": "Acquire the Clawshot",
-        "world": null,
-        "category": null,
-        "description": "In the large, central room where the blue flames are stolen by the Poes, there's a chest on either side of the stairs. The chest on the right side contains a Piece of Heart. When getting it, it's recommended to Clawshot over and roll back along the platforms (otherwise, you will be unable to get back without drowning in quicksand)."
-      },
-      {
-        "id": 28,
-        "image": "assets/hearts/tp-heartpieces/heart-28.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Arbiter's Grounds",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Arbiter%27s_Grounds",
-        "conditions": [
-          "Spinner"
-        ],
-        "conditionText": "Acquire the Spinner",
-        "world": null,
-        "category": null,
-        "description": "In the room with a lot of Spinner rails, the mid-level you can get to has a rotating spike, but on the far east side there's a chest on the upper platform along with a Stalfos. Defeat it, then open the chest for a Piece of Heart."
-      },
-      {
-        "id": 29,
-        "image": "assets/hearts/tp-heartpieces/heart-29.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "North of the Great Bridge of Hylia",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Great_Bridge_of_Hylia",
-        "conditions": [
-          "Spinner",
-          "Bombs"
-        ],
-        "conditionText": "Acquire the Spinner, Bombs",
-        "world": null,
-        "category": null,
-        "description": "Between the Great Bridge of Hylia and the area north of Castle Town, there's a back route that's blocked off by boulders. After you've blown them up, you can access this shortcut which has rails along the bottom. One set of rails leads upwards, then breaks off into several rails that go back and forth. Repeatedly use the Spinner to jump back and forth and eventually you'll get to a platform with a large chest containing a heart piece."
-      },
-      {
-        "id": 30,
-        "image": "assets/hearts/tp-heartpieces/heart-30.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "North of the Bridge of Eldin",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Bridge_of_Eldin",
-        "conditions": [
-          "Spinner"
-        ],
-        "conditionText": "Acquire the Spinner",
-        "world": null,
-        "category": null,
-        "description": "Just north of the Bridge of Eldin is a small bridge across the black abyss (right next to the entrance to the Hidden Village). Use the rails along the north wall to get to a platform with grass. Transform into a wolf and dig down into the sparkly spot in the center. Inside, kill the three Stalfos to make a large chest appear containing the Piece of Heart."
-      },
-      {
-        "id": 31,
-        "image": "assets/hearts/tp-heartpieces/heart-31.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Snowpeak Ruins",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak_Ruins",
-        "conditions": [
-          "Bombs (or Ball and Chain)"
-        ],
-        "conditionText": "Acquire Bombs (or Ball and Chain)",
-        "world": null,
-        "category": null,
-        "description": "On the second floor, the room to the far southwest has some Freezards in cages and a cannon. At the top, there's a target against the wall in the corner. The floor here looks uneven, meaning you can use Bombs to blow it up. Alternatively, you can use the Ball and Chain to break it. Fall down into a mysterious room on the first floor where there's a large chest. Open it to get a Piece of Heart, then use the target to get back to the second floor."
-      },
-      {
-        "id": 32,
-        "image": "assets/hearts/tp-heartpieces/heart-32.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Snowpeak Ruins",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak_Ruins",
-        "conditions": [
-          "Bombs (or Ball and Chain)"
-        ],
-        "conditionText": "Acquire Bombs (or Ball and Chain)",
-        "world": null,
-        "category": null,
-        "description": "Once you reach the entrance room on the second floor, use the Ball and Chain on the target that's next to the west (GCN) door. This will unveil a target so you can get back up quickly in case you fall down during this next puzzle. Jump onto the chandelier, then turn to the south where you'll see two more in a row. On your mini-map, you'll also see there's a chest to the far south. Using the Ball and Chain to strike the chandeliers, you'll be able to steadily work your way south, eventually jumping to the platform and opening the chest."
-      },
-      {
-        "id": 33,
-        "image": "assets/hearts/tp-heartpieces/heart-33.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Ice Block Cavern",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ice_Block_Cavern",
-        "conditions": [
-          "Ball and Chain",
-          "Bombs"
-        ],
-        "conditionText": "Acquire the Ball and Chain, Bombs",
-        "world": null,
-        "category": null,
-        "description": "In the portion of Hyrule Field just north of Castle Town, head to the lower portion of the rocky area to the far north. Here, you'll find a Tektite and Lizalfos along with a boulder blocking a cave. Blow it up (or use the Ball and Chain) and head inside. Break through the ice with the Ball and Chain, then you'll have three rooms of block puzzles to complete. For details on how to do this, check our Block Puzzle Guide. When you get to the final room, you'll gain access to a large chest containing a Piece of Heart."
-      },
-      {
-        "id": 34,
-        "image": "assets/hearts/tp-heartpieces/heart-34.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Snowpeak",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak",
-        "conditions": [
-          "Complete the Snowpeak Ruins"
-        ],
-        "conditionText": "Complete the Snowpeak Ruins",
-        "world": null,
-        "category": null,
-        "description": "After completing the Snowpeak Ruins, you can warp to the top of Snowpeak and speak with Yeto and Yeta to race them. The first race is against Yeto, who isn't that hard. Simply hold forward the entire time and you'll easily stay ahead of him. Warp back to the top and this time, speak with Yeta. She's much faster and she also jumps up to a shortcut halfway through that you can see on your map. Be sure to take this shortcut too otherwise you'll be unable to beat her. In reward, she'll give you a Piece of Heart."
-      },
-      {
-        "id": 35,
-        "image": "assets/hearts/tp-heartpieces/heart-35.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Temple of Time",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Temple_of_Time_(Dungeon)",
-        "conditions": [
-          "Dominion Rod"
-        ],
-        "conditionText": "Acquire the Dominion Rod",
-        "world": null,
-        "category": null,
-        "description": "In the room with several Lizalfos, Dynalfos and walls that move back and forth, there's a chest in the corner, but you're unable to get to it due to the electric barrier. Use either the giant statue with the Dominion Rod or one of the nearby little statues to step on the switch on the other side of the barrier. This will temporarily deactivate it, allowing you to go back there and open the chest."
-      },
-      {
-        "id": 36,
-        "image": "assets/hearts/tp-heartpieces/heart-36.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Temple of Time",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Temple_of_Time_(Dungeon)",
-        "conditions": [
-          "Dominion Rod"
-        ],
-        "conditionText": "Acquire the Dominion Rod",
-        "world": null,
-        "category": null,
-        "description": "In the room with the spinning mechanism to raise and lower the platform, go to the bottom and collect the small statue, then take it to the mid-level and collect that small statue as well. Take them both to the south and place them on the Floor Switches (or use the giant statue when on your way back to the entrance). This allows you to access the far southern room. Defeat the enemies in here, then use the Dominion Rod to move the little statue on the upper platform to the far south. Walk it down the ledge and onto the floor switch. Pick up one of the other nearby little statues and do the same on the opposite side. When both switches are pressed down, this makes a large chest appear in the east alcove."
-      },
-      {
-        "id": 37,
-        "image": "assets/hearts/tp-heartpieces/heart-37.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Temple of Time (Entrance)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Temple_of_Time_(Dungeon)",
-        "conditions": [
-          "Dominion Rod"
-        ],
-        "conditionText": "Acquire the Dominion Rod",
-        "world": null,
-        "category": null,
-        "description": "In the entrance area of the Temple of Time, before entering the dungeon itself, there is an Owl Statue on either side of the exit. Use the Dominion Rod to move the one on the east side to reveal an alcove housing a large chest. Open it to get the Piece of Heart."
-      },
-      {
-        "id": 38,
-        "image": "assets/hearts/tp-heartpieces/heart-38.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Hidden Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Hidden_Village",
-        "conditions": [
-          "Restore Ilia's memory"
-        ],
-        "conditionText": "Restore Ilia's memory",
-        "world": null,
-        "category": null,
-        "description": "After returning Ilia's Charm to her, you can return to the Hidden Village and you'll find a ton of cats everywhere. If you talk to the cats as a wolf, they'll say you should find the \"cucco leader.\" Break through the glass of the large building on the east side to find the Cucco. He asks you to \"play with them\", meaning you speak to each one. You'll start from one end of the village and have to work your way to the other side. If you are successful, you'll be rewarded with a Piece of Heart that you have to go and pick up. Be sure to grab it before you leave or you'll have to do it all over again!"
-      },
-      {
-        "id": 39,
-        "image": "assets/hearts/tp-heartpieces/heart-39.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Bridge of Eldin",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Bridge_of_Eldin",
-        "conditions": [
-          "Dominion Rod"
-        ],
-        "conditionText": "Acquire the Dominion Rod",
-        "world": null,
-        "category": null,
-        "description": "On the north side of the Bridge of Eldin, you'll find an Owl Statue on an upper ledge (follow the mark on your map). Use the Dominion Rod to pull it down and walk it to the south side of the bridge. At the end, you'll see there's a lower area you can drop it down into. Do so, then place it in the middle of this area. Once you have it situated nicely, use it to jump across to a ladder, which takes you up on top of the wall next to the bridge. Defeat the Bulblin Archer up here and open the large chest to get a Piece of Heart."
-      },
-      {
-        "id": 40,
-        "image": "assets/hearts/tp-heartpieces/heart-40.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Ordon Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ordon_Woods",
-        "conditions": [
-          "Dominion Rod"
-        ],
-        "conditionText": "Acquire the Dominion Rod",
-        "world": null,
-        "category": null,
-        "description": "Once you have acquired the Dominion Rod, you have to go to Ordon Woods (the area just north of Ordon Village where Coro the Lantern Salesman can be found) to get a Sky Character (your map is marked with its location). Move the statue into the circular hole in the ground on the other side of the tree. A short cinematic will show a nearby rock and move across the shadow and up to some branches. Transform into a wolf, stand on the rock and face towards the statue to make Midna's icon appear. Use her to jump to an upper area that leads just above the Faron Woods with a hidden chest containing this heart piece."
-      },
-      {
-        "id": 41,
-        "image": "assets/hearts/tp-heartpieces/heart-41.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "City in the Sky",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/City_in_the_Sky",
-        "conditions": [
-          "Double Clawshots"
-        ],
-        "conditionText": "Acquire the Double Clawshots",
-        "world": null,
-        "category": null,
-        "description": "In the large cylinder-shaped room with the Big Baba at the bottom, there's a chest you can see on your map on the 2nd floor. Get to that level in that room, then work your way across the skinny platforms with the Baba Serpent. Once you get to the far west side, you'll see the chest is directly ahead on your map. Shoot the two Keese that are hanging from the ceiling of the alcove, then grab onto the wall on your left. Hold the analog stick to the side to make Link steadily work his way across. At the end, drop to find your prize."
-      },
-      {
-        "id": 42,
-        "image": "assets/hearts/tp-heartpieces/heart-42.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "City in the Sky",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/City_in_the_Sky",
-        "conditions": [
-          "Double Clawshots"
-        ],
-        "conditionText": "Acquire the Double Clawshots",
-        "world": null,
-        "category": null,
-        "description": "In the southern portion of the dungeon on the 3rd floor, there's an outdoors area where a ton of Peahats form a \"V\" shape. Using the Double Clawshots, go along them and follow them to the south. It'll take you to an otherwise unreachable platform with a large chest."
-      },
-      {
-        "id": 43,
-        "image": "assets/hearts/tp-heartpieces/heart-43.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Kakariko Gorge",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Gorge",
-        "conditions": [
-          "Double Clawshots"
-        ],
-        "conditionText": "Acquire the Double Clawshots",
-        "world": null,
-        "category": null,
-        "description": "On the far west side of Kakariko Gorge there's a large rock formation that is out in the abyss. Against the side is a target. Once you have the Double Clawshots, you'll be able to grapple back and forth to get to some lower vines. Grab on and climb around the other side to find a platform with a large chest containing a Piece of Heart."
-      },
-      {
-        "id": 44,
-        "image": "assets/hearts/tp-heartpieces/heart-44.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Palace of Twilight",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Palace_of_Twilight",
-        "conditions": [
-          "a Sol (or Light-Infused Master Sword)"
-        ],
-        "conditionText": "Acquire a Sol (or Light-Infused Master Sword)",
-        "world": null,
-        "category": null,
-        "description": "In the east wing of the dungeon there's four \"waterfalls\" of black fog. In one of them (which you can see on your map) is an alcove with a chest. Place the Sol near the \"fogfall\" to make it temporarily disappear. Clawshot the target against the wall to get to an upper area with the large chest. Alternatively, you can return here when you have infused the Master Sword with Light."
-      },
-      {
-        "id": 45,
-        "image": "assets/hearts/tp-heartpieces/heart-45.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Palace of Twilight",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Palace_of_Twilight",
-        "conditions": [
-          "a Sol (or Light-Infused Master Sword)"
-        ],
-        "conditionText": "Acquire a Sol (or Light-Infused Master Sword)",
-        "world": null,
-        "category": null,
-        "description": "In the first room of the west wing of the dungeon there's a dark orb to the far north on the lower level. By exposing it to the light of the Sol, it will activate two platforms, each one taking you to the alcove on that side of the room. The eastern platform takes you to the alcove with a large chest containing the final Piece of Heart. Alternatively, you can return to this room when you have infused the Master Sword with Light."
-      }
-    ]
-  },
-  {
     "id": "oot-heartpieces",
     "title": "Ocarina of Time",
     "titleLogo": "assets/titles/oot.webp",
@@ -5870,6 +5166,1388 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": null,
         "description": "This Piece of Heart can be found within a sunken treasure obtained from Treasure Chart #46. Find it near the Two-Eye Reef and salvage it to get the final piece. NOTE: If playing on the GameCube version, you can find this Heart Piece after completing all fifty levels of the Savage Labyrinth on Outset Island."
+      }
+    ]
+  },
+  {
+    "id": "tmc-heartpieces",
+    "title": "The Minish Cap",
+    "titleLogo": "assets/titles/tmc.webp",
+    "navIcon": "assets/icons/tmc.png",
+    "collectionIcon": "assets/icons/heartpiece.png",
+    "piecesPerContainer": 4,
+    "heartRow": true,
+    "gameId": "tmc",
+    "gameTitle": "The Minish Cap",
+    "labels": {
+      "item": "heart piece",
+      "itemPlural": "heart pieces",
+      "collection": "Heart Pieces"
+    },
+    "heartPieces": [
+      {
+        "id": 1,
+        "image": "assets/hearts/tmc-heartpieces/heart-01.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Minish Woods",
+        "locationUrl": "/wiki/Minish_Woods",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "Once you save Ezlo from the two Octoroks, head down. Ezlo will teach you how to shrink down in size by the tree stump. Before doing so, head left, up, and left again. The Piece of Heart is sitting there for you just south of Deepwood Shrine."
+      },
+      {
+        "id": 2,
+        "image": "assets/hearts/tmc-heartpieces/heart-02.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Minish Village",
+        "locationUrl": "/wiki/Minish_Village",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "Once you enter Minish Village head all the way to the northeast corner of the village, where you'll find a blue-roofed house. Take the wooden path that's on the top-right of this screen and it will lead you to a Piece of Heart."
+      },
+      {
+        "id": 3,
+        "image": "assets/hearts/tmc-heartpieces/heart-03.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Deepwood Shrine",
+        "locationUrl": "/wiki/Deepwood_Shrine",
+        "conditions": [
+          "Gust Jar"
+        ],
+        "conditionText": "Acquire the Gust Jar",
+        "world": null,
+        "category": null,
+        "description": "In the first dungeon, Deepwood Shrine, once you beat the Madderpillar mini-boss, a Treasure Chest will appear, containing the Gust Jar. Use it at the bottom-right doorway to pull off the web and reveal a passage. Head through it and grab the Piece of Heart that's waiting for you."
+      },
+      {
+        "id": 4,
+        "image": "assets/hearts/tmc-heartpieces/heart-04.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Deepwood Shrine",
+        "locationUrl": "/wiki/Deepwood_Shrine",
+        "conditions": [
+          "Gust Jar"
+        ],
+        "conditionText": "Acquire the Gust Jar",
+        "world": null,
+        "category": null,
+        "description": "Also within the first dungeon, in the room just north of the large barrel room, you will find piles of dust on the floor. Use your Gust Jar to reveal two switches near the entrance at the south. Stepping on them will create the blue portal. Later in the dungeon, once you get the Big Key and reveal the red portal, go through it and head through the blue portal next to it. You will be taken to the ledge you saw earlier, where the Piece of Heart can be found."
+      },
+      {
+        "id": 5,
+        "image": "assets/hearts/tmc-heartpieces/heart-05.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "South Hyrule Field",
+        "locationUrl": "/wiki/South_Hyrule_Field",
+        "conditions": [
+          "Kinstone Bag"
+        ],
+        "conditionText": "Acquire the Kinstone Bag",
+        "world": null,
+        "category": null,
+        "description": "After completing Deepwood Shrine, head back to Hyrule Town. Once you get to the other side of the bridge, you will meet the Hurdy-Gurdy Man, who gives you a Kinstone Bag and your first Kinstone. Fuse with him to remove thorns in front of a tree in South Hyrule Field. Head to the tree and head inside to grab the Piece of Heart."
+      },
+      {
+        "id": 6,
+        "image": "assets/hearts/tmc-heartpieces/heart-06.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Mt. Crenel",
+        "locationUrl": "/wiki/Mt._Crenel",
+        "conditions": [
+          "Bombs"
+        ],
+        "conditionText": "Acquire Bombs",
+        "world": null,
+        "category": null,
+        "description": "After you fly over the gap between the two whirlwinds at the west side of Mt. Crenel's Base, head all the way west and then all the way north to reach a dead end. Place a bomb against the wall straight ahead. Head inside and you will find two chests along with a Piece of Heart. Use bombs on the cracked blocks that are in the way and grab your prize."
+      },
+      {
+        "id": 7,
+        "image": "assets/hearts/tmc-heartpieces/heart-07.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Mt. Crenel",
+        "locationUrl": "/wiki/Mt._Crenel",
+        "conditions": [
+          "Bombs"
+        ],
+        "conditionText": "Acquire Bombs",
+        "world": null,
+        "category": null,
+        "description": "Once you use the Mt. Crenel Mineral Water to grow the vine that allows you access to the main part of Mt. Crenel, head up the steps to the left. Just east of the Crenel Wall and of the sign, place a Bomb between the rocks to reveal a cave. Head inside the cave and collect some fairies here as well as another Piece of Heart."
+      },
+      {
+        "id": 8,
+        "image": "assets/hearts/tmc-heartpieces/heart-08.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Cave of Flames",
+        "locationUrl": "/wiki/Cave_of_Flames",
+        "conditions": [
+          "Bombs"
+        ],
+        "conditionText": "Acquire Bombs",
+        "world": null,
+        "category": null,
+        "description": "You will pass this Piece of Heart, but you cannot get it since you are Minish Link at the time. Later on in the Cave of Flames you will get to a room where there is an upside down cart. You cannot ride in it yet so walk across the tracks. Use a Bomb on the wall at the south, hidden behind three pots, and you will be in the room with the Piece of Heart."
+      },
+      {
+        "id": 9,
+        "image": "assets/hearts/tmc-heartpieces/heart-09.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Veil Falls",
+        "locationUrl": "/wiki/Veil_Falls",
+        "conditions": [
+          "Cane of Pacci"
+        ],
+        "conditionText": "Acquire the Cane of Pacci",
+        "world": null,
+        "category": null,
+        "description": "Head to the far northwest of Lon Lon Ranch and use the Cane of Pacci on the hole in the ground. Jump up from the hole and head up to Veil Falls. Head up, then down the steps, and right to get to the Piece of Heart that's waiting for you."
+      },
+      {
+        "id": 10,
+        "image": "assets/hearts/tmc-heartpieces/heart-10.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Mt. Crenel",
+        "locationUrl": "/wiki/Mt._Crenel",
+        "conditions": [
+          "Grip Ring",
+          "White Sword (Two Elements)"
+        ],
+        "conditionText": "Acquire the Grip Ring, White Sword (Two Elements)",
+        "world": null,
+        "category": null,
+        "description": "Head back to Mt. Crenel and use the Grip Ring to quickly scale the mountain on the east side. Head up the right-hand path four times until you will reach a ledge with a doorway to a cave. Inside, you will see cloning tiles on the ground, so clone yourself and step on the switches to open the door. Grab the Piece of Heart that's waiting for you on the left."
+      },
+      {
+        "id": 11,
+        "image": "assets/hearts/tmc-heartpieces/heart-11.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "North Hyrule Field",
+        "locationUrl": "/wiki/North_Hyrule_Field",
+        "conditions": [
+          "Bombs"
+        ],
+        "conditionText": "Acquire Bombs",
+        "world": null,
+        "category": null,
+        "description": "Head to the northwest part of North Hyrule Field. Use a bomb on the cracked block that's in the way, head down the ladder there and then down the steps in the cave. Three Keese are guarding your prize. Defeat them and grab the Piece of Heart."
+      },
+      {
+        "id": 12,
+        "image": "assets/hearts/tmc-heartpieces/heart-12.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Hyrule Town",
+        "locationUrl": "/wiki/Hyrule_Town",
+        "conditions": [
+          "Cane of Pacci"
+        ],
+        "conditionText": "Acquire the Cane of Pacci",
+        "world": null,
+        "category": null,
+        "description": "In the southeast part of town, head into the house just right of the shop. There is a dog in here. Use the Cane of Pacci to flip the vase on the right and shrink down, then exit through the bottom left. Make your way upwards and to the northwest of the well there is a small vine. Climb it and make your way around to the back of the Happy Hearth Inn. Head through the opening made by the small flowers. Resize and grab the Piece of Heart."
+      },
+      {
+        "id": 13,
+        "image": "assets/hearts/tmc-heartpieces/heart-13.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Minish Woods",
+        "locationUrl": "/wiki/Minish_Woods",
+        "conditions": [
+          "Cane of Pacci"
+        ],
+        "conditionText": "Acquire the Cane of Pacci",
+        "world": null,
+        "category": null,
+        "description": "Once you have visited Castor Wilds for the first time, you can get to the Witch's Hut. From the Witch's Hut, head all the way to the southwest of the area. The Piece of Heart is waiting for you there. You can also get to it by swimming up from the southern section of Minish Woods. You will need the Flippers for this method, however."
+      },
+      {
+        "id": 14,
+        "image": "assets/hearts/tmc-heartpieces/heart-14.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Mt. Crenel",
+        "locationUrl": "/wiki/Mt._Crenel",
+        "conditions": [
+          "Kinstone Bag"
+        ],
+        "conditionText": "Acquire the Kinstone Bag",
+        "world": null,
+        "category": null,
+        "description": "Fuse Kinstones with Melari in Melari's Mines. The fusion will create a beanstalk at the very northwest of Mt. Crenel. Head there and climb up the beanstalk for eight red Rupees and a Piece of Heart."
+      },
+      {
+        "id": 15,
+        "image": "assets/hearts/tmc-heartpieces/heart-15.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Castor Wilds",
+        "locationUrl": "/wiki/Castor_Wilds",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Acquire the Pegasus Boots",
+        "world": null,
+        "category": null,
+        "description": "Use your Pegasus Boots to get to the land area at the far west of Castor Wilds. The area is just above the three statues. Push the gravestone there and head inside. This is the final swordsman you train with in the game, so remember this location. The Piece of Heart is at the bottom-left of the room."
+      },
+      {
+        "id": 16,
+        "image": "assets/hearts/tmc-heartpieces/heart-16.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Wind Ruins",
+        "locationUrl": "/wiki/Wind_Ruins",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "Just west of the entrance to Fortress of Winds, there is a tree stump. Shrink down to Minish size and head west. There is a small vine here, climb down it and then climb down another vine on the far left. There are three spots to climb down there, choose the middle one. There is a cave here, so head inside. Follow the winding path, defeating the flying enemies on your way. At the end of the path, there's a Piece of Heart waiting for you."
+      },
+      {
+        "id": 17,
+        "image": "assets/hearts/tmc-heartpieces/heart-17.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Fortress of Winds",
+        "locationUrl": "/wiki/Fortress_of_Winds",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "When you first enter the dungeon, head through the door at the far right. Climb to the top and shrink down to Minish size. Fall down the two holes to get back to the first floor. Head right through the small hole. Resize and grab the Piece of Heart there."
+      },
+      {
+        "id": 18,
+        "image": "assets/hearts/tmc-heartpieces/heart-18.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Mt. Crenel",
+        "locationUrl": "/wiki/Mt._Crenel",
+        "conditions": [
+          "Mole Mitts"
+        ],
+        "conditionText": "Acquire the Mole Mitts",
+        "world": null,
+        "category": null,
+        "description": "After climbing the Crenel Wall, head west and down the ladder at the top. Dig into the cave on the left. Dig your way along the left side and a Piece of Heart will be waiting for you at the end."
+      },
+      {
+        "id": 19,
+        "image": "assets/hearts/tmc-heartpieces/heart-19.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Hyrule Town",
+        "locationUrl": "/wiki/Hyrule_Town",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "After you complete the Fortress of Winds, head to Hyrule Town. In the center of town, the building with a purple ghost on top is now open. Talk to the man in there and pay 10 Rupees to play the simulation game. He will put you in a dream and you will be forced to defeat a plethora of enemies. After they are all defeated, a chest will appear containing a Piece of Heart."
+      },
+      {
+        "id": 20,
+        "image": "assets/hearts/tmc-heartpieces/heart-20.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Hyrule Castle Garden",
+        "locationUrl": "/wiki/Hyrule_Castle_Garden",
+        "conditions": [
+          "Kinstone Bag"
+        ],
+        "conditionText": "Acquire the Kinstone Bag",
+        "world": null,
+        "category": null,
+        "description": "Available after making a Kinstone fusion in Hyrule Town. There is no definite Kinstone fusion for this. You'll just have to fuse with everybody in Hyrule Town until the correct fusion is completed. The pond at the northeast part of the Hyrule Castle Garden will drain. Head down the steps and grab the Piece of Heart that's waiting for you just ahead."
+      },
+      {
+        "id": 21,
+        "image": "assets/hearts/tmc-heartpieces/heart-21.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Hyrule Castle Garden",
+        "locationUrl": "/wiki/Hyrule_Castle_Garden",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "Cut through the bushes at the southeast of Hyrule Castle Garden. There is a hidden ladder here. Climb down it and head up through the doorway. Here lies another Swordsman. Unless you have the Flame Lantern, you cannot train with him yet. However, you can still grab the Piece of Heart that is waiting for you in the southwest of the room."
+      },
+      {
+        "id": 22,
+        "image": "assets/hearts/tmc-heartpieces/heart-22.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Eastern Hills",
+        "locationUrl": "/wiki/Eastern_Hills",
+        "conditions": [
+          "Kinstone Bag"
+        ],
+        "conditionText": "Acquire the Kinstone Bag",
+        "world": null,
+        "category": null,
+        "description": "After completing the Fortress of Winds and obtaining the Ocarina of Wind, head to the far south-west of Eastern Hills. Shrink down as a Minish and go into the house. You will now be able to fuse with the Forest Minish in the house. Do so and it will create a beanstalk just north of your current location. Resize and head to the beanstalk. Climb it for the Piece of Heart, as well as some Mysterious Shells and Rupees."
+      },
+      {
+        "id": 23,
+        "image": "assets/hearts/tmc-heartpieces/heart-23.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Western Wood",
+        "locationUrl": "/wiki/Western_Wood",
+        "conditions": [
+          "Ocarina of Wind",
+          "Kinstone Bag"
+        ],
+        "conditionText": "Acquire the Ocarina of Wind, Kinstone Bag",
+        "world": null,
+        "category": null,
+        "description": "After obtaining the Ocarina of Wind, use it to fly over to the Wind Crest in Lake Hylia. Shrink down to Minish size and enter the house here. Fuse Kinstones with the Forest Minish here and a tree will open up in Western Wood. Head over to the tree in there and look inside to find a Piece of Heart."
+      },
+      {
+        "id": 24,
+        "image": "assets/hearts/tmc-heartpieces/heart-24.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Lon Lon Ranch",
+        "locationUrl": "/wiki/Lon_Lon_Ranch",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Acquire the Pegasus Boots",
+        "world": null,
+        "category": null,
+        "description": "At the northwest portion of the farm area in Lon Lon Ranch lies a tree. Use your Pegasus Boots to dash into it, which will remove the leaves of the tree and reveal the stump. Use it to shrink down in size and head straight to the right. Keep heading right until you reach a point where you can head up as Minish Link. In this zoomed in area, head all the way north and grab the Piece of Heart that is waiting for you."
+      },
+      {
+        "id": 25,
+        "image": "assets/hearts/tmc-heartpieces/heart-25.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Hyrule Town",
+        "locationUrl": "/wiki/Hyrule_Town",
+        "conditions": [
+          "Flippers",
+          "Roc's Cape (PAL version alone)"
+        ],
+        "conditionText": "Acquire the Flippers; acquire the Roc's Cape (PAL version alone)",
+        "world": null,
+        "category": null,
+        "description": "After you get the Flippers, head back to the fountain where you got the Power Bracelet. The fountain is just south of the two cats that are guarding their territory in northwest Hyrule Town. Once you enter the cave along the fountain in Hyrule Town, simply swim across the river and break the pots here to get to the Piece of Heart. In the PAL version, the riverbank is absent from the left side of the river, preventing you from simply swimming over and blocking access from this Heart Piece until you can use the Roc's Cape to jump the river outright."
+      },
+      {
+        "id": 26,
+        "image": "assets/hearts/tmc-heartpieces/heart-26.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Castor Wilds",
+        "locationUrl": "/wiki/Castor_Wilds",
+        "conditions": [
+          "Flippers",
+          "Kinstone Bag"
+        ],
+        "conditionText": "Acquire the Flippers, Kinstone Bag",
+        "world": null,
+        "category": null,
+        "description": "After getting the Flippers and fusing Kinstones with the Minish at the far west house in Minish Village, head to Castor Wilds. Shrink down in size at the northwestern stump. Take the new lilypad that was created with the Kinstone fusion at the bottom-left. Head down and to the right until there is a small passage that only Minish Link can go through. Make your way to the far southeast of Castor Wilds. Get in the water and swim to the far right and you will see a Minish Cave. Head inside and up a room using the passage to the right of the center. Move the blocks and defeat enemies to get to the Piece of Heart that's waiting for you."
+      },
+      {
+        "id": 27,
+        "image": "assets/hearts/tmc-heartpieces/heart-27.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Castor Wilds",
+        "locationUrl": "/wiki/Castor_Wilds",
+        "conditions": [
+          "Flippers"
+        ],
+        "conditionText": "Acquire the Flippers",
+        "world": null,
+        "category": null,
+        "description": "Head to the far northeast corner of Castor Wilds, past the Eyegore. From there, swim to the small island at the far corner. Head into the cave and you will see the Piece of Heart. They trick you a bit with the blocks here, as all of them move towards the heart. However, not all of them will move sideways, allowing you to pass to the piece. Push the top-right block in, as well as the third block from the top. Then push the block in between the two up to create an opening. Now, finally, grab the Piece of Heart."
+      },
+      {
+        "id": 28,
+        "image": "assets/hearts/tmc-heartpieces/heart-28.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "South Hyrule Field",
+        "locationUrl": "/wiki/South_Hyrule_Field",
+        "conditions": [
+          "Flippers",
+          "Pegasus Boots"
+        ],
+        "conditionText": "Acquire the Flippers, Pegasus Boots",
+        "world": null,
+        "category": null,
+        "description": "Head to the far southwest corner of South Hyrule Field. Dash into the tree here to reveal its stump. Shrink down to Minish size and jump in the river to the right. Swim up and right, and enter the Minish-sized hole in the corner. Enter the cave and swim up to get the Piece of Heart."
+      },
+      {
+        "id": 29,
+        "image": "assets/hearts/tmc-heartpieces/heart-29.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Hyrule Town",
+        "locationUrl": "/wiki/Hyrule_Town",
+        "conditions": [
+          "Flippers"
+        ],
+        "conditionText": "Acquire the Flippers",
+        "world": null,
+        "category": null,
+        "description": "You have to complete the Cucco game for this Heart Piece. Talk to Anju in the southeastern portion of town to play. The final round is the only one that you need the Flippers for. There is a Cucco across the river where the lumberjacks are. You can swim across here and grab it. You can grab the cucco and throw it over the river. Swim back over and then gather this cucco along with the other two to complete the game. Anju will then reward you with a Piece of Heart."
+      },
+      {
+        "id": 30,
+        "image": "assets/hearts/tmc-heartpieces/heart-30.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Minish Woods",
+        "locationUrl": "/wiki/Minish_Woods",
+        "conditions": [
+          "Flippers"
+        ],
+        "conditionText": "Acquire the Flippers",
+        "world": null,
+        "category": null,
+        "description": "Shrink down in size using the tree stump just west of Minish Village. Head up, across the water and left, across the bridge. Head up and you will see three Minish-sized tunnels. The middle and right one lead you to some Kinstone pieces. Head into the left one and head across the icy path. Be careful of flying enemies as well as enemies falling from the ceiling. Make your way around and grab the Piece of Heart at the end."
+      },
+      {
+        "id": 31,
+        "image": "assets/hearts/tmc-heartpieces/heart-31.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Lake Hylia",
+        "locationUrl": "/wiki/Lake_Hylia_(The_Minish_Cap)",
+        "conditions": [
+          "Flippers"
+        ],
+        "conditionText": "Acquire the Flippers",
+        "world": null,
+        "category": null,
+        "description": "The Piece of Heart is on a small ledge near in the south of Lake Hylia, just west of Hagen's Cabin. You can swim there and grab your prize."
+      },
+      {
+        "id": 32,
+        "image": "assets/hearts/tmc-heartpieces/heart-32.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Lake Hylia",
+        "locationUrl": "/wiki/Lake_Hylia_(The_Minish_Cap)",
+        "conditions": [
+          "Flippers"
+        ],
+        "conditionText": "Acquire the Flippers",
+        "world": null,
+        "category": null,
+        "description": "In a tree just south of the Temple of Droplets, there is another swordsman. In his training room, the Piece of Heart is waiting on the left, so grab it."
+      },
+      {
+        "id": 33,
+        "image": "assets/hearts/tmc-heartpieces/heart-33.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Lake Hylia",
+        "locationUrl": "/wiki/Lake_Hylia_(The_Minish_Cap)",
+        "conditions": [
+          "Flippers"
+        ],
+        "conditionText": "Acquire the Flippers",
+        "world": null,
+        "category": null,
+        "description": "At the north-west part of Lake Hylia, there is a house. Just left of it is a small area of water. Hop in the water and dive in the center of it to get the Piece of Heart."
+      },
+      {
+        "id": 34,
+        "image": "assets/hearts/tmc-heartpieces/heart-34.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Royal Valley",
+        "locationUrl": "/wiki/Royal_Valley",
+        "conditions": [
+          "White Sword (Three Elements)"
+        ],
+        "conditionText": "Acquire the White Sword (Three Elements)",
+        "world": null,
+        "category": null,
+        "description": "In the graveyard area of Royal Valley, the tombstone at the northwest corner can be pushed. Push it up and head into the grave. Split into three using the tiles on the right and push the big block to the left, so you can grab the Piece of Heart."
+      },
+      {
+        "id": 35,
+        "image": "assets/hearts/tmc-heartpieces/heart-35.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Veil Falls",
+        "locationUrl": "/wiki/Veil_Falls",
+        "conditions": [
+          "Flippers"
+        ],
+        "conditionText": "Acquire the Flippers",
+        "world": null,
+        "category": null,
+        "description": "Once you enter Veil Falls from North Hyrule Field, simply jump in the water and swim to the right a little bit. The Piece of Heart is waiting for you on the ledge here."
+      },
+      {
+        "id": 36,
+        "image": "assets/hearts/tmc-heartpieces/heart-36.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Palace of Winds",
+        "locationUrl": "/wiki/Palace_of_Winds_(The_Minish_Cap)",
+        "conditions": [
+          "Roc's Cape"
+        ],
+        "conditionText": "Acquire Roc's Cape",
+        "world": null,
+        "category": null,
+        "description": "In the main room of the Palace of Winds, go to the northwest corner of the 4th floor. Push the blocks to the right and they will fall to the floor below. Use Roc's Cape and jump over the gap here. Head up a screen and up the long hallway. Head up once again and you will be back outside and right next to the Piece of Heart."
+      },
+      {
+        "id": 37,
+        "image": "assets/hearts/tmc-heartpieces/heart-37.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Hyrule Town",
+        "locationUrl": "/wiki/Hyrule_Town",
+        "conditions": [
+          "Roc's Cape"
+        ],
+        "conditionText": "Acquire Roc's Cape",
+        "world": null,
+        "category": null,
+        "description": "Use Roc's Cape to jump into the town bell near the center of town. A Piece of Heart will fall out, so grab it."
+      },
+      {
+        "id": 38,
+        "image": "assets/hearts/tmc-heartpieces/heart-38.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Lake Hylia",
+        "locationUrl": "/wiki/Lake_Hylia_(The_Minish_Cap)",
+        "conditions": [
+          "Roc's Cape"
+        ],
+        "conditionText": "Acquire Roc's Cape",
+        "world": null,
+        "category": null,
+        "description": "The Piece of Heart is on a platform in the water northeast of the Temple of Droplets, or east of David Jr. (one of the Tingle Siblings). Jump from island to island and grab the Piece of Heart."
+      },
+      {
+        "id": 39,
+        "image": "assets/hearts/tmc-heartpieces/heart-39.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Lake Hylia",
+        "locationUrl": "/wiki/Lake_Hylia_(The_Minish_Cap)",
+        "conditions": [
+          "Roc's Cape",
+          "Mole Mitts",
+          "Kinstone Bag"
+        ],
+        "conditionText": "Acquire Roc's Cape, Mole Mitts, Kinstone Bag",
+        "world": null,
+        "category": null,
+        "description": "First you must fuse Kinstones the with Minish in the lone hole at the far east of Lake Hylia. This will cause a beanstalk to grow from the ground in an area you can't get to yet. Jump across the islands in Lake Hylia to get to the northernmost island where there is a cave that can be dug into using the Mole Mitts. Dig into the cave and take the right-hand path. Dig your way to the ladder at the top-right. Once outside, head down the other ladder. Continue your way left to find another ladder. Head up the ladder and up the beanstalk. The Piece of Heart is here, along with two chests containing Rupees and Mysterious Shells."
+      },
+      {
+        "id": 40,
+        "image": "assets/hearts/tmc-heartpieces/heart-40.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Lon Lon Ranch",
+        "locationUrl": "/wiki/Lon_Lon_Ranch",
+        "conditions": [
+          "Roc's Cape",
+          "Mole Mitts"
+        ],
+        "conditionText": "Acquire Roc's Cape, Mole Mitts",
+        "world": null,
+        "category": null,
+        "description": "Once again, head into the cave at the top of Lake Hylia by jumping from island to island using Roc's Cape. Once you enter, head left. You can go down or left at the next fork, but you need to head left once again. Continue along the path, digging your way through until you can head down again. Go down and exit the cave. You will be back at Lon Lon Ranch. The Piece of Heart is waiting for you just to your left."
+      },
+      {
+        "id": 41,
+        "image": "assets/hearts/tmc-heartpieces/heart-41.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Veil Falls",
+        "locationUrl": "/wiki/Veil_Falls",
+        "conditions": [
+          "Flippers",
+          "Kinstone Bag"
+        ],
+        "conditionText": "Acquire the Flippers, Kinstone Bag.",
+        "world": null,
+        "category": null,
+        "description": "Fusing with Gale in the Cloud Tops will create a hole in the waterfall at the top of Veil Falls. Jump into the water and swim into the waterfall. The Piece of Heart is waiting for you just ahead."
+      },
+      {
+        "id": 42,
+        "image": "assets/hearts/tmc-heartpieces/heart-42.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Veil Falls",
+        "locationUrl": "/wiki/Veil_Falls",
+        "conditions": [
+          "Roc's Cape",
+          "Flippers",
+          "Mole Mitts",
+          "Kinstone Bag"
+        ],
+        "conditionText": "Acquire Roc's Cape, Flippers, Mole Mitts, Kinstone Bag",
+        "world": null,
+        "category": null,
+        "description": "Fuse Kinstones with the Minish at the northeast corner of Minish Village. You will have to fuse with him twice to get the correct fusion effect. You have to swim across the water to get to his house. The fusion will open up a platform in Veil Falls, allowing you to dig into a cave. Head there and use your Mole Mitts to dig upwards. The Piece of Heart is directly ahead, so keep digging forwards until you reach it."
+      },
+      {
+        "id": 43,
+        "image": "assets/hearts/tmc-heartpieces/heart-43.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Veil Falls",
+        "locationUrl": "/wiki/Veil_Falls",
+        "conditions": [
+          "Four Sword"
+        ],
+        "conditionText": "Acquire the Four Sword",
+        "world": null,
+        "category": null,
+        "description": "At the northeast corner of Hyrule Town, head into the school and shrink down to Minish size. Exit through the hole at the bottom-right. Walk to the area at the top-right corner and it will zoom in to Minish size. Head all the way up, split into four, and push the boulder up. Grab the Piece of Heart here, as well as the four chests containing Kinstone pieces."
+      },
+      {
+        "id": 44,
+        "image": "assets/hearts/tmc-heartpieces/heart-44.png",
+        "imageWidth": 240,
+        "imageHeight": 160,
+        "location": "Veil Falls",
+        "locationUrl": "/wiki/Veil_Falls",
+        "conditions": [
+          "enough Mysterious Shells to obtain 130 Figurines"
+        ],
+        "conditionText": "Acquire enough Mysterious Shells to obtain 130 Figurines",
+        "world": null,
+        "category": null,
+        "description": "In the bottom-left of Hyrule Town, there is a the tree where you can turn in your Mysterious Shells. You trade them in for Figurines. If you collect the first 130 figurines, a man will show up left of Mama's Cafe, and north of the Swiftblade School. Talk to him and he will get excited about your complete figurine collection. He will then open up his house just above, so go inside. The Piece of Heart is at the bottom of the room, while three chests holding 100 Rupees each are at the top. You also have access to the music box which contains all the music from the game."
+      }
+    ]
+  },
+  {
+    "id": "tp-heartpieces",
+    "title": "Twilight Princess",
+    "titleLogo": "assets/titles/tp.webp",
+    "navIcon": "assets/icons/tp.png",
+    "collectionIcon": "assets/icons/heartpiece.png",
+    "piecesPerContainer": 5,
+    "heartRow": true,
+    "gameId": "tp",
+    "gameTitle": "Twilight Princess",
+    "labels": {
+      "item": "heart piece",
+      "itemPlural": "heart pieces",
+      "collection": "Heart Pieces"
+    },
+    "heartPieces": [
+      {
+        "id": 1,
+        "image": "assets/hearts/tp-heartpieces/heart-01.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Faron Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Faron_Woods_(Twilight_Princess)",
+        "conditions": [
+          "Lantern"
+        ],
+        "conditionText": "Acquire the Lantern",
+        "world": null,
+        "category": null,
+        "description": "In the deeper part of Faron Woods, you'll find a cave to the northeast where you initially find a Small Key. If you fail to get it your first time through, you'll have to use the Lantern to get through the fog and make your way to the cave. Inside, light the two torches to make a large chest appear on the platform containing your first heart piece."
+      },
+      {
+        "id": 2,
+        "image": "assets/hearts/tp-heartpieces/heart-02.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Forest Temple",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Forest_Temple_(Twilight_Princess)",
+        "conditions": [
+          "Bombs (Optional)"
+        ],
+        "conditionText": "Acquire Bombs (Optional)",
+        "world": null,
+        "category": null,
+        "description": "In the room with the Bomblings and Deku Likes, one of the Deku Likes is blocking an alcove with a large chest. To defeat it, you can climb up to the platform above it, hit the nearby Bombling and drop it over the edge so it swallows it. Alternatively, you can return later when you have Bombs. NOTE: If you complete the Forest Temple without getting this piece, you'll need the Clawshot to return to this room."
+      },
+      {
+        "id": 3,
+        "image": "assets/hearts/tp-heartpieces/heart-03.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Forest Temple",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Forest_Temple_(Twilight_Princess)",
+        "conditions": [
+          "Gale Boomerang"
+        ],
+        "conditionText": "Acquire the Gale Boomerang",
+        "world": null,
+        "category": null,
+        "description": "In the room with the Tile Worms, blow out all the torches using the Gale Boomerang to reveal a hidden alcove with a large chest, open it to obtain the third heart piece. NOTE: If you complete the Forest Temple without getting this piece, you'll need the Clawshot to return to this room."
+      },
+      {
+        "id": 4,
+        "image": "assets/hearts/tp-heartpieces/heart-04.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Hyrule Field (North of Faron Woods)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Field_(Twilight_Princess)",
+        "conditions": [
+          "Gale Boomerang"
+        ],
+        "conditionText": "Acquire the Gale Boomerang",
+        "world": null,
+        "category": null,
+        "description": "In the portion of Hyrule Field just north of Faron Woods, go straight forward (from Faron Province) and you'll come to a rise with two Bulblin Warriors. After defeating them, look at the tree to the north (before the bridge) and you'll find a Piece of Heart in its branches. Use the Gale Boomerang to bring it over."
+      },
+      {
+        "id": 5,
+        "image": "assets/hearts/tp-heartpieces/heart-05.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Kakariko Gorge",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Gorge",
+        "conditions": [
+          "Gale Boomerang"
+        ],
+        "conditionText": "Acquire the Gale Boomerang",
+        "world": null,
+        "category": null,
+        "description": "In the portion of Hyrule Field just south of Kakariko Village, there are two large rock formations in the distance towards the center of Hyrule. There's a Piece of Heart atop the larger one, so use the Gale Boomerang to bring it over."
+      },
+      {
+        "id": 6,
+        "image": "assets/hearts/tp-heartpieces/heart-06.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Ordon Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ordon_Village",
+        "conditions": [
+          "Regain possession of Epona"
+        ],
+        "conditionText": "Regain possession of Epona",
+        "world": null,
+        "category": null,
+        "description": "After restoring light to the Eldin Province and recovering Epona, you can return to Ordon Village and help Fado herd the goats during the day. If you can manage to herd all 20 goats in under three minutes, he'll gift you with this Piece of Heart."
+      },
+      {
+        "id": 7,
+        "image": "assets/hearts/tp-heartpieces/heart-07.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Goron Mines",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Goron_Mines",
+        "conditions": [
+          "Iron Boots"
+        ],
+        "conditionText": "Acquire the Iron Boots",
+        "world": null,
+        "category": null,
+        "description": "In the room where you walk around on the ceiling due to the large magnetic field, you can walk to the far northeast corner and find a hidden platform with a large chest containing the Piece of Heart."
+      },
+      {
+        "id": 8,
+        "image": "assets/hearts/tp-heartpieces/heart-08.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Goron Mines",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Goron_Mines",
+        "conditions": [
+          "Iron Boots"
+        ],
+        "conditionText": "Acquire the Iron Boots",
+        "world": null,
+        "category": null,
+        "description": "In the room just north of the large central chamber, the room is divided into two areas. On the north side of the room there are two Beamos in the center, while along the west wall there is a magnetic field. Walk up it using the Iron Boots and turn south to find a platform with a large chest containing the heart piece."
+      },
+      {
+        "id": 9,
+        "image": "assets/hearts/tp-heartpieces/heart-09.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Kakariko Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(Twilight_Princess)",
+        "conditions": [
+          "Hero's Bow"
+        ],
+        "conditionText": "Acquire the Hero's Bow",
+        "world": null,
+        "category": null,
+        "description": "After completing the Goron Mines, Talo can be found atop the highest building in the village. To get up there, speak with the Goron at the building's base and climb up the ladder. Speak with Talo, who will ask you to teach him how to use the bow. You'll appear down near the Sanctuary along with Malo. After shooting two relatively easy targets, Talo will yell at you to shoot a pole at the corner of the high building. Just aim carefully at the corner of the building itself, pull the bowstring all the way back, raise your cross arrow a bit and release. Malo will gift you with a Piece of Heart if you can hit it."
+      },
+      {
+        "id": 10,
+        "image": "assets/hearts/tp-heartpieces/heart-10.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Kakariko Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(Twilight_Princess)",
+        "conditions": [
+          "Hero's Bow",
+          "Bombs",
+          "Gale Boomerang"
+        ],
+        "conditionText": "Acquire the Hero's Bow, Bombs, Gale Boomerang",
+        "world": null,
+        "category": null,
+        "description": "There are some boulders just above the Eldin Spring. Once you buy Bombs from Barnes Bombs, you can combine them with the Hero's Bow to create Bomb Arrows. Blast the boulders to reveal a Piece of Heart. Use the Gale Boomerang to bring it down."
+      },
+      {
+        "id": 11,
+        "image": "assets/hearts/tp-heartpieces/heart-11.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Kakariko Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(Twilight_Princess)",
+        "conditions": [
+          "Bombs",
+          "Iron Boots"
+        ],
+        "conditionText": "Acquire Bombs, Iron Boots",
+        "world": null,
+        "category": null,
+        "description": "Blow up the boulder near the Eldin Spring and follow the path to drop down into the spring itself. Put on the Iron Boots to sink down where you can find a large chest containing the heart piece."
+      },
+      {
+        "id": 12,
+        "image": "assets/hearts/tp-heartpieces/heart-12.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Death Mountain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Death_Mountain",
+        "conditions": [
+          "Complete the Goron Mines"
+        ],
+        "conditionText": "Complete the Goron Mines",
+        "world": null,
+        "category": null,
+        "description": "Once you have completed the Goron Mines, there will be Gorons along the trail leading up to Death Mountain. These friendly dudes will allow you to get on their back and shoot you up the ledges. From Kakariko Village, speak with the second Goron you come to, get on his back and face off to the left instead. Hold forward on the analog stick and you'll be able to grab onto the ledge and pull yourself up. Follow this higher path to the north and you'll find an alcove off to the left. Enter and drop down to find a large chest containing a Piece of Heart."
+      },
+      {
+        "id": 13,
+        "image": "assets/hearts/tp-heartpieces/heart-13.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Kakariko Gorge Cavern",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Gorge_Cavern",
+        "conditions": [
+          "Bombs",
+          "Lantern"
+        ],
+        "conditionText": "Acquire Bombs, Lantern",
+        "world": null,
+        "category": null,
+        "description": "In the southern area of Kakariko Gorge is a boulder blocking a cave. Blow it up, enter, and use your Lantern to navigate through this enemy-filled area. At the forks, go: right, right, left, right to find a dead end with a Skulltula. Defeat it, then light the torches to make a large chest appear containing a Piece of Heart."
+      },
+      {
+        "id": 14,
+        "image": "assets/hearts/tp-heartpieces/heart-14.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Hyrule Field (North of Kakariko Village)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Field_(Twilight_Princess)",
+        "conditions": [
+          "Hero's Bow",
+          "Bombs"
+        ],
+        "conditionText": "Acquire the Hero's Bow, Bombs",
+        "world": null,
+        "category": null,
+        "description": "When you exit Kakariko Village to the north, you'll arrive in a large portion of Hyrule Field to the east of Castle Town. You'll find some boulders in this rocky area. Blow them up with Bombs and follow the path to some vines and more boulders. Use Bomb Arrows to blow up the boulders on the ledge, then jump across the gap to grab the vines. Pull yourself up and continue on to find a large chest on a ledge containing the heart piece."
+      },
+      {
+        "id": 15,
+        "image": "assets/hearts/tp-heartpieces/heart-15.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Castle Town",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Castle_Town",
+        "conditions": [
+          "Enough Rupees to donate to Charlo (1,000)"
+        ],
+        "conditionText": "Enough Rupees to donate to Charlo (1,000)",
+        "world": null,
+        "category": null,
+        "description": "In Castle Town, there's an old man by the name of Charlo hanging out near the west exit just north of Purlo's tent. When you speak with him, he'll ask you to donate. By giving him 1,000 Rupees, you'll be rewarded with a Piece of Heart. If you are short of Rupees, you can exchange any Golden Bugs you may have with Agitha in Castle Town."
+      },
+      {
+        "id": 16,
+        "image": "assets/hearts/tp-heartpieces/heart-16.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Hena's Fishing Hole",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Hena%27s_Fishing_Hole",
+        "conditions": [
+          "Enough Rupees to go fishing (20)"
+        ],
+        "conditionText": "Enough Rupees to go fishing (20)",
+        "world": null,
+        "category": null,
+        "description": "When in Hena's Fishing Hole, look towards the central pillars to see a Piece of Heart atop the rock formation. When in the boat, you can use the Fishing Rod to bring it over to you. Alternatively, you could use the Gale Boomerang and lock on from the shore."
+      },
+      {
+        "id": 17,
+        "image": "assets/hearts/tp-heartpieces/heart-17.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Isle of Riches",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Isle_of_Riches",
+        "conditions": [
+          "Enough Rupees to play Falbi's Flight-by-Fowl (20)"
+        ],
+        "conditionText": "Enough Rupees to play Falbi's Flight-by-Fowl (20)",
+        "world": null,
+        "category": null,
+        "description": "In Lake Hylia, speak with Fyer to get shot up to the top of Lake Hylia (Hyrule Field). From here, you can play Falbi's Flight-by-Fowl to glide with a Cucco to the Isle of Riches. Use the analog stick to move around and slow down. The second to top tier (the highest and smallest one that isn't spinning) has a large chest that contains a Piece of Heart."
+      },
+      {
+        "id": 18,
+        "image": "assets/hearts/tp-heartpieces/heart-18.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Lake Hylia Cavern",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_Cavern",
+        "conditions": [
+          "Bombs",
+          "Lantern"
+        ],
+        "conditionText": "Acquire Bombs, Lantern",
+        "world": null,
+        "category": null,
+        "description": "In the southern portion of Lake Hylia is a ladder. Climb up it and blow up the boulder to the south to reveal a cavern. Inside, you'll need your Lantern to see through the darkness, as well as bombs to clear boulders in the way. At the end of the lengthy cavern, you'll finally come to a large chest containing a Piece of Heart."
+      },
+      {
+        "id": 19,
+        "image": "assets/hearts/tp-heartpieces/heart-19.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Lakebed Temple",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Lakebed_Temple",
+        "conditions": [
+          "Clawshot"
+        ],
+        "conditionText": "Acquire the Clawshot",
+        "world": null,
+        "category": null,
+        "description": "Once you have restored the water flow from both the east and west sides, you can turn the stairs so that water flows into the lower east section. Return to the room with the rotating platforms and stalactites you had to shoot down for a small key earlier. By filling this area with water, it raises a bridge that was an obstacle earlier and allows us to access a new area. Once you get there, stand on the switch to open the gate up ahead, then use the Clawshot on target to get on the other side before the gate closes. Open the large chest for a Piece of Heart."
+      },
+      {
+        "id": 20,
+        "image": "assets/hearts/tp-heartpieces/heart-20.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Lakebed Temple",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Lakebed_Temple",
+        "conditions": [
+          "Clawshot"
+        ],
+        "conditionText": "Acquire the Clawshot",
+        "world": null,
+        "category": null,
+        "description": "In the middle of the ceiling of the large central chamber (with the spinning staircase) is a giant chandelier. You can get up there by using the various targets in all of the compass directions. On top, you will find a large chest with the heart piece."
+      },
+      {
+        "id": 21,
+        "image": "assets/hearts/tp-heartpieces/heart-21.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Sacred Grove",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Sacred_Grove",
+        "conditions": [
+          "Master Sword",
+          "Shadow Crystal",
+          "Bombs"
+        ],
+        "conditionText": "Acquire the Master Sword, Shadow Crystal, Bombs",
+        "world": null,
+        "category": null,
+        "description": "Once you have acquired the Master Sword and Shadow Crystal, you can enter the small area to the side where we fought Skull Kid the first time. There is a large boulder here that you can blow up with Bombs to reveal a sparkly spot you can see in wolf form. Dig down into it to find a cavern filled with Baba Serpents. Defeat them all (use the Gale Boomerang on the ones hanging from the ceiling) to make a large chest appear containing the heart piece. NOTE: If you fail to get this the first time through, you can always get it later when you return to the Sacred Grove and unlock the Twilight Portal."
+      },
+      {
+        "id": 22,
+        "image": "assets/hearts/tp-heartpieces/heart-22.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "West Castle Town Bridge",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/West_Castle_Town_Bridge",
+        "conditions": [
+          "Progress in the Malo Mart side quest"
+        ],
+        "conditionText": "Progress in the Malo Mart side quest",
+        "world": null,
+        "category": null,
+        "description": "The Goron at the bridge leading from Castle Town to the portion of Hyrule Field just north of Kakariko Village will leave this behind as thanks for energizing him with Hot Spring Water. Check our Malo Mart guide for detailed instructions on how to get this Piece of Heart."
+      },
+      {
+        "id": 23,
+        "image": "assets/hearts/tp-heartpieces/heart-23.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Lanayru Spring",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Lanayru_Spring",
+        "conditions": [
+          "Clawshot",
+          "Lantern"
+        ],
+        "conditionText": "Acquire the Clawshot, Lantern",
+        "world": null,
+        "category": null,
+        "description": "After you've acquired the Clawshot, you can enter Lanayru Spring in Lake Hylia, and to either the left or right, you'll find some vines. Use the Clawshot to get across and follow it to a hidden room in the back (far south). Inside, light the two torches with your Lantern to make a large chest appear containing the heart piece."
+      },
+      {
+        "id": 24,
+        "image": "assets/hearts/tp-heartpieces/heart-24.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Lake Hylia",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_(The_Minish_Cap)",
+        "conditions": [
+          "Master Sword",
+          "Shadow Crystal"
+        ],
+        "conditionText": "Acquire the Master Sword, Shadow Crystal",
+        "world": null,
+        "category": null,
+        "description": "After you have restored light to the Lanayru Province and obtained the Master Sword and Shadow Crystal, you can return to Lake Hylia and meet up with a new character named Plumm. Simply approach any Hawk Grass while in wolf form to make him appear. He has a mini-game available for free in which you ride a Kargarok up Zora's River popping balloons. Get only oranges or only strawberries to get over 10,000 points, and he'll give you a Piece of Heart in reward."
+      },
+      {
+        "id": 25,
+        "image": "assets/hearts/tp-heartpieces/heart-25.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Bridge of Eldin Cavern",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Bridge_of_Eldin_Cavern",
+        "conditions": [
+          "Clawshot",
+          "Iron Boots"
+        ],
+        "conditionText": "Acquire the Clawshot, Iron Boots",
+        "world": null,
+        "category": null,
+        "description": "Just north of the Bridge of Eldin is an upper platform that you can reach with the Clawshot (by latching onto the target against the wall). Follow this path to the east to find a cavern. Inside, follow the very obvious path, jumping down and using the Iron Boots to get sucked into the magnetic fields. At the end of the cavern (at the very bottom), you will find a large chest with your prize."
+      },
+      {
+        "id": 26,
+        "image": "assets/hearts/tp-heartpieces/heart-26.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Bulblin Fortress",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Bulblin_Fortress",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "In the Gerudo Desert, just before entering the Arbiter's Grounds is the Bulblin Fortress. In the northeast corner some Bulblins are roasting a Bullbo over a fire. Slash the Bullbo with your sword until it explodes, revealing a Piece of Heart. Brutal!"
+      },
+      {
+        "id": 27,
+        "image": "assets/hearts/tp-heartpieces/heart-27.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Arbiter's Grounds",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Arbiter%27s_Grounds",
+        "conditions": [
+          "Clawshot"
+        ],
+        "conditionText": "Acquire the Clawshot",
+        "world": null,
+        "category": null,
+        "description": "In the large, central room where the blue flames are stolen by the Poes, there's a chest on either side of the stairs. The chest on the right side contains a Piece of Heart. When getting it, it's recommended to Clawshot over and roll back along the platforms (otherwise, you will be unable to get back without drowning in quicksand)."
+      },
+      {
+        "id": 28,
+        "image": "assets/hearts/tp-heartpieces/heart-28.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Arbiter's Grounds",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Arbiter%27s_Grounds",
+        "conditions": [
+          "Spinner"
+        ],
+        "conditionText": "Acquire the Spinner",
+        "world": null,
+        "category": null,
+        "description": "In the room with a lot of Spinner rails, the mid-level you can get to has a rotating spike, but on the far east side there's a chest on the upper platform along with a Stalfos. Defeat it, then open the chest for a Piece of Heart."
+      },
+      {
+        "id": 29,
+        "image": "assets/hearts/tp-heartpieces/heart-29.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "North of the Great Bridge of Hylia",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Great_Bridge_of_Hylia",
+        "conditions": [
+          "Spinner",
+          "Bombs"
+        ],
+        "conditionText": "Acquire the Spinner, Bombs",
+        "world": null,
+        "category": null,
+        "description": "Between the Great Bridge of Hylia and the area north of Castle Town, there's a back route that's blocked off by boulders. After you've blown them up, you can access this shortcut which has rails along the bottom. One set of rails leads upwards, then breaks off into several rails that go back and forth. Repeatedly use the Spinner to jump back and forth and eventually you'll get to a platform with a large chest containing a heart piece."
+      },
+      {
+        "id": 30,
+        "image": "assets/hearts/tp-heartpieces/heart-30.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "North of the Bridge of Eldin",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Bridge_of_Eldin",
+        "conditions": [
+          "Spinner"
+        ],
+        "conditionText": "Acquire the Spinner",
+        "world": null,
+        "category": null,
+        "description": "Just north of the Bridge of Eldin is a small bridge across the black abyss (right next to the entrance to the Hidden Village). Use the rails along the north wall to get to a platform with grass. Transform into a wolf and dig down into the sparkly spot in the center. Inside, kill the three Stalfos to make a large chest appear containing the Piece of Heart."
+      },
+      {
+        "id": 31,
+        "image": "assets/hearts/tp-heartpieces/heart-31.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Snowpeak Ruins",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak_Ruins",
+        "conditions": [
+          "Bombs (or Ball and Chain)"
+        ],
+        "conditionText": "Acquire Bombs (or Ball and Chain)",
+        "world": null,
+        "category": null,
+        "description": "On the second floor, the room to the far southwest has some Freezards in cages and a cannon. At the top, there's a target against the wall in the corner. The floor here looks uneven, meaning you can use Bombs to blow it up. Alternatively, you can use the Ball and Chain to break it. Fall down into a mysterious room on the first floor where there's a large chest. Open it to get a Piece of Heart, then use the target to get back to the second floor."
+      },
+      {
+        "id": 32,
+        "image": "assets/hearts/tp-heartpieces/heart-32.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Snowpeak Ruins",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak_Ruins",
+        "conditions": [
+          "Bombs (or Ball and Chain)"
+        ],
+        "conditionText": "Acquire Bombs (or Ball and Chain)",
+        "world": null,
+        "category": null,
+        "description": "Once you reach the entrance room on the second floor, use the Ball and Chain on the target that's next to the west (GCN) door. This will unveil a target so you can get back up quickly in case you fall down during this next puzzle. Jump onto the chandelier, then turn to the south where you'll see two more in a row. On your mini-map, you'll also see there's a chest to the far south. Using the Ball and Chain to strike the chandeliers, you'll be able to steadily work your way south, eventually jumping to the platform and opening the chest."
+      },
+      {
+        "id": 33,
+        "image": "assets/hearts/tp-heartpieces/heart-33.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Ice Block Cavern",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ice_Block_Cavern",
+        "conditions": [
+          "Ball and Chain",
+          "Bombs"
+        ],
+        "conditionText": "Acquire the Ball and Chain, Bombs",
+        "world": null,
+        "category": null,
+        "description": "In the portion of Hyrule Field just north of Castle Town, head to the lower portion of the rocky area to the far north. Here, you'll find a Tektite and Lizalfos along with a boulder blocking a cave. Blow it up (or use the Ball and Chain) and head inside. Break through the ice with the Ball and Chain, then you'll have three rooms of block puzzles to complete. For details on how to do this, check our Block Puzzle Guide. When you get to the final room, you'll gain access to a large chest containing a Piece of Heart."
+      },
+      {
+        "id": 34,
+        "image": "assets/hearts/tp-heartpieces/heart-34.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Snowpeak",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak",
+        "conditions": [
+          "Complete the Snowpeak Ruins"
+        ],
+        "conditionText": "Complete the Snowpeak Ruins",
+        "world": null,
+        "category": null,
+        "description": "After completing the Snowpeak Ruins, you can warp to the top of Snowpeak and speak with Yeto and Yeta to race them. The first race is against Yeto, who isn't that hard. Simply hold forward the entire time and you'll easily stay ahead of him. Warp back to the top and this time, speak with Yeta. She's much faster and she also jumps up to a shortcut halfway through that you can see on your map. Be sure to take this shortcut too otherwise you'll be unable to beat her. In reward, she'll give you a Piece of Heart."
+      },
+      {
+        "id": 35,
+        "image": "assets/hearts/tp-heartpieces/heart-35.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Temple of Time",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Temple_of_Time_(Dungeon)",
+        "conditions": [
+          "Dominion Rod"
+        ],
+        "conditionText": "Acquire the Dominion Rod",
+        "world": null,
+        "category": null,
+        "description": "In the room with several Lizalfos, Dynalfos and walls that move back and forth, there's a chest in the corner, but you're unable to get to it due to the electric barrier. Use either the giant statue with the Dominion Rod or one of the nearby little statues to step on the switch on the other side of the barrier. This will temporarily deactivate it, allowing you to go back there and open the chest."
+      },
+      {
+        "id": 36,
+        "image": "assets/hearts/tp-heartpieces/heart-36.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Temple of Time",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Temple_of_Time_(Dungeon)",
+        "conditions": [
+          "Dominion Rod"
+        ],
+        "conditionText": "Acquire the Dominion Rod",
+        "world": null,
+        "category": null,
+        "description": "In the room with the spinning mechanism to raise and lower the platform, go to the bottom and collect the small statue, then take it to the mid-level and collect that small statue as well. Take them both to the south and place them on the Floor Switches (or use the giant statue when on your way back to the entrance). This allows you to access the far southern room. Defeat the enemies in here, then use the Dominion Rod to move the little statue on the upper platform to the far south. Walk it down the ledge and onto the floor switch. Pick up one of the other nearby little statues and do the same on the opposite side. When both switches are pressed down, this makes a large chest appear in the east alcove."
+      },
+      {
+        "id": 37,
+        "image": "assets/hearts/tp-heartpieces/heart-37.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Temple of Time (Entrance)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Temple_of_Time_(Dungeon)",
+        "conditions": [
+          "Dominion Rod"
+        ],
+        "conditionText": "Acquire the Dominion Rod",
+        "world": null,
+        "category": null,
+        "description": "In the entrance area of the Temple of Time, before entering the dungeon itself, there is an Owl Statue on either side of the exit. Use the Dominion Rod to move the one on the east side to reveal an alcove housing a large chest. Open it to get the Piece of Heart."
+      },
+      {
+        "id": 38,
+        "image": "assets/hearts/tp-heartpieces/heart-38.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Hidden Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Hidden_Village",
+        "conditions": [
+          "Restore Ilia's memory"
+        ],
+        "conditionText": "Restore Ilia's memory",
+        "world": null,
+        "category": null,
+        "description": "After returning Ilia's Charm to her, you can return to the Hidden Village and you'll find a ton of cats everywhere. If you talk to the cats as a wolf, they'll say you should find the \"cucco leader.\" Break through the glass of the large building on the east side to find the Cucco. He asks you to \"play with them\", meaning you speak to each one. You'll start from one end of the village and have to work your way to the other side. If you are successful, you'll be rewarded with a Piece of Heart that you have to go and pick up. Be sure to grab it before you leave or you'll have to do it all over again!"
+      },
+      {
+        "id": 39,
+        "image": "assets/hearts/tp-heartpieces/heart-39.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Bridge of Eldin",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Bridge_of_Eldin",
+        "conditions": [
+          "Dominion Rod"
+        ],
+        "conditionText": "Acquire the Dominion Rod",
+        "world": null,
+        "category": null,
+        "description": "On the north side of the Bridge of Eldin, you'll find an Owl Statue on an upper ledge (follow the mark on your map). Use the Dominion Rod to pull it down and walk it to the south side of the bridge. At the end, you'll see there's a lower area you can drop it down into. Do so, then place it in the middle of this area. Once you have it situated nicely, use it to jump across to a ladder, which takes you up on top of the wall next to the bridge. Defeat the Bulblin Archer up here and open the large chest to get a Piece of Heart."
+      },
+      {
+        "id": 40,
+        "image": "assets/hearts/tp-heartpieces/heart-40.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Ordon Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ordon_Woods",
+        "conditions": [
+          "Dominion Rod"
+        ],
+        "conditionText": "Acquire the Dominion Rod",
+        "world": null,
+        "category": null,
+        "description": "Once you have acquired the Dominion Rod, you have to go to Ordon Woods (the area just north of Ordon Village where Coro the Lantern Salesman can be found) to get a Sky Character (your map is marked with its location). Move the statue into the circular hole in the ground on the other side of the tree. A short cinematic will show a nearby rock and move across the shadow and up to some branches. Transform into a wolf, stand on the rock and face towards the statue to make Midna's icon appear. Use her to jump to an upper area that leads just above the Faron Woods with a hidden chest containing this heart piece."
+      },
+      {
+        "id": 41,
+        "image": "assets/hearts/tp-heartpieces/heart-41.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "City in the Sky",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/City_in_the_Sky",
+        "conditions": [
+          "Double Clawshots"
+        ],
+        "conditionText": "Acquire the Double Clawshots",
+        "world": null,
+        "category": null,
+        "description": "In the large cylinder-shaped room with the Big Baba at the bottom, there's a chest you can see on your map on the 2nd floor. Get to that level in that room, then work your way across the skinny platforms with the Baba Serpent. Once you get to the far west side, you'll see the chest is directly ahead on your map. Shoot the two Keese that are hanging from the ceiling of the alcove, then grab onto the wall on your left. Hold the analog stick to the side to make Link steadily work his way across. At the end, drop to find your prize."
+      },
+      {
+        "id": 42,
+        "image": "assets/hearts/tp-heartpieces/heart-42.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "City in the Sky",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/City_in_the_Sky",
+        "conditions": [
+          "Double Clawshots"
+        ],
+        "conditionText": "Acquire the Double Clawshots",
+        "world": null,
+        "category": null,
+        "description": "In the southern portion of the dungeon on the 3rd floor, there's an outdoors area where a ton of Peahats form a \"V\" shape. Using the Double Clawshots, go along them and follow them to the south. It'll take you to an otherwise unreachable platform with a large chest."
+      },
+      {
+        "id": 43,
+        "image": "assets/hearts/tp-heartpieces/heart-43.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Kakariko Gorge",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Gorge",
+        "conditions": [
+          "Double Clawshots"
+        ],
+        "conditionText": "Acquire the Double Clawshots",
+        "world": null,
+        "category": null,
+        "description": "On the far west side of Kakariko Gorge there's a large rock formation that is out in the abyss. Against the side is a target. Once you have the Double Clawshots, you'll be able to grapple back and forth to get to some lower vines. Grab on and climb around the other side to find a platform with a large chest containing a Piece of Heart."
+      },
+      {
+        "id": 44,
+        "image": "assets/hearts/tp-heartpieces/heart-44.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Palace of Twilight",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Palace_of_Twilight",
+        "conditions": [
+          "a Sol (or Light-Infused Master Sword)"
+        ],
+        "conditionText": "Acquire a Sol (or Light-Infused Master Sword)",
+        "world": null,
+        "category": null,
+        "description": "In the east wing of the dungeon there's four \"waterfalls\" of black fog. In one of them (which you can see on your map) is an alcove with a chest. Place the Sol near the \"fogfall\" to make it temporarily disappear. Clawshot the target against the wall to get to an upper area with the large chest. Alternatively, you can return here when you have infused the Master Sword with Light."
+      },
+      {
+        "id": 45,
+        "image": "assets/hearts/tp-heartpieces/heart-45.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Palace of Twilight",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Palace_of_Twilight",
+        "conditions": [
+          "a Sol (or Light-Infused Master Sword)"
+        ],
+        "conditionText": "Acquire a Sol (or Light-Infused Master Sword)",
+        "world": null,
+        "category": null,
+        "description": "In the first room of the west wing of the dungeon there's a dark orb to the far north on the lower level. By exposing it to the light of the Sol, it will activate two platforms, each one taking you to the alcove on that side of the room. The eastern platform takes you to the alcove with a large chest containing the final Piece of Heart. Alternatively, you can return to this room when you have infused the Master Sword with Light."
       }
     ]
   },

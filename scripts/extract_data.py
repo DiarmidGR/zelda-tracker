@@ -64,6 +64,13 @@ ASSETS = WEB / "assets"
 # for games that have that dimension (A Link to the Past); games set to None
 # simply have no world tags or world filter. `labels` supplies the nouns the
 # UI uses for the collectibles ("heart pieces" vs "upgrades").
+#
+# List order drives the switcher: game tabs appear in first-appearance order,
+# so keep the games in release order (ALttP 1991, Ocarina of Time 1998,
+# Wind Waker 2002, The Minish Cap 2004, Twilight Princess 2006,
+# Skyward Sword 2011). Within a
+# game, an Items collection must follow the Upgrades collection it syncs
+# with — extraction registers sync targets before parsing items.
 GAMES = [
     {
         "id": "alttp-heartpieces",
@@ -122,29 +129,6 @@ GAMES = [
             23: "light",  # Death Mountain (Light World side of cave)
             24: "light",  # Death Mountain cave by Turtle Rock (Light World)
         },
-    },
-    {
-        "id": "tp-heartpieces",
-        "game_id": "tp",
-        "game_title": "Twilight Princess",
-        "html_glob": "Twilight Princess*.html",
-        "parser": "gallery",
-        "title": "Twilight Princess",
-        "title_logo": "assets/titles/tp.webp",
-        "nav_icon": "assets/icons/tp.png",
-        # Heart-container emblem beside the Heart Pieces collection tab.
-        "collection_icon": "assets/icons/heartpiece.png",
-        "source": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Heart_Pieces",
-        "pieces_per_container": 5,
-        "heart_row": True,
-        "labels": {
-            "item": "heart piece",
-            "itemPlural": "heart pieces",
-            "collection": "Heart Pieces",
-        },
-        # Twilight Princess pieces are not split across two worlds; the game
-        # has no world filter dimension.
-        "world": None,
     },
     {
         "id": "oot-heartpieces",
@@ -466,6 +450,62 @@ GAMES = [
         "world": None,
     },
     {
+        "id": "tmc-heartpieces",
+        "game_id": "tmc",
+        "game_title": "The Minish Cap",
+        "html_glob": "The Minish Cap Heart Pieces*.html",
+        "parser": "gallery",
+        "title": "The Minish Cap",
+        # Title artwork shown in the header while this game is selected.
+        "title_logo": "assets/titles/tmc.webp",
+        # Emblem shown beside the game tab in the switcher — The Minish
+        # Cap's Four Sword from the wiki's item art, cropped caption-free
+        # like the rest (Wind Waker's tab carries its sword the same way).
+        "nav_icon": "assets/icons/tmc.png",
+        # Heart-container emblem beside the Heart Pieces collection tab.
+        "collection_icon": "assets/icons/heartpiece.png",
+        "source": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Heart_Pieces",
+        # Four pieces form one heart container in The Minish Cap (the
+        # page's 44 pieces cover 11 containers on top of the starting hearts).
+        "pieces_per_container": 4,
+        "heart_row": True,
+        "labels": {
+            "item": "heart piece",
+            "itemPlural": "heart pieces",
+            "collection": "Heart Pieces",
+        },
+        # The Minish Cap has no light/dark world split.
+        "world": None,
+        # The page's gallery ends with a one-off "Full Heart Container" box
+        # (a whole heart container from Lake Hylia rather than one of the 44
+        # pieces), so it drops out quietly instead of warning about a box
+        # the caption regex cannot match.
+        "skip_boxes": ["Full Heart Container"],
+    },
+    {
+        "id": "tp-heartpieces",
+        "game_id": "tp",
+        "game_title": "Twilight Princess",
+        "html_glob": "Twilight Princess*.html",
+        "parser": "gallery",
+        "title": "Twilight Princess",
+        "title_logo": "assets/titles/tp.webp",
+        "nav_icon": "assets/icons/tp.png",
+        # Heart-container emblem beside the Heart Pieces collection tab.
+        "collection_icon": "assets/icons/heartpiece.png",
+        "source": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Heart_Pieces",
+        "pieces_per_container": 5,
+        "heart_row": True,
+        "labels": {
+            "item": "heart piece",
+            "itemPlural": "heart pieces",
+            "collection": "Heart Pieces",
+        },
+        # Twilight Princess pieces are not split across two worlds; the game
+        # has no world filter dimension.
+        "world": None,
+    },
+    {
         "id": "ss-heartpieces",
         "game_id": "ss",
         "game_title": "Skyward Sword",
@@ -550,7 +590,19 @@ def parse_conditions(raw: str) -> list[str]:
         return []
     m = re.match(r"^Acquire\s+(?:the\s+)?(.*)$", raw, re.IGNORECASE)
     if m:
-        return [p.strip() for p in m.group(1).split(",") if p.strip()]
+        # Most pages comma-join the requirements ("Acquire the Flippers,
+        # Kinstone Bag"); The Minish Cap page sometimes repeats the verb
+        # after a semicolon instead ("Acquire the Flippers; acquire the
+        # Roc's Cape") and a couple of entries end in a stray period, so
+        # split on both separators, drop the repeated verb, and trim the
+        # punctuation back off each part.
+        parts = []
+        for chunk in re.split(r"[;,]", m.group(1)):
+            chunk = re.sub(r"^\s*acquire\s+(?:the\s+)?", "", chunk, flags=re.IGNORECASE)
+            chunk = chunk.strip().rstrip(".").strip()
+            if chunk:
+                parts.append(chunk)
+        return parts
     return [raw]
 
 
@@ -576,22 +628,32 @@ def parse_gallery_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path)
         sys.exit(f"{cfg['id']}: no gallery boxes found — is this the right saved page?")
 
     pieces = []
+    skip_markers = cfg.get("skip_boxes") or []
     for box in boxes:
-        # Thumbnail inside the box, e.g. 500px-Alttp_heart_07_VOj4.png or
-        # 400px-Tp_heart_12_MWX1.jpg — resolve it inside the saved _files dir.
-        img_m = re.search(r'<img[^>]+src="[^"]*?/([^"/]*heart[_-](\d+)[^"/]*\.(?:png|jpe?g))"',
-                          box, re.I)
+        # The box's single thumbnail image, e.g. 500px-Alttp_heart_07_VOj4.png
+        # or the bare /wiki/images/.../Mc_heart_01.png the Minish Cap page
+        # links — resolve it inside the saved _files dir. The caption, not
+        # the file name, is what identifies the piece: The Minish Cap page
+        # stores piece #19 as Minishcap_heartpiece.png, breaking the
+        # heart-NN naming every other page follows.
+        img_m = re.search(r'<img[^>]+src="[^"]*?/([^"/]+\.(?:png|jpe?g))"', box, re.I)
         gt_m = re.search(r'<div class="gallerytext".*?>(.*)</div></div></li>', box, re.S)
         if not img_m or not gt_m:
             continue
 
-        src_name, _ = img_m.group(1), img_m.group(2)
+        src_name = img_m.group(1)
+        text = strip_tags(gt_m.group(1))
+
+        # Boxes the config lists in "skip_boxes" (one-off gallery entries
+        # that are not pieces) drop out quietly instead of warning.
+        if any(marker in text for marker in skip_markers):
+            continue
+
         src_img = files_dir / src_name
         if not src_img.exists():
             print(f"WARN: {cfg['id']}: image not saved locally: {src_name}", file=sys.stderr)
             continue
 
-        text = strip_tags(gt_m.group(1))
         m = re.match(
             r"Location:\s*(.*?)\s*Conditions:\s*(.*?)\s*Heart Piece #(\d+):\s*(.*)$",
             text,

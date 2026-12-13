@@ -1,10 +1,11 @@
 // DOM smoke test: loads app.js against a minimal DOM shim and exercises
 // rendering, filtering, toggling, persistence, game switching, and
-// mark-all/reset for all nine collections (three heart-piece games, the
+// mark-all/reset for all ten collections (four heart-piece games, the
 // ALttP upgrades list, the ALttP items list — including the progress sync
 // between the paired Upgrades/Items collections — the OoT Gold Skulltulas
 // list, the OoT items list, whose five overlapping pieces sync with the
-// OoT Upgrades tab, and The Wind Waker and Skyward Sword heart pieces),
+// OoT Upgrades tab, and The Wind Waker, The Minish Cap and Skyward Sword
+// heart pieces),
 // plus URL-hash selection mirroring, the fixed site title, and the
 // pre-rename collection-id migration.
 const fs = require("fs");
@@ -206,18 +207,23 @@ assert(byId["heart-row"].hidden === false, "heart row visible for a heart-piece 
 assert(byId["heart-row"].style.gridTemplateColumns === "repeat(12, auto)",
   "ALttP heart row lays out in 12 even columns (24 divides evenly)");
 
-// Two-tier switcher: 3 games, and ALttP offers Heart Pieces + Upgrades
+// Two-tier switcher: six games in release order, and ALttP offers
+// Heart Pieces + Upgrades + Items
 const gameButtons = byId["game-switch"].children;
-assert(gameButtons.length === 5, "game switcher renders one button per game (5)");
-assert(gameButtons[0].textContent === "A Link to the Past",
-  "ALttP game tab keeps its text label alongside the icon");
+assert(gameButtons.length === 6, "game switcher renders one button per game (6)");
+assert(gameButtons.map((b) => b.textContent).join("|") ===
+  "A Link to the Past|Ocarina of Time|The Wind Waker|The Minish Cap|Twilight Princess|Skyward Sword",
+  "game tabs appear in release order (1991, 1998, 2002, 2004, 2006, 2011)");
 assert(gameButtons[0].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/alttp.png",
   "ALttP game tab shows its Zelda Dungeon nav icon");
-assert(gameButtons[1].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/tp.png",
+assert(gameButtons[1].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/oot.png",
+  "Ocarina of Time game tab shows its Zelda Dungeon nav icon");
+assert(gameButtons[2].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/tww.png",
+  "The Wind Waker game tab shows its Zelda Dungeon nav icon");
+assert(gameButtons[3].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/tmc.png",
+  "The Minish Cap game tab shows its Zelda Dungeon nav icon");
+assert(gameButtons[4].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/tp.png",
   "Twilight Princess game tab shows its Zelda Dungeon nav icon");
-assert(gameButtons[2].textContent === "Ocarina of Time" &&
-  gameButtons[2].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/oot.png",
-  "Ocarina of Time game tab shows its label and nav icon");
 const collectionButtons = byId["collection-switch"].children;
 assert(collectionButtons.length === 3,
   "ALttP collection switcher shows Heart Pieces + Upgrades + Items");
@@ -317,7 +323,7 @@ assert(byId["complete-banner"].hidden === true, "banner hidden after reset");
  * Switch to Twilight Princess                                          *
  * ------------------------------------------------------------------ */
 
-gameButtons[1].click(); // Twilight Princess
+gameButtons[4].click(); // Twilight Princess
 
 assert(byId["collection-switch"].children.length === 1 &&
   byId["collection-switch"].children[0].dataset.collection === "tp-heartpieces",
@@ -360,7 +366,7 @@ byId["lightbox-close"].click();
 gameButtons[0].click();
 assert(cards().length === 24 && byId["count-collected"].textContent === "0",
   "switching back to ALttP shows its own (reset) progress");
-gameButtons[1].click();
+gameButtons[4].click(); // Twilight Princess (Minish Cap sits at index 3 now)
 assert(cards().length === 45 && byId["count-collected"].textContent === "1",
   "switching back to TP restores its progress");
 
@@ -405,7 +411,7 @@ assert(byId["count-collected"].textContent === "1", "reload reads persisted TP p
 const UPGRADES_KEY = "zelda-tracker-collected:alttp-upgrades";
 // The reload restored TP; pick ALttP in the game row, then the Upgrades tab.
 const gameBtns = byId["game-switch"].children;
-assert(gameBtns.length === 5, "game row still offers all five games after reload");
+assert(gameBtns.length === 6, "game row still offers all six games after reload");
 gameBtns[0].click(); // A Link to the Past
 const upgBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "alttp-upgrades");
 assert(upgBtn !== undefined, "collection switcher includes the upgrades tab");
@@ -621,7 +627,7 @@ assert(JSON.parse(store[UPGRADES_KEY]).length === 1 &&
   * ------------------------------------------------------------------ */
 
 const OOT_KEY = "zelda-tracker-collected:oot-heartpieces";
-gameBtns[2].click(); // Ocarina of Time
+gameBtns[1].click(); // Ocarina of Time
 
 assert(byId["collection-switch"].children.length === 4 &&
   byId["collection-switch"].children[0].dataset.collection === "oot-heartpieces" &&
@@ -1027,7 +1033,7 @@ assert(locationStub.hash === "#tp-heartpieces", "the legacy bookmark self-heals 
 assert(store["zelda-tracker-game"] === "tp-heartpieces", "the legacy bookmark becomes the remembered selection");
 
 /* ------------------------------------------------------------------ *
-  * Switch to The Wind Waker and Skyward Sword heart pieces           *
+  * Switch to The Wind Waker, The Minish Cap and Skyward Sword pieces *
   * ------------------------------------------------------------------ */
 
 const TWW_KEY = "zelda-tracker-collected:tww-heartpieces";
@@ -1035,7 +1041,7 @@ const SS_KEY = "zelda-tracker-collected:ss-heartpieces";
 
 // The section above left Twilight Princess open after its reload; re-read the
 // game row and pick The Wind Waker.
-const twwGameBtn = byId["game-switch"].children[3];
+const twwGameBtn = byId["game-switch"].children[2];
 assert(twwGameBtn.textContent === "The Wind Waker" &&
   twwGameBtn.querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/tww.png",
   "The Wind Waker game tab shows its label and nav icon");
@@ -1104,8 +1110,81 @@ assert(byId["complete-banner"].hidden === false, "completion banner appears at 4
 byId["btn-reset"].click();
 assert(byId["count-collected"].textContent === "0", "reset clears TWW progress");
 
+// Switch to The Minish Cap
+const TMC_KEY = "zelda-tracker-collected:tmc-heartpieces";
+const tmcGameBtn = byId["game-switch"].children[3];
+assert(tmcGameBtn.textContent === "The Minish Cap" &&
+  tmcGameBtn.querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/tmc.png",
+  "The Minish Cap game tab shows its label and nav icon");
+tmcGameBtn.click();
+
+assert(byId["collection-switch"].children.length === 1 &&
+  byId["collection-switch"].children[0].dataset.collection === "tmc-heartpieces",
+  "TMC collection switcher shows only the Heart Pieces tab");
+assert(byId["collection-switch"].children[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
+  "TMC Heart Pieces tab shows the heart-container emblem");
+
+assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker for The Minish Cap");
+assert(logo.getAttribute("src") === "assets/titles/tmc.webp", "header logo switches to TMC artwork");
+assert(cards().length === 44, "TMC grid renders 44 cards");
+assert(byId["heart-row"].hidden === false && byId["heart-row"].children.length === 44,
+  "TMC heart row renders 44 mini-hearts");
+assert(byId["heart-row"].style.gridTemplateColumns === "repeat(11, auto)",
+  "TMC heart row lays out in 11 even columns (44 divides evenly)");
+assert(byId["stats-total"].textContent === "/ 44", "TMC stats total reads / 44");
+assert(byId["world-filter"].hidden === true, "world filter hidden for TMC");
+assert(store["zelda-tracker-game"] === "tmc-heartpieces", "TMC game persisted to localStorage");
+assert(cards().every((c) => c.querySelectorAll(".tag").length === 0),
+  "TMC cards carry no world tags");
+
+// Lightbox: piece art width, location, and no conditions on #1
+cards()[0].click();
+assert(byId["lightbox-location"].textContent === "Minish Woods",
+  "TMC lightbox shows piece location");
+assert(byId["lightbox-num"].textContent === "#01 of 44", "TMC lightbox number uses the 44-piece total");
+assert(byId["lightbox-img"].getAttribute("width") === "240",
+  "TMC lightbox image carries the piece art's intrinsic width");
+assert(byId["lightbox-conds"].hidden === true,
+  "TMC piece #1 has no wiki conditions, so no conditions list is shown");
+assert(byId["lightbox-desc"].textContent.length > 50,
+  "TMC lightbox shows the walkthrough text as description");
+byId["lightbox-toggle"].click();
+assert(JSON.parse(store[TMC_KEY]).includes(1), "TMC progress persisted under its own key");
+assert(JSON.parse(store[TWW_KEY]).length === 0, "TWW progress untouched by TMC toggle");
+byId["lightbox-close"].click();
+
+// Partial progress counts four pieces towards the next container
+assert(byId["stats-note"].textContent.includes("1 of 4 pieces towards the next one"),
+  "TMC progress note counts 4 pieces per container");
+
+// The wiki joins piece #25's requirements with a semicolon and repeats the
+// verb; both halves still render as separate condition list items
+cards()[24].click(); // piece #25 needs Flippers, then Roc's Cape (PAL)
+assert(byId["lightbox-conds"].hidden === false &&
+  byId["lightbox-conds"].children.length === 2,
+  "TMC piece #25 renders both of its wiki conditions");
+byId["lightbox-close"].click();
+
+// Search within TMC
+byId["search"].value = "Minish Village";
+byId["search"].dispatch("input");
+const minishVillageCount = cards().length;
+assert(minishVillageCount > 0 && minishVillageCount < 44,
+  `TMC search "Minish Village" narrows results (${minishVillageCount} cards)`);
+byId["search"].value = "";
+byId["search"].dispatch("input");
+
+// Container math at full progress: 44 pieces make 11 heart containers
+byId["btn-all"].click();
+assert(byId["count-collected"].textContent === "44", "mark-all sets TMC count to 44");
+assert(byId["stats-note"].textContent.includes("11 extra heart containers"),
+  "44 TMC pieces make 11 heart containers");
+assert(byId["complete-banner"].hidden === false, "completion banner appears at 44/44");
+byId["btn-reset"].click();
+assert(byId["count-collected"].textContent === "0", "reset clears TMC progress");
+
 // Switch to Skyward Sword
-const ssGameBtn = byId["game-switch"].children[4];
+const ssGameBtn = byId["game-switch"].children[5];
 assert(ssGameBtn.textContent === "Skyward Sword" &&
   ssGameBtn.querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/ss.png",
   "Skyward Sword game tab shows its label and nav icon");
@@ -1163,6 +1242,7 @@ assert(byId["stats-note"].textContent.includes("6 extra heart containers"),
 assert(byId["complete-banner"].hidden === false, "completion banner appears at 24/24");
 byId["btn-reset"].click();
 assert(byId["count-collected"].textContent === "0", "reset clears SS progress");
+
 
 if (failures) { console.error(`\n${failures} failure(s)`); process.exit(1); }
 console.log("\nAll DOM tests passed.");
