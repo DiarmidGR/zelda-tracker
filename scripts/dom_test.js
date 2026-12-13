@@ -494,8 +494,8 @@ byId["lightbox-close"].click();
 assert(byId["stats-note"].textContent.includes("2 of 18 collected"),
   "upgrades progress note is a plain count (no heart containers)");
 byId["btn-all"].click();
-assert(byId["stats-note"].textContent.includes("18 of 18 collected"),
-  "upgrades note at full progress");
+assert(byId["stats-note"].textContent === "100% done",
+  "upgrades note at full progress just says 100% done");
 assert(byId["complete-banner"].hidden === false, "completion banner appears at 18/18 upgrades");
 assert(byId["complete-text"].textContent.includes("Upgrades"),
   "completion banner uses the upgrades collection name");

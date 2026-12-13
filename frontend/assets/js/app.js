@@ -665,8 +665,8 @@
   function containerNote(count, total, per) {
     if (!per) {
       if (count === 0) return "Nothing collected yet \u2014 get going!";
-      return count + " of " + total + " collected \u2014 " + pct(count, total) +
-        "% done" + (count === total ? ". You are a hero!" : ".");
+      if (count === total) return pct(count, total) + "% done";
+      return count + " of " + total + " collected \u2014 " + pct(count, total) + "% done.";
     }
 
     var containers = Math.floor(count / per);
@@ -682,11 +682,10 @@
     }
     if (leftover === 0) {
       return "All " + total + " collected \u2014 that's " +
-        plural(containers, "extra heart container") + ". You are a hero!";
+        plural(containers, "extra heart container") + ".";
     }
     return "All " + total + " collected \u2014 that's " + containers +
-      " heart containers plus " + plural(leftover, "spare piece") +
-      ". You are a hero!";
+      " heart containers plus " + plural(leftover, "spare piece") + ".";
   }
 
   function renderStats() {

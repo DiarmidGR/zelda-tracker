@@ -66,6 +66,55 @@ SRC = ROOT / "source"
 WEB = ROOT / "frontend"
 ASSETS = WEB / "assets"
 
+# A Link to the Past icon swaps. The wiki's Items pages render some entries as
+# smooth artwork; the saved "Gallery:A Link to the Past Items" page carries the
+# real pixel-art sprites for them (its Inventory and Overworld sprite sections).
+# Keyed by the committed icon filename the parsers produce, valued by the
+# gallery page's original upload. Shared by both ALttP lists, since the items
+# collection syncs several of its pieces onto the upgrades files.
+ALttP_PIXEL_ICON_SWAPS = {
+    "arrow-capacity.png": "BowArrows-ALttP-Sprite.png",
+    "silver-arrows.png": "Silver-Arrows-Sprite.png",
+    "bombs.png": "Bombs.png",
+    "magic-meter.png": None,  # UI gauge; the gallery has no sprite for it
+    "boomerang.png": "Boomerang-Sprite.png",
+    "magical-boomerang.png": "MagicBoomerang.png",
+    "fighter-s-shield.png": "Fighters-Shield.png",
+    "red-shield.png": "Fire-Shield.png",
+    "mirror-shield.png": "Mirror-Shield.png",
+    "green-jerkin.png": "Green-Tunic-Sprite.png",
+    "blue-mail.png": "Blue-Mail.png",
+    "red-mail.png": "Red-Mail.png",
+    "fighter-s-sword.png": "Fighters-Sword-Inventory.png",
+    "master-sword.png": "Master-Sword-Inventory.png",
+    "tempered-sword.png": "Tempered-Sword-Inventory.png",
+    "golden-sword.png": "Golden-Sword-Inventory.png",
+    "power-glove.png": "Power-Glove.png",
+    "titan-s-mitt.png": "Titans-Mitt.png",
+    "pegasus-boots.png": "Pegasus_Boots.png",
+    "zora-s-flippers.png": "ZoraFlippers.png",
+    "moon-pearl.png": "MoonPearl-ALttP-Inventory.png",
+    "lamp.png": "Lamp-Sprite.png",
+    "bow.png": "Bow-Arrows-Sprite.png",
+    "bug-catching-net.png": "BugCatchingNet.png",
+    "hookshot.png": "Hookshot-ALTTP.png",
+    "mushroom.png": "Mushroom-ALttP-Inventory.png",
+    "magic-powder.png": "MagicPowder.png",
+    "fire-rod.png": "FireRodMiniature.png",
+    "ice-rod.png": "IceRod.png",
+    "magic-hammer.png": "Magic-Hammer.png",
+    "flute.png": "Flute.png",
+    "book-of-mudora.png": "Book-Of-Mudora.png",
+    "shovel.png": "Shovel-ALTTP.png",
+    "cane-of-somaria.png": "Cane-Of-Somaria.png",
+    "cane-of-byrna.png": "CaneOfByrnaSprite.png",
+    "magic-cape.png": "MagicCapeSprite.png",
+    "magic-mirror.png": "Magic-Mirror.png",
+    "ether-medallion.png": "Ether-Medallion.png",
+    "quake-medallion.png": "Quake-Medallion.png",
+    "bombos-medallion.png": "Bombos-Medallion.png",
+}
+
 # Per-game configuration. `world` maps piece number -> light/dark pickup side
 # for games that have that dimension (A Link to the Past); games set to None
 # simply have no world tags or world filter. `labels` supplies the nouns the
@@ -353,6 +402,9 @@ GAMES = [
         "html_glob": "A Link to the Past Upgrades*.html",
         "parser": "sections",
         "title": "A Link to the Past — Upgrades",
+        # Smooth artwork icons come from the saved Items gallery instead.
+        "pixel_icons": ALttP_PIXEL_ICON_SWAPS,
+        "pixel_icon_page": "Gallery:A Link to the Past Items*.html",
         # Same game as the heart-pieces collection, so the header keeps the
         # same title artwork when switching between its collections.
         "title_logo": "assets/titles/alttp.webp",
@@ -393,6 +445,9 @@ GAMES = [
         "html_glob": "A Link to the Past Items*.html",
         "parser": "items",
         "title": "A Link to the Past — Items",
+        # Smooth artwork icons come from the saved Items gallery instead.
+        "pixel_icons": ALttP_PIXEL_ICON_SWAPS,
+        "pixel_icon_page": "Gallery:A Link to the Past Items*.html",
         # Same game as the other two ALttP collections, so the header keeps
         # the same title artwork and switcher emblem.
         "title_logo": "assets/titles/alttp.webp",
@@ -677,6 +732,120 @@ def clean_url(href: str | None) -> str | None:
     if "action=edit" in href or "redlink" in href:
         return None
     return href
+
+
+def normalize_pixel_sprite(path: Path, footprint: int = 64, max_k: int = 8) -> None:
+    """Normalize a wiki sprite to its native grid, scaled to the card footprint.
+
+    The wiki uploads the small SNES sprites as integer-scale copies, so every
+    KxK block of the upscaled file is one flat colour. Dividing by the largest
+    such block recovers the native pixel grid (true pixel art, no smoothing);
+    multiplying back up by an integer factor to ~64px — the footprint the card
+    and modal CSS expects for sprites — keeps the rendered icon the same size
+    it was before the swap while the UI's nearest-neighbour scaling keeps its
+    edges crisp.
+    """
+    im = Image.open(path).convert("RGBA")
+    w, h = im.size
+    px = im.load()
+    best = 1
+    for k in range(2, max_k + 1):
+        if w % k or h % k:
+            continue
+        uniform = True
+        for x in range(0, w, k):
+            for y in range(0, h, k):
+                base = px[x, y]
+                for i in range(k):
+                    for j in range(k):
+                        if px[x + i, y + j] != base:
+                            uniform = False
+                            break
+                    if not uniform:
+                        break
+                if not uniform:
+                    break
+            if not uniform:
+                break
+        if uniform:
+            best = k
+    nw, nh = w // best, h // best
+    factor = max(1, footprint // max(nw, nh))
+    if best > 1 or factor > 1:
+        im = im.resize((nw * factor, nh * factor), Image.NEAREST)
+        im.save(path)
+
+
+def apply_pixel_icons(cfg: dict, pieces: list[dict]) -> None:
+    """Swap smooth artwork icons for pixel sprites from the gallery page.
+
+    The ALttP Items pages render some entries as smooth artwork; the saved
+    Items gallery page carries the real pixel-art sprites for them. Each
+    swapped icon is copied from that page's saved files, normalized to its
+    native pixel grid and scaled to the card footprint, then written over
+    the committed icon, so a card and any synced collection sharing the
+    file update together. Pieces whose icon is already pixel art are left
+    untouched.
+    """
+    swap = cfg.get("pixel_icons")
+    if not swap:
+        return
+    matches = sorted(SRC.glob(cfg["pixel_icon_page"]))
+    if len(matches) != 1:
+        sys.exit(f"{cfg['id']}: expected 1 html file matching "
+                 f"{cfg['pixel_icon_page']!r}, found {len(matches)}")
+    files_dir = matches[0].with_name(matches[0].stem + "_files")
+    if not files_dir.is_dir():
+        sys.exit(f"{cfg['id']}: missing asset directory {files_dir.name}")
+
+    swapped = set()
+    for piece in pieces:
+        base = piece["image"].rsplit("/", 1)[-1]
+        src_name = swap.get(base)
+        if not src_name:
+            continue
+        dest = WEB / piece["image"]
+        if base not in swapped:
+            swapped.add(base)
+            src = files_dir / src_name
+            if not src.exists():
+                sys.exit(f"{cfg['id']}: pixel icon source missing in "
+                         f"{files_dir.name}: {src_name}")
+            shutil.copyfile(src, dest)
+            normalize_pixel_sprite(dest)
+        size = image_size(dest)
+        piece["imageWidth"], piece["imageHeight"] = size
+
+
+def white_to_transparent(path: Path, threshold: int = 240) -> None:
+    """Make the flat near-white backdrop of a wiki banner transparent.
+
+    Flood-fills inward from the image border, so only the backdrop the
+    scroll sits on drops out; the near-white paper inside the scroll
+    artwork is enclosed by its orange frame and stays opaque. The wiki
+    banners arrive as flat RGB with a 248/255 grey-white backdrop and
+    hard edges, so a plain min-channel threshold needs no feathering.
+    """
+    im = Image.open(path).convert("RGBA")
+    w, h = im.size
+    px = im.load()
+    stack = ([(x, 0) for x in range(w)] + [(x, h - 1) for x in range(w)] +
+             [(0, y) for y in range(h)] + [(w - 1, y) for y in range(h)])
+    seen = set()
+    while stack:
+        x, y = stack.pop()
+        if (x, y) in seen:
+            continue
+        seen.add((x, y))
+        r, g, b, _a = px[x, y]
+        if min(r, g, b) < threshold:
+            continue
+        px[x, y] = (r, g, b, 0)
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nxt = (x + dx, y + dy)
+            if 0 <= nxt[0] < w and 0 <= nxt[1] < h and nxt not in seen:
+                stack.append(nxt)
+    im.save(path)
 
 
 def image_size(path: Path) -> tuple[int, int] | None:
@@ -1361,6 +1530,9 @@ def parse_scroll_pieces(cfg: dict, raw: str, files_dir: Path,
         # the slug name belongs to the committed custom card icon.
         dest_img = hearts_dir / f"{slug}-banner.png"
         shutil.copyfile(art, dest_img)
+        # Drop the wiki's white backdrop so the banner floats on the modal's
+        # dark panel instead of sitting in a white box.
+        white_to_transparent(dest_img)
         shot_size = image_size(dest_img)
         icon = hearts_dir / f"{slug}.png"
         if not icon.exists():
@@ -1654,6 +1826,9 @@ def extract_game(cfg: dict, registry: dict) -> dict:
         pieces = parse_scroll_pieces(cfg, raw, files_dir, hearts_dir)
     else:
         sys.exit(f"{cfg['id']}: unknown parser {parser!r}")
+
+    # Smooth artwork icons yield to the gallery page's pixel sprites.
+    apply_pixel_icons(cfg, pieces)
 
     if not pieces:
         sys.exit(f"{cfg['id']}: extracted 0 pieces — parser needs updating?")
