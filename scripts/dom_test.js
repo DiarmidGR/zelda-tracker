@@ -6,8 +6,9 @@
 // list, the OoT items list, whose five overlapping pieces sync with the
 // OoT Upgrades tab, and The Wind Waker, The Minish Cap and Skyward Sword
 // heart pieces),
-// plus URL-hash selection mirroring, the fixed site title, and the
-// pre-rename collection-id migration.
+// plus URL-hash selection mirroring, the status filter surviving collection
+// and game switches, the fixed site title, and the pre-rename
+// collection-id migration.
 const fs = require("fs");
 const path = require("path");
 
@@ -1243,6 +1244,53 @@ assert(byId["complete-banner"].hidden === false, "completion banner appears at 2
 byId["btn-reset"].click();
 assert(byId["count-collected"].textContent === "0", "reset clears SS progress");
 
+/* ------------------------------------------------------------------ *
+ * The status filter survives collection switches                      *
+ * ------------------------------------------------------------------ */
+
+// All / Collected / Remaining is view state: picking Remaining on one
+// collection and moving to another must keep Remaining picked, in the
+// same game and across game groups. Search and world filters still reset.
+byId["game-switch"].children[0].click(); // A Link to the Past -> Heart Pieces
+assert(locationStub.hash === "#alttp-heartpieces", "game tab opens its first collection");
+
+statusBtns[2].click(); // Remaining
+assert(statusBtns[2].classList.contains("active") &&
+  statusBtns[2].getAttribute("aria-pressed") === "true",
+  "Remaining is picked on Heart Pieces");
+assert(cards().length === 24 - parseInt(byId["count-collected"].textContent, 10),
+  "Remaining hides collected pieces on Heart Pieces");
+
+// The carried-over filter must apply to the new collection, not just stay lit.
+const itemsTab = byId["collection-switch"].children.find((b) => b.dataset.collection === "alttp-items");
+assert(itemsTab !== undefined, "ALttP collection switcher offers the Items tab");
+itemsTab.click();
+
+assert(statusBtns[2].classList.contains("active") &&
+  statusBtns[2].getAttribute("aria-pressed") === "true",
+  "Remaining stays picked when switching collections");
+assert(cards().every((c) => !c.classList.contains("collected")),
+  "the Items grid respects the carried-over Remaining filter");
+assert(cards().length === 38 - parseInt(byId["count-collected"].textContent, 10),
+  "Remaining shows only the not-collected items");
+
+// The sibling buttons still work on the new collection.
+statusBtns[1].click(); // Collected
+assert(cards().length === parseInt(byId["count-collected"].textContent, 10) &&
+  cards().every((c) => c.classList.contains("collected")),
+  "Collected filter shows exactly the collected pieces on Items");
+
+// It also survives a game-group switch.
+statusBtns[2].click(); // Remaining again
+byId["game-switch"].children[1].click(); // Ocarina of Time -> Heart Pieces
+assert(statusBtns[2].classList.contains("active"),
+  "Remaining survives the switch to another game");
+assert(cards().length === 36 - parseInt(byId["count-collected"].textContent, 10),
+  "Remaining applies to the OoT grid too");
+
+// Tidy up: back to All.
+statusBtns[0].click();
+assert(cards().length === 36, "All filter restores the full OoT grid");
 
 if (failures) { console.error(`\n${failures} failure(s)`); process.exit(1); }
 console.log("\nAll DOM tests passed.");

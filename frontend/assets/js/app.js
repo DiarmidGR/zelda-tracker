@@ -1086,7 +1086,11 @@
 
     defaultIds = new Set(game.defaultIds || []);
     collected = loadCollected(game);
-    filters = { query: "", world: "all", status: "all" };
+    // The status filter (All / Collected / Remaining) is view state the
+    // visitor picks once and expects to survive a collection switch. The
+    // search query and world filter are per-collection, so they reset with
+    // the search box below.
+    filters = { query: "", world: "all", status: filters.status };
     elSearch.value = "";
 
     buildCollectionSwitch(game);
