@@ -31,9 +31,24 @@ app.use("/api", (req, res) => {
   res.status(404).json({ error: "Not found." });
 });
 
-// The static site lives one level up. express.static serves index.html at /
-// and signin.html at /signin.html.
+// The static site lives one level up. Clean URLs: express.static serves
+// index.html at /, while /signin serves the sign-in page. The .html spellings
+// (/index.html, /signin.html) redirect to their clean addresses so existing
+// links and bookmarks keep working.
 const frontendDir = path.join(__dirname, "..", "..", "frontend");
+
+// Clean-URL routes, declared before express.static so they win over the raw
+// .html files sitting in the same directory.
+app.get("/signin", (req, res) => {
+  res.sendFile(path.join(frontendDir, "signin.html"));
+});
+app.get("/signin.html", (req, res) => {
+  res.redirect("/signin");
+});
+app.get("/index.html", (req, res) => {
+  res.redirect("/");
+});
+
 app.use(express.static(frontendDir));
 
 // Final error handler: log the real error, answer generically, never leak

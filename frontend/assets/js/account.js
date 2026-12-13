@@ -4,7 +4,7 @@
  * ships labelled "Sign in" — the honest default for guests and for any
  * visitor the backend can't place. For a confirmed signed-in visitor it
  * flips to "Sign out" and becomes a real sign-out: it POSTs
- * /api/auth/logout, then lands on signin.html. Progress still lives in the
+ * /api/auth/logout, then lands on /signin. Progress still lives in the
  * browser for now — this file only owns the session edge.
  */
 (function () {
@@ -29,7 +29,7 @@
       signout.addEventListener("click", function (ev) {
         ev.preventDefault();
         fetch("/api/auth/logout", { method: "POST" }).finally(function () {
-          window.location.assign("signin.html");
+          window.location.assign("/signin");
         });
       });
     })

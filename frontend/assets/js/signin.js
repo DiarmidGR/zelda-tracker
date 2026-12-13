@@ -33,7 +33,7 @@
   // Already signed in? The tracker is the room, not the door.
   fetch("/api/auth/me")
     .then(function (res) {
-      if (res.ok) window.location.replace("index.html");
+      if (res.ok) window.location.replace("/");
     })
     .catch(function () {
       /* Backend unreachable (static preview) — stay put. */
@@ -82,7 +82,7 @@
       password: document.getElementById("signin-password").value,
     })
       .then(function () {
-        window.location.assign("index.html");
+        window.location.assign("/");
       })
       .catch(function (err) {
         showError(signInError, err.message);
@@ -105,7 +105,7 @@
       password: password,
     })
       .then(function () {
-        window.location.assign("index.html");
+        window.location.assign("/");
       })
       .catch(function (err) {
         showError(registerError, err.message);
