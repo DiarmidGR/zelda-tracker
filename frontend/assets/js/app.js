@@ -489,9 +489,8 @@
   }
 
   // Accessible label for the quick-toggle heart button on a card.
-  function heartLabel(piece, isCollected, isDefault) {
+  function heartLabel(piece, isCollected) {
     var base = cap(LBL.item) + " " + piece.id + " (" + piece.location + "): ";
-    if (isDefault) return base + "given by default — always collected";
     return base + (isCollected
       ? "collected — activate to mark as not collected"
       : "not collected — activate to mark as collected");
@@ -502,22 +501,20 @@
   // place whenever the collected set changes.
   function applyCardState(card, piece) {
     var isCollected = collected.has(piece.id);
-    var isDefault = defaultIds.has(piece.id);
     card.classList.toggle("collected", isCollected);
     card.setAttribute("aria-label",
       cap(LBL.item) + " " + piece.id + ": " + piece.location +
       (isCollected ? " (collected)" : " (not collected)") +
       ". Press Enter for details.");
 
+    // Given-by-default pieces carry no heart button (makeCard skips it —
+    // there is nothing to toggle); the collected class and aria-label above
+    // still carry the state.
     var heart = card.querySelector(".card-heart");
+    if (!heart) return;
     heart.textContent = isCollected ? "\u2665" : "\u2661"; // ♥ / ♡
     heart.setAttribute("aria-pressed", String(isCollected));
-    heart.setAttribute("aria-label", heartLabel(piece, isCollected, isDefault));
-    // Given-by-default pieces are fixed: the heart stays filled and says so,
-    // with no pressable affordance — the tooltip carries the reason to the
-    // pointer, the label to screen readers.
-    heart.setAttribute("aria-disabled", String(isDefault));
-    heart.title = isDefault ? "Given by default — always collected" : "";
+    heart.setAttribute("aria-label", heartLabel(piece, isCollected));
   }
 
   // Re-apply card state without re-rendering the grid, so keyboard focus
@@ -559,15 +556,19 @@
 
     // Quick-toggle heart in the corner: marks the piece collected without
     // opening the lightbox. stopPropagation keeps the card's own click
-    // (open details) from firing.
-    var heart = document.createElement("button");
-    heart.type = "button";
-    heart.className = "card-heart";
-    heart.addEventListener("click", function (ev) {
-      ev.stopPropagation();
-      togglePiece(piece.id);
-    });
-    thumbWrap.appendChild(heart);
+    // (open details) from firing. Given-by-default pieces get no heart at
+    // all — they can never be toggled, so the control would be a dead
+    // affordance; the card still reads collected through its state classes.
+    if (!defaultIds.has(piece.id)) {
+      var heart = document.createElement("button");
+      heart.type = "button";
+      heart.className = "card-heart";
+      heart.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        togglePiece(piece.id);
+      });
+      thumbWrap.appendChild(heart);
+    }
 
     var body = document.createElement("div");
     body.className = "card-body";
@@ -732,15 +733,26 @@
   function openLightbox(piece) {
     lightboxPiece = piece;
 
-    elLbImg.src = piece.image;
-    elLbImg.alt = cap(LBL.item) + " " + piece.id + " thumbnail";
-    elLbImg.classList.toggle("sprite", !!piece.sprite);
-    elLbImg.classList.toggle("pixelated", !!piece.pixelated);
+    // The cards show the item art; pieces that carry a location image (the
+    // Minish Cap bottles and tiger scrolls) swap the modal to that image
+    // instead — a location screenshot or the technique banner.
+    var modalImage = piece.locationImage || piece.image;
+    elLbImg.src = modalImage;
+    elLbImg.alt = piece.locationImage
+      ? piece.location
+      : cap(LBL.item) + " " + piece.id + " thumbnail";
+    // Sprite treatment belongs to the item art only — a location screenshot
+    // is a full-bleed render like the heart-piece shots.
+    var itemArt = modalImage === piece.image;
+    elLbImg.classList.toggle("sprite", itemArt && !!piece.sprite);
+    elLbImg.classList.toggle("pixelated", itemArt && !!piece.pixelated);
     // Same intrinsic-size reservation as the cards, so opening the lightbox
     // does not reflow while the image decodes.
-    if (piece.imageWidth && piece.imageHeight) {
-      elLbImg.setAttribute("width", String(piece.imageWidth));
-      elLbImg.setAttribute("height", String(piece.imageHeight));
+    var modalW = piece.locationImage ? piece.locationImageWidth : piece.imageWidth;
+    var modalH = piece.locationImage ? piece.locationImageHeight : piece.imageHeight;
+    if (modalW && modalH) {
+      elLbImg.setAttribute("width", String(modalW));
+      elLbImg.setAttribute("height", String(modalH));
     }
     elLbNum.textContent = "#" + String(piece.id).padStart(2, "0") + " of " + PIECES.length;
     elLbLocation.textContent = piece.location;

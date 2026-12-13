@@ -690,20 +690,6 @@ body {
   color: var(--red);
 }
 
-/* Given-by-default pieces: the heart is fixed — filled, with no pressable
- * affordance. Hover and focus keep the collected red and drop the lift; the
- * focus ring stays so keyboard users still see where they are. */
-.card-heart[aria-disabled="true"] {
-  cursor: default;
-}
-
-.card-heart[aria-disabled="true"]:hover,
-.card-heart[aria-disabled="true"]:focus-visible {
-  color: var(--red);
-  background: rgba(5, 14, 10, 0.75);
-  transform: none;
-}
-
 .card-body {
   padding: 0.8rem 1rem 1rem;
   display: flex;

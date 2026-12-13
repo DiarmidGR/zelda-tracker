@@ -4,7 +4,7 @@ Extract collectibles from the saved Zelda Dungeon wiki pages in source/
 into frontend/assets/js/data.js (as window.ZELDA_GAMES), and copy the
 images into frontend/assets/hearts/<game-id>/.
 
-Five page layouts are supported (per-game "parser" setting):
+Six page layouts are supported (per-game "parser" setting):
   - "gallery"      — heart-piece pages: one <li class="gallerybox"> per piece
                      with "Location: ... Conditions: ... Heart Piece #N: ..." text.
                      Only boxes inside the page's "Locations" section count, so
@@ -31,11 +31,17 @@ Five page layouts are supported (per-game "parser" setting):
                      to keep within them come from cfg["tracked_sections"]
                      (a plain cfg["sections"] list keeps every h3 under the
                      named sections). A "bottles" block appends extra pieces
-                     parsed from a second saved page. Items that also exist on
+                     parsed from a second saved page (heading- or
+                     gallery-based). Items that also exist on
                      a paired collection's page (matched by name, or via
                      per-item aliases) reuse that collection's already-extracted
                      sprite and gain a "sync" reference so the app keeps
                      progress in step across both tabs.
+  - "scrolls"      — the Tiger Scrolls page: one h2 section per technique,
+                     each with a wikitable of Required Items / Get from /
+                     Location lines, a banner screenshot and a one-paragraph
+                     explanation. Cards carry committed custom per-scroll
+                     icons; the banners move to the lightbox as locationImage.
 
 Run from the repo root:
     python3 scripts/extract_data.py
@@ -216,6 +222,12 @@ GAMES = [
         "category_overrides": {
             "Deku Seeds Bullet Bag / Deku-Seed Bag": "Deku-Seed Bag",
         },
+        # Pieces Link already has at the start of the game — the Kokiri Wallet
+        # he carries rupees in, and the Deku-Nut/Deku-Stick bags whose base
+        # capacities he holds from the outset. They count as collected always
+        # and are not toggleable off; names resolve against the extracted
+        # pieces' locations or extraction fails loudly.
+        "default_items": ["Kokiri Wallet", "Initial Deku-Stick Bag", "Initial Deku-Nut Bag"],
         # Upgrades have no light/dark dimension.
         "world": None,
     },
@@ -481,6 +493,117 @@ GAMES = [
         # pieces), so it drops out quietly instead of warning about a box
         # the caption regex cannot match.
         "skip_boxes": ["Full Heart Container"],
+    },
+    {
+        "id": "tmc-items",
+        "game_id": "tmc",
+        "game_title": "The Minish Cap",
+        "html_glob": "The Minish Cap Items*.html",
+        "parser": "items",
+        "title": "The Minish Cap — Items",
+        # Same game as the heart-pieces collection, so the header keeps the
+        # same title artwork and switcher emblem.
+        "title_logo": "assets/titles/tmc.webp",
+        "nav_icon": "assets/icons/tmc.png",
+        # Slingshot emblem beside the Items collection tab — the same emblem
+        # the OoT and ALttP items lists use.
+        "collection_icon": "assets/icons/items.png",
+        "source": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items",
+        # Items are not grouped into heart containers, so there is no
+        # pieces-per-container math for this collection.
+        "pieces_per_container": None,
+        # No heart-piece tracker for item-style collections.
+        "heart_row": False,
+        "labels": {
+            "item": "item",
+            "itemPlural": "items",
+            "collection": "Items",
+        },
+        # The wiki art for this list is GBA pixel art — keep its crisp
+        # edges, like the ALttP lists.
+        "pixel_art": True,
+        # Items have no light/dark dimension.
+        "world": None,
+        # The wiki folds Minish Cap's equipment and inventory into one page
+        # (there is no separate Upgrades page), and it lists far more than
+        # the tracker follows: the Quest Items, Potions and Recovery Items,
+        # Pick-up, and Dungeon Items sections stay out entirely, and within
+        # the tracked sections only these exact wiki headings are kept — the
+        # Bomb Bag, Wallet, Quiver and Light Arrow entries are image
+        # galleries with no prose, so they stay out too, and the generic
+        # Bottle entry is replaced by the four bottles the wiki tracks on its
+        # dedicated Bottles page (see the bottles block below). Every heading
+        # listed here must be found on the page or extraction fails loudly.
+        "tracked_sections": {
+            "Equipment": [
+                "Smith's Sword", "Broken Picori Blade", "White Sword",
+                "Four Sword", "Small Shield", "Mirror Shield", "Grip Ring",
+                "Flippers", "Power Bracelets", "Kinstone Bag",
+            ],
+            "Inventory": [
+                "Bomb", "Remote Bomb", "Boomerang",
+                "Magical Boomerang", "Gust Jar", "Cane of Pacci",
+                "Pegasus Boots", "Bow", "Mole Mitts", "Ocarina of Wind",
+                "Flame Lantern", "Roc's Cape",
+            ],
+        },
+        # The four bottles, sourced from the wiki's dedicated Bottles page —
+        # a gallery with one box per bottle — instead of the Items page's
+        # single generic Bottle entry. Each entry names the box's location
+        # screenshot (saved on the Bottles page itself), the Location line
+        # the box describes (validated against the page), and the display
+        # name the tracker shows, named by where the bottle is found. The
+        # description carries the page's "Required Items" line plus the
+        # walkthrough prose. The Bottles page only carries screenshots, so
+        # the cards show the Items page's bottle sprite instead (shared by
+        # all four bottles, like the wiki's own icon) and the screenshots
+        # move to the lightbox as locationImage.
+        "bottles": {
+            "html_glob": "The Minish Cap Bottles*.html",
+            "source": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Bottles",
+            "layout": "gallery",
+            "sprite_art": "112px-Bottle-mc.png",
+            "pieces": [
+                {"name": "Trilby Highlands Bottle", "location": "Trilby Highlands",
+                 "art": "MCBottle1.png"},
+                {"name": "Lake Hylia Bottle", "location": "Lake Hylia",
+                 "art": "MCBottle2.PNG"},
+                {"name": "Eastern Hills Bottle", "location": "Eastern Hills",
+                 "art": "MCBottle3.PNG"},
+                {"name": "Lon Lon Ranch Bottle", "location": "Lon Lon Ranch",
+                 "art": "MCBottle4.PNG"},
+            ],
+        },
+        # No sync collection: the wiki has no Minish Cap Upgrades page to
+        # pair these items against. Smith's Sword is the opening story
+        # gift (Master Smith hands it over), not worn from the outset, so
+        # it is earned progress rather than given by default.
+    },
+    {
+        "id": "tmc-scrolls",
+        "game_id": "tmc",
+        "game_title": "The Minish Cap",
+        "html_glob": "Tiger Scroll*.html",
+        "parser": "scrolls",
+        "title": "The Minish Cap — Tiger Scrolls",
+        # Same game as the heart-pieces and items collections, so the header
+        # keeps the same title artwork and switcher emblem.
+        "title_logo": "assets/titles/tmc.webp",
+        "nav_icon": "assets/icons/tmc.png",
+        # Rolled-scroll emblem beside the Tiger Scrolls collection tab —
+        # the wiki's Tiger Scrolls infobox sprite, saved as-is.
+        "collection_icon": "assets/icons/scroll.png",
+        "source": "https://www.zeldadungeon.net/wiki/Tiger_Scroll",
+        # Scrolls are not grouped into heart containers.
+        "pieces_per_container": None,
+        # No heart-piece tracker for scroll-style collections.
+        "heart_row": False,
+        "labels": {
+            "item": "tiger scroll",
+            "itemPlural": "tiger scrolls",
+            "collection": "Tiger Scrolls",
+        },
+        "world": None,
     },
     {
         "id": "tp-heartpieces",
@@ -995,22 +1118,40 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
 
 def parse_bottles_pieces(cfg: dict, bottles_cfg: dict, files_dir: Path,
                          hearts_dir: Path, start_id: int) -> list[dict]:
-    """The Switch 2 bottle collection. The Items page's bottle section lists
-    what bottles can hold and predates the remake's fifth bottle, so the five
-    bottles are sourced from the wiki's dedicated Ocarina of Time Bottles
-    page instead: each entry in bottles_cfg["pieces"] names the page section
-    that describes one acquisition (its prose becomes the description), the
-    display name the tracker shows (named by where the bottle is acquired),
-    and the artwork filename on the Items page. The artwork shows the
-    bottle's content at acquisition — filled bottles carry their contents'
-    Switch 2 icons, the rest use the empty-bottle icon — because the Bottles
-    page itself carries only screenshots and maps, while the bottle icons
-    live with the Items page's other icons."""
+    """Bottle pieces appended to an items collection from a second wiki page.
+
+    Two page layouts, chosen by bottles_cfg["layout"] (default "headings"):
+
+    - "headings" (the OoT Switch 2 bottles): the Items page's bottle section
+      lists what bottles can hold and predates the remake's fifth bottle, so
+      the five bottles are sourced from the wiki's dedicated Ocarina of Time
+      Bottles page instead: each entry in bottles_cfg["pieces"] names the page
+      section that describes one acquisition (its prose becomes the
+      description), the display name the tracker shows (named by where the
+      bottle is acquired), and the artwork filename on the Items page. The
+      artwork shows the bottle's content at acquisition — filled bottles carry
+      their contents' Switch 2 icons, the rest use the empty-bottle icon —
+      because the Bottles page itself carries only screenshots and maps, while
+      the bottle icons live with the Items page's other icons.
+
+    - "gallery" (the Minish Cap bottles): the Bottles page is a gallery with
+      one box per bottle, each pairing a location screenshot with its
+      "Location" and "Required Items" lines and the acquisition prose. Each
+      entry names the screenshot artwork (saved on the Bottles page itself),
+      the Location line the box describes — validated against the page, so a
+      reordered or edited page can't silently mislabel a bottle — and the
+      display name the tracker shows (named by where the bottle is found).
+      The description carries the page's "Required Items" line plus the
+      walkthrough prose. The page only carries screenshots, so when the
+      config names a sprite_art (the Items page's bottle icon), the cards
+      show that shared sprite and the screenshots move to the lightbox as
+      locationImage."""
     html_files = sorted(SRC.glob(bottles_cfg["html_glob"]))
     if len(html_files) != 1:
         sys.exit(f"{cfg['id']}: expected 1 html file matching "
                  f"{bottles_cfg['html_glob']!r}, found {len(html_files)}")
-    raw = html_files[0].read_text(encoding="utf-8")
+    bottles_html = html_files[0]
+    raw = bottles_html.read_text(encoding="utf-8")
 
     start = raw.find('<div class="mw-content-ltr mw-parser-output"')
     if start == -1:
@@ -1019,59 +1160,235 @@ def parse_bottles_pieces(cfg: dict, bottles_cfg: dict, files_dir: Path,
     catlinks = raw.find('<div id="catlinks"', start)
     body = raw[start:catlinks] if catlinks != -1 else raw[start:]
 
-    # h2 and h3 headings both delimit a bottle's section, so the last bottle
-    # stops at the page's next h2 rather than running into the footer.
-    head_re = re.compile(
-        r'<h([23])>(?:(?!</h)[\s\S])*?<span class="mw-headline" id="([^"]+)">([\s\S]*?)</span>')
-    heads = [{"title": strip_tags(m.group(3)), "anchor": m.group(2),
-              "pos": m.start(), "end": m.end()} for m in head_re.finditer(body)]
-    if not heads:
-        sys.exit(f"{cfg['id']}: bottles page has no section headings — "
-                 f"parser needs updating?")
+    layout = bottles_cfg.get("layout", "headings")
+    if layout == "gallery":
+        # Each gallery box is one bottle; the box text after the split runs
+        # to the next box (or the page end for the last one).
+        boxes = body.split('<li class="gallerybox"')[1:]
+        if not boxes:
+            sys.exit(f"{cfg['id']}: bottles page has no gallery boxes — "
+                     f"parser needs updating?")
+        bottles_files = bottles_html.with_name(bottles_html.stem + "_files")
+        if not bottles_files.is_dir():
+            sys.exit(f"{cfg['id']}: missing asset directory {bottles_files.name}")
+    elif layout == "headings":
+        # h2 and h3 headings both delimit a bottle's section, so the last
+        # bottle stops at the page's next h2 rather than running into the
+        # footer.
+        head_re = re.compile(
+            r'<h([23])>(?:(?!</h)[\s\S])*?<span class="mw-headline" id="([^"]+)">([\s\S]*?)</span>')
+        heads = [{"title": strip_tags(m.group(3)), "anchor": m.group(2),
+                  "pos": m.start(), "end": m.end()} for m in head_re.finditer(body)]
+        if not heads:
+            sys.exit(f"{cfg['id']}: bottles page has no section headings — "
+                     f"parser needs updating?")
+    else:
+        sys.exit(f"{cfg['id']}: unknown bottles layout {layout!r}")
+
+    # A configured sprite_art (the Items page's bottle icon) becomes the card
+    # art for every bottle; the screenshots stay saved under their slug names
+    # and move to the lightbox. Saved once, shared by all the pieces.
+    sprite_dest = None
+    sprite_art_name = bottles_cfg.get("sprite_art")
+    if sprite_art_name:
+        sprite_src = files_dir / sprite_art_name
+        if not sprite_src.exists():
+            sys.exit(f"{cfg['id']}: bottle sprite artwork not saved locally: "
+                     f"{sprite_art_name}")
+        sprite_dest = hearts_dir / "bottle.png"
+        shutil.copyfile(sprite_src, sprite_dest)
+    sprite_size = image_size(sprite_dest) if sprite_dest else None
 
     pieces = []
     piece_id = start_id
     for entry in bottles_cfg["pieces"]:
-        heading = entry["heading"]
-        idx = next((i for i, h in enumerate(heads) if h["title"] == heading), None)
-        if idx is None:
-            sys.exit(f"{cfg['id']}: bottles page is missing section {heading!r} — "
-                     f"fix the bottle config")
-        h = heads[idx]
-        after = [x["pos"] for x in heads[idx + 1:]]
-        chunk = body[h["end"]:after[0] if after else len(body)]
+        if layout == "gallery":
+            art_name = entry["art"]
+            box = next((b for b in boxes if art_name in b), None)
+            if box is None:
+                sys.exit(f"{cfg['id']}: bottles page gallery has no box for "
+                         f"artwork {art_name!r} — fix the bottle config")
+            gt = re.search(r'<div class="gallerytext"[^>]*>([\s\S]*?)</div>', box)
+            if not gt:
+                sys.exit(f"{cfg['id']}: gallery box for {art_name!r} carries "
+                         f"no gallerytext — parser needs updating?")
+            text = strip_tags(gt.group(1))
+            # The box must open with the Location line the config names.
+            expected = f"Location: {entry['location']}."
+            if not text.startswith(expected):
+                sys.exit(f"{cfg['id']}: gallery box for {art_name!r} does not "
+                         f"start with {expected!r} — it reads {text[:60]!r}…")
+            req_at = text.find("Required Items: ")
+            if req_at == -1:
+                sys.exit(f"{cfg['id']}: gallery box for {art_name!r} has no "
+                         f"'Required Items' line — parser needs updating?")
+            description = text[req_at:]
+            art = bottles_files / art_name
+            if not art.exists():
+                sys.exit(f"{cfg['id']}: bottle artwork not saved locally: {art_name}")
+            anchor = None
+            # Cards carry the shared bottle sprite when one is configured;
+            # without one the gallery screenshot itself is the card art.
+            sprite, pixelated = (True, True) if sprite_dest else (False, False)
+        else:
+            heading = entry["heading"]
+            idx = next((i for i, h in enumerate(heads) if h["title"] == heading), None)
+            if idx is None:
+                sys.exit(f"{cfg['id']}: bottles page is missing section {heading!r} — "
+                         f"fix the bottle config")
+            h = heads[idx]
+            after = [x["pos"] for x in heads[idx + 1:]]
+            chunk = body[h["end"]:after[0] if after else len(body)]
 
-        description = " ".join(t for t in
-                               (strip_tags(p) for p in re.findall(r"<p>([\s\S]*?)</p>", chunk))
-                               if t)
-        if not description:
-            sys.exit(f"{cfg['id']}: no description for bottle section {heading!r}")
+            description = " ".join(t for t in
+                                   (strip_tags(p) for p in re.findall(r"<p>([\s\S]*?)</p>", chunk))
+                                   if t)
+            if not description:
+                sys.exit(f"{cfg['id']}: no description for bottle section {heading!r}")
 
-        art = files_dir / entry["art"]
-        if not art.exists():
-            sys.exit(f"{cfg['id']}: bottle artwork not saved locally: {entry['art']}")
+            art = files_dir / entry["art"]
+            if not art.exists():
+                sys.exit(f"{cfg['id']}: bottle artwork not saved locally: {entry['art']}")
+            anchor = h["anchor"]
+            sprite, pixelated = True, False
+
         slug = re.sub(r"[^a-z0-9]+", "-", entry["name"].lower()).strip("-")
         ext = art.suffix.lower()
         dest_img = hearts_dir / f"{slug}{ext}"
         shutil.copyfile(art, dest_img)
-        size = image_size(dest_img)
+        shot_size = image_size(dest_img)
+        # With a sprite configured the card art is the sprite and the
+        # screenshot becomes the lightbox locationImage; without one the
+        # screenshot stays the card art and there is no locationImage.
+        if sprite_dest:
+            image_path = f"assets/hearts/{cfg['id']}/{sprite_dest.name}"
+            img_size = sprite_size
+            loc_image = f"assets/hearts/{cfg['id']}/{slug}{ext}"
+        else:
+            image_path = f"assets/hearts/{cfg['id']}/{slug}{ext}"
+            img_size = shot_size
+            loc_image = None
 
         pieces.append({
             "id": piece_id,
-            "image": f"assets/hearts/{cfg['id']}/{slug}{ext}",
-            "imageWidth": size[0] if size else None,
-            "imageHeight": size[1] if size else None,
+            "image": image_path,
+            "imageWidth": img_size[0] if img_size else None,
+            "imageHeight": img_size[1] if img_size else None,
+            "locationImage": loc_image,
+            "locationImageWidth": shot_size[0] if loc_image and shot_size else None,
+            "locationImageHeight": shot_size[1] if loc_image and shot_size else None,
             "location": entry["name"],
-            "locationUrl": bottles_cfg["source"] + "#" + quote(h["anchor"]),
+            # Gallery boxes carry no anchors, so the link lands on the page.
+            "locationUrl": bottles_cfg["source"] + ("#" + quote(anchor) if anchor else ""),
             "conditions": [],
             "conditionText": "",
             "world": None,
             "category": "Bottles",
             "description": description,
-            "sprite": True,
-            "pixelated": False,
+            "sprite": sprite,
+            "pixelated": pixelated,
         })
         piece_id += 1
+    return pieces
+
+
+def parse_scroll_pieces(cfg: dict, raw: str, files_dir: Path,
+                        hearts_dir: Path) -> list[dict]:
+    """Tiger Scrolls page: one h2 section per Blade Brother technique.
+
+    Each section pairs the technique's name with a wikitable carrying its
+    Required Items / Get from / Location lines, a banner screenshot of the
+    technique, and a one-paragraph explanation. The cards carry committed
+    custom per-scroll icons (user-made artwork under each slug's name, not
+    wiki-sourced), while the wiki banners move to the lightbox as
+    locationImage.
+    """
+    start = raw.find('<div class="mw-content-ltr mw-parser-output"')
+    if start == -1:
+        sys.exit(f"{cfg['id']}: no parser-output div found — is this the right saved page?")
+    catlinks = raw.find('<div id="catlinks"', start)
+    body = raw[start:catlinks] if catlinks != -1 else raw[start:]
+
+    head_re = re.compile(
+        r'<h2>(?:(?!</h)[\s\S])*?<span class="mw-headline" id="([^"]+)">([\s\S]*?)</span>')
+    heads = [{"title": strip_tags(m.group(2)), "anchor": m.group(1),
+              "pos": m.start(), "end": m.end()} for m in head_re.finditer(body)]
+    if not heads:
+        sys.exit(f"{cfg['id']}: no technique headings found — parser needs updating?")
+
+    def row(table: str, label: str) -> str:
+        """The text of one wikitable row, past its bold label."""
+        head = f"<b>{label}</b>"
+        at = table.find(head)
+        if at == -1:
+            return ""
+        end = table.find("</td>", at + len(head))
+        return strip_tags(table[at + len(head):end])
+
+    pieces = []
+    for i, h in enumerate(heads):
+        after = [x["pos"] for x in heads[i + 1:]]
+        chunk = body[h["end"]:after[0] if after else len(body)]
+        table_m = re.search(r'<table class="wikitable"[\s\S]*?</table>', chunk)
+        if not table_m:
+            sys.exit(f"{cfg['id']}: section {h['title']!r} has no info table — "
+                     f"parser needs updating?")
+        table = table_m.group(0)
+        art_m = re.search(r'<figure[^>]*>[\s\S]*?<img src="[^"]*/([^"]+)"', table)
+        if not art_m:
+            sys.exit(f"{cfg['id']}: section {h['title']!r} has no banner artwork")
+        art = files_dir / art_m.group(1)
+        if not art.exists():
+            sys.exit(f"{cfg['id']}: banner artwork not saved locally: {art_m.group(1)}")
+
+        required = row(table, "Required Items:")
+        get_from = row(table, "Get from&#160;:")
+        location = row(table, "Location&#160;:")
+        for label, value in (("Required Items", required), ("Get from", get_from),
+                             ("Location", location)):
+            if not value:
+                sys.exit(f"{cfg['id']}: section {h['title']!r} is missing its "
+                         f"{label!r} line — parser needs updating?")
+
+        description = " ".join(t for t in
+                               (strip_tags(li) for li in re.findall(r"<li>([\s\S]*?)</li>", chunk))
+                               if t)
+        if not description:
+            sys.exit(f"{cfg['id']}: no description for scroll {h['title']!r}")
+
+        slug = re.sub(r"[^a-z0-9]+", "-", h["title"].lower()).strip("-")
+        # The wiki banner becomes the lightbox image under the -banner name;
+        # the slug name belongs to the committed custom card icon.
+        dest_img = hearts_dir / f"{slug}-banner.png"
+        shutil.copyfile(art, dest_img)
+        shot_size = image_size(dest_img)
+        icon = hearts_dir / f"{slug}.png"
+        if not icon.exists():
+            sys.exit(f"{cfg['id']}: missing custom scroll icon {slug}.png — "
+                     f"the card icons are committed artwork, not wiki-sourced")
+        icon_size = image_size(icon)
+
+        pieces.append({
+            "id": i + 1,
+            "image": f"assets/hearts/{cfg['id']}/{slug}.png",
+            "imageWidth": icon_size[0] if icon_size else None,
+            "imageHeight": icon_size[1] if icon_size else None,
+            "locationImage": f"assets/hearts/{cfg['id']}/{slug}-banner.png",
+            "locationImageWidth": shot_size[0] if shot_size else None,
+            "locationImageHeight": shot_size[1] if shot_size else None,
+            "location": h["title"],
+            # Technique anchors on the shared page, like the bottles'.
+            "locationUrl": cfg["source"] + "#" + quote(h["anchor"]),
+            "conditions": [f"Required Items: {required}",
+                           f"Get from: {get_from}",
+                           f"Location: {location}"],
+            "conditionText": f"Required Items: {required}",
+            "world": None,
+            "category": None,
+            "description": description,
+            "sprite": True,
+            "pixelated": True,
+        })
     return pieces
 
 
@@ -1325,12 +1642,16 @@ def extract_game(cfg: dict, registry: dict) -> dict:
         sync_pieces = registry[sync_cfg]["heartPieces"] if sync_cfg else []
         pieces = parse_items_pieces(cfg, raw, files_dir, hearts_dir, sync_pieces)
         # Some item collections append pieces sourced from a second page
-        # (the OoT bottles come from the wiki's dedicated Bottles page); the
-        # artwork for those still comes from this page's saved icons.
+        # (the OoT and Minish Cap bottles come from the wiki's dedicated
+        # Bottles pages); the OoT artwork still comes from this page's saved
+        # icons, while the Minish Cap screenshots come from the Bottles
+        # page's own saved files.
         bottles_cfg = cfg.get("bottles")
         if bottles_cfg:
             pieces.extend(parse_bottles_pieces(cfg, bottles_cfg, files_dir,
                                                hearts_dir, len(pieces) + 1))
+    elif parser == "scrolls":
+        pieces = parse_scroll_pieces(cfg, raw, files_dir, hearts_dir)
     else:
         sys.exit(f"{cfg['id']}: unknown parser {parser!r}")
 

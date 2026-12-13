@@ -29,7 +29,7 @@ new Function("window", fs.readFileSync(path.join(web, "assets/js/data.js"), "utf
 const games = window.ZELDA_GAMES;
 if (!Array.isArray(games) || games.length < 2) fail("window.ZELDA_GAMES missing or malformed");
 
-const expectedCounts = { "alttp-heartpieces": 24, "tp-heartpieces": 45, "oot-heartpieces": 36, "alttp-upgrades": 18, "oot-skulltulas": 100, "oot-items": 55, "tww-heartpieces": 44, "tmc-heartpieces": 44, "ss-heartpieces": 24 };
+const expectedCounts = { "alttp-heartpieces": 24, "tp-heartpieces": 45, "oot-heartpieces": 36, "alttp-upgrades": 18, "oot-skulltulas": 100, "oot-items": 55, "tww-heartpieces": 44, "tmc-heartpieces": 44, "tmc-items": 26, "tmc-scrolls": 8, "ss-heartpieces": 24 };
 const gameIds = new Set();
 const groupTitles = new Map();
 const groupIcons = new Map();
@@ -42,11 +42,11 @@ for (const g of games || []) {
     "heartRow", "gameId", "gameTitle", "labels", "heartPieces"]) {
     if (!(f in g)) fail(`game ${g.id}: missing field "${f}"`);
   }
-  const expectedGameId = { "alttp-heartpieces": "alttp", "tp-heartpieces": "tp", "oot-heartpieces": "oot", "alttp-upgrades": "alttp", "oot-skulltulas": "oot", "oot-items": "oot", "tww-heartpieces": "tww", "tmc-heartpieces": "tmc", "ss-heartpieces": "ss" };
+  const expectedGameId = { "alttp-heartpieces": "alttp", "tp-heartpieces": "tp", "oot-heartpieces": "oot", "alttp-upgrades": "alttp", "oot-skulltulas": "oot", "oot-items": "oot", "tww-heartpieces": "tww", "tmc-heartpieces": "tmc", "tmc-items": "tmc", "tmc-scrolls": "tmc", "ss-heartpieces": "ss" };
   if (expectedGameId[g.id] !== undefined && g.gameId !== expectedGameId[g.id]) {
     fail(`game ${g.id}: expected game group "${expectedGameId[g.id]}", got "${g.gameId}"`);
   }
-  const expectedHeartRow = { "alttp-heartpieces": true, "tp-heartpieces": true, "oot-heartpieces": true, "alttp-upgrades": false, "oot-skulltulas": false, "oot-items": false, "tww-heartpieces": true, "tmc-heartpieces": true, "ss-heartpieces": true };
+  const expectedHeartRow = { "alttp-heartpieces": true, "tp-heartpieces": true, "oot-heartpieces": true, "alttp-upgrades": false, "oot-skulltulas": false, "oot-items": false, "tww-heartpieces": true, "tmc-heartpieces": true, "tmc-items": false, "tmc-scrolls": false, "ss-heartpieces": true };
   if (expectedHeartRow[g.id] !== undefined && g.heartRow !== expectedHeartRow[g.id]) {
     fail(`game ${g.id}: expected heartRow ${expectedHeartRow[g.id]}, got ${g.heartRow}`);
   }
@@ -73,7 +73,7 @@ for (const g of games || []) {
       fail(`game ${g.id}: missing label "${f}"`);
     }
   }
-  const expectedPer = { "alttp-heartpieces": 4, "tp-heartpieces": 5, "oot-heartpieces": 4, "alttp-upgrades": null, "oot-skulltulas": null, "oot-items": null, "tww-heartpieces": 4, "tmc-heartpieces": 4, "ss-heartpieces": 4 };
+  const expectedPer = { "alttp-heartpieces": 4, "tp-heartpieces": 5, "oot-heartpieces": 4, "alttp-upgrades": null, "oot-skulltulas": null, "oot-items": null, "tww-heartpieces": 4, "tmc-heartpieces": 4, "tmc-items": null, "tmc-scrolls": null, "ss-heartpieces": 4 };
   if (expectedPer[g.id] !== undefined && g.piecesPerContainer !== expectedPer[g.id]) {
     fail(`game ${g.id}: expected ${expectedPer[g.id]} pieces per container, got ${g.piecesPerContainer}`);
   }
@@ -122,6 +122,7 @@ ok("all sync references point at known collections");
 //     can't mask a regression), and no other collection may declare any.
 const expectedDefaults = {
   "oot-items": ["Kokiri Tunic", "Kokiri Boots"],
+  "oot-upgrades": ["Kokiri Wallet", "Initial Deku-Stick Bag", "Initial Deku-Nut Bag"],
   "alttp-upgrades": ["Green Jerkin"],
   "alttp-items": ["Green Jerkin"],
 };

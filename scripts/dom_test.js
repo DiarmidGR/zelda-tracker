@@ -433,19 +433,15 @@ assert(upgThumbImg.classList.contains("pixelated"),
   "ALttP upgrades are pixel art and keep the pixelated treatment");
 
 // Green Jerkin is given by default: Link starts with it, so it counts as
-// collected from the outset and its heart is fixed.
+// collected from the outset — and its card carries no heart toggle at all,
+// since there is nothing to toggle.
 assert(byId["count-collected"].textContent === "1",
   "upgrades progress starts at the default Green Jerkin");
 const jerkinCard = cards().find((c) => c.dataset.id === "14");
-const jerkinHeart = jerkinCard.querySelector(".card-heart");
-assert(jerkinHeart.textContent === "\u2665", "the default Green Jerkin shows a filled heart");
-assert(jerkinHeart.getAttribute("aria-disabled") === "true",
-  "the default Green Jerkin's heart is marked fixed");
-assert(jerkinHeart.getAttribute("aria-label").includes("given by default"),
-  "the fixed heart's label says it is given by default");
-jerkinHeart.click();
-assert(byId["count-collected"].textContent === "1",
-  "clicking the fixed heart changes nothing");
+assert(jerkinCard.querySelector(".card-heart") === null,
+  "the default Green Jerkin's card carries no heart toggle");
+assert(jerkinCard.classList.contains("collected"),
+  "the default Green Jerkin's card still reads as collected");
 
 // The fixed piece in the lightbox: a Given by default tag and a toggle that
 // states the fact instead of offering an action.
@@ -543,9 +539,8 @@ assert(byId["world-filter"].hidden === true, "world filter hidden for items");
 assert(store["zelda-tracker-game"] === "alttp-items", "items game persisted to localStorage");
 assert(byId["count-collected"].textContent === "1",
   "items progress starts at the default Green Jerkin");
-const jerkinItemHeart = cards().find((c) => c.dataset.id === "8").querySelector(".card-heart");
-assert(jerkinItemHeart.getAttribute("aria-disabled") === "true",
-  "the default Green Jerkin's heart is fixed on the items tab too");
+assert(cards().find((c) => c.dataset.id === "8").querySelector(".card-heart") === null,
+  "the default Green Jerkin has no heart toggle on the items tab either");
 
 // Every item card carries exactly one category tag: Equipment or Inventory.
 assert(cards().every((c) => {
@@ -796,16 +791,32 @@ assert(seedTag !== null && seedTag.textContent === "Deku-Seed Bag",
 
 assert(store[OOT_UPGRADES_KEY] === undefined, "OoT Upgrades progress starts empty");
 
+// The three given-by-default pieces — Kokiri Wallet, Initial Deku-Stick Bag,
+// Initial Deku-Nut Bag: Link starts with them, so they count from the outset
+// and carry no heart toggle.
+assert(byId["count-collected"].textContent === "3",
+  "OoT Upgrades progress starts at the three given pieces");
+["7", "10", "25"].forEach(function (id) {
+  const givenCard = cards().find((c) => c.dataset.id === id);
+  assert(givenCard.querySelector(".card-heart") === null,
+    "the given upgrade #" + id + " carries no heart toggle");
+  assert(givenCard.classList.contains("collected"),
+    "the given upgrade #" + id + " still reads as collected");
+});
+
 // Completion counts on the tabs themselves
 const ootUpgTab = byId["collection-switch"].children.find((b) => b.dataset.collection === "oot-upgrades");
 const ootCount = ootUpgTab.querySelector(".tab-count");
-assert(ootCount.textContent === "0/27", "OoT Upgrades tab shows its completion count");
+assert(ootCount.textContent === "3/27",
+  "OoT Upgrades tab counts its three given pieces from the start");
 byId["btn-all"].click();
 assert(ootCount.textContent === "27/27" && ootCount.classList.contains("complete"),
   "mark-all fills the tab count and flags the collection complete");
 byId["btn-reset"].click();
-assert(ootCount.textContent === "0/27" && !ootCount.classList.contains("complete"),
-  "reset clears the tab count and the complete flag");
+assert(ootCount.textContent === "3/27" && !ootCount.classList.contains("complete"),
+  "reset clears the tab count back to the three given pieces");
+assert(JSON.parse(store[OOT_UPGRADES_KEY]).length === 3,
+  "the reset leaves only the three given pieces in the OoT Upgrades store");
 const gsCount = byId["collection-switch"].children.find((b) => b.dataset.collection === "oot-skulltulas")
   .querySelector(".tab-count");
 assert(gsCount.textContent === "0/100", "sibling tabs carry their own counts");
@@ -842,17 +853,17 @@ assert(ootItemsIcon && ootItemsIcon.getAttribute("src") === "assets/icons/items.
   "OoT Items tab shows the slingshot emblem");
 
 // The two given-by-default pieces — Kokiri Tunic and Kokiri Boots, worn from
-// the outset: counted from the start, fixed on their cards, and kept out of
-// the "not collected" filter.
+// the outset: counted from the start, no heart toggle on their cards (they
+// cannot be toggled), and kept out of the "not collected" filter.
 assert(byId["count-collected"].textContent === "2",
   "OoT Items progress starts at the two given pieces");
-const tunicCard = cards().find((c) => c.dataset.id === "25");
-const tunicHeart = tunicCard.querySelector(".card-heart");
-assert(tunicHeart.textContent === "\u2665" && tunicHeart.getAttribute("aria-disabled") === "true",
-  "Kokiri Tunic shows a filled, fixed heart");
-tunicHeart.click();
-assert(byId["count-collected"].textContent === "2",
-  "clicking the fixed heart changes nothing");
+["25", "38"].forEach(function (id) {
+  const givenCard = cards().find((c) => c.dataset.id === id);
+  assert(givenCard.querySelector(".card-heart") === null,
+    "the given piece #" + id + " carries no heart toggle");
+  assert(givenCard.classList.contains("collected"),
+    "the given piece #" + id + " still reads as collected");
+});
 statusBtns[2].click(); // remaining
 assert(cards().length === 53, "the not-collected filter leaves the given pieces out");
 statusBtns[0].click(); // back to all
@@ -895,6 +906,7 @@ byId["lightbox-close"].click();
 
 // The given piece in the lightbox: a Given by default tag and a toggle that
 // states the fact instead of offering an action.
+const tunicCard = cards().find((c) => c.dataset.id === "25");
 tunicCard.click();
 assert(byId["lightbox-tags"].children.some((t) => t.textContent === "Given by default"),
   "the given piece's lightbox carries a Given by default tag");
@@ -922,13 +934,14 @@ assert(cards().find((c) => c.dataset.id === "13").classList.contains("collected"
   "OoT Upgrades tab shows the mirrored Silver Scale as collected");
 const ootUpgSilverHeart = cards().find((c) => c.dataset.id === "13").querySelector(".card-heart");
 ootUpgSilverHeart.click();
-assert(JSON.parse(store[OOT_UPGRADES_KEY]).length === 0,
-  "un-toggling clears the OoT Upgrades store");
+const ootUpgAfterUntoggle = JSON.parse(store[OOT_UPGRADES_KEY]);
+assert(ootUpgAfterUntoggle.length === 3 && !ootUpgAfterUntoggle.includes(13),
+  "un-toggling leaves the OoT Upgrades store with only the three given pieces");
 assert(!JSON.parse(store[OOT_ITEMS_KEY]).includes(49),
   "un-toggling mirrors back onto the OoT Items tab");
 
 // Mark all on items: all 55 items collected; the five paired upgrades
-// follow, the other 22 upgrades don't.
+// follow, the other 19 upgrades don't (three of those are the given ones).
 const ootItemsBtn2 = byId["collection-switch"].children.find((b) => b.dataset.collection === "oot-items");
 ootItemsBtn2.click();
 byId["btn-all"].click();
@@ -937,9 +950,9 @@ assert(byId["complete-banner"].hidden === false, "completion banner appears at 5
 assert(byId["complete-text"].textContent.includes("Items"),
   "completion banner uses the items collection name");
 const ootUpgStore = JSON.parse(store[OOT_UPGRADES_KEY]);
-assert(ootUpgStore.length === 5 &&
-  [13, 14, 22, 23, 24].every((id) => ootUpgStore.includes(id)),
-  "mark-all mirrors the 5 paired pieces onto OoT Upgrades");
+assert(ootUpgStore.length === 8 &&
+  [7, 10, 25, 13, 14, 22, 23, 24].every((id) => ootUpgStore.includes(id)),
+  "mark-all mirrors the 5 paired pieces onto OoT Upgrades alongside its three given pieces");
 
 // Reset on items clears the mirrored upgrades pieces too.
 byId["btn-reset"].click();
@@ -947,8 +960,9 @@ assert(JSON.parse(store[OOT_ITEMS_KEY]).length === 2 &&
   JSON.parse(store[OOT_ITEMS_KEY]).includes(25) &&
   JSON.parse(store[OOT_ITEMS_KEY]).includes(38),
   "reset clears OoT Items progress but keeps the two given pieces");
-assert(JSON.parse(store[OOT_UPGRADES_KEY]).length === 0,
-  "reset mirrors onto the OoT Upgrades tab");
+const ootUpgAfterReset = JSON.parse(store[OOT_UPGRADES_KEY]);
+assert(ootUpgAfterReset.length === 3 && !ootUpgAfterReset.includes(13),
+  "reset mirrors the cleared state onto the OoT Upgrades tab, keeping its three given pieces");
 
 /* ------------------------------------------------------------------ *
  * URL hash mirrors the selection; the site title never changes        *
@@ -1119,9 +1133,11 @@ assert(tmcGameBtn.textContent === "The Minish Cap" &&
   "The Minish Cap game tab shows its label and nav icon");
 tmcGameBtn.click();
 
-assert(byId["collection-switch"].children.length === 1 &&
-  byId["collection-switch"].children[0].dataset.collection === "tmc-heartpieces",
-  "TMC collection switcher shows only the Heart Pieces tab");
+assert(byId["collection-switch"].children.length === 3 &&
+  byId["collection-switch"].children[0].dataset.collection === "tmc-heartpieces" &&
+  byId["collection-switch"].children[1].dataset.collection === "tmc-items" &&
+  byId["collection-switch"].children[2].dataset.collection === "tmc-scrolls",
+  "TMC collection switcher offers the Heart Pieces, Items and Tiger Scrolls tabs");
 assert(byId["collection-switch"].children[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
   "TMC Heart Pieces tab shows the heart-container emblem");
 
@@ -1183,6 +1199,157 @@ assert(byId["stats-note"].textContent.includes("11 extra heart containers"),
 assert(byId["complete-banner"].hidden === false, "completion banner appears at 44/44");
 byId["btn-reset"].click();
 assert(byId["count-collected"].textContent === "0", "reset clears TMC progress");
+
+// The Minish Cap wiki folds equipment and inventory into one Items page
+// (there is no separate Upgrades page), so TMC pairs its Heart Pieces tab
+// with an Items tab covering the Equipment and Inventory sections.
+const TMC_ITEMS_KEY = "zelda-tracker-collected:tmc-items";
+const tmcItemsBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "tmc-items");
+assert(tmcItemsBtn !== undefined && tmcItemsBtn.querySelector(".tab-label").textContent === "Items",
+  "TMC collection switcher offers the Items tab");
+tmcItemsBtn.click();
+
+assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker for TMC items");
+assert(logo.getAttribute("src") === "assets/titles/tmc.webp",
+  "header logo keeps TMC artwork for its Items tab");
+assert(cards().length === 26, "TMC items grid renders 26 cards");
+assert(tmcItemsBtn.querySelector(".collection-icon")?.getAttribute("src") === "assets/icons/items.png",
+  "TMC Items tab shows the slingshot emblem");
+assert(byId["heart-row"].hidden === true, "heart-row tracker hidden for TMC items");
+assert(byId["stats-total"].textContent === "/ 26", "TMC items stats total reads / 26");
+assert(byId["stats-label"].textContent === "Items", "stats label switches to Items");
+assert(byId["result-count"].textContent.includes("items"), "result count says items");
+assert(byId["world-filter"].hidden === true, "world filter hidden for TMC items");
+assert(store["zelda-tracker-game"] === "tmc-items", "TMC items game persisted to localStorage");
+
+// No given-by-default pieces: Smith's Sword is an opening story gift rather
+// than something Link starts with, so every card carries its heart toggle.
+assert(byId["count-collected"].textContent === "0", "TMC items start with nothing collected");
+assert(cards().every((c) => c.querySelector(".card-heart") !== null),
+  "every TMC item card carries a heart toggle");
+
+// Every item card carries exactly one category tag: Equipment, Inventory or
+// Bottles (the four bottles come from the wiki's dedicated Bottles page).
+assert(cards().every((c) => {
+  const tags = c.querySelectorAll(".tag");
+  return tags.length === 1 &&
+    (tags[0].textContent === "Equipment" || tags[0].textContent === "Inventory" ||
+     tags[0].textContent === "Bottles");
+}), "every TMC item card carries an Equipment, Inventory or Bottles category tag");
+
+// TMC item art is GBA pixel art, so thumbnails keep the pixelated treatment.
+const tmcItemThumbImg = cards()[0].querySelector(".card-thumb")
+  .children.find((c) => c.tagName === "IMG");
+assert(tmcItemThumbImg.classList.contains("pixelated"),
+  "TMC items are pixel art and keep the pixelated treatment");
+
+// The four bottles are appended after the tracked items and come from the
+// wiki's dedicated Bottles page, which only carries screenshots: the cards
+// show the shared bottle sprite as a centred pixel-art thumbnail, and the
+// location screenshots move to the lightbox.
+const tmcBottleCards = cards().slice(22);
+assert(tmcBottleCards.length === 4, "the last four TMC item cards are the bottles");
+assert(tmcBottleCards.map((c) => c.querySelector(".card-loc").textContent).join("|") ===
+  "Trilby Highlands Bottle|Lake Hylia Bottle|Eastern Hills Bottle|Lon Lon Ranch Bottle",
+  "the four bottles are named after the places they are found");
+assert(tmcBottleCards.every((c) => c.querySelector(".tag").textContent === "Bottles"),
+  "each bottle card carries the Bottles category tag");
+assert(tmcBottleCards.every((c) => c.querySelector(".card-thumb").classList.contains("sprite")),
+  "bottle cards show the bottle sprite in the centred sprite layout");
+assert(tmcBottleCards.every((c) => {
+  const img = c.querySelector(".card-thumb").children.find((ch) => ch.tagName === "IMG");
+  return img.classList.contains("pixelated") &&
+    img.src === "assets/hearts/tmc-items/bottle.png";
+}), "every bottle card shows the same pixel-art bottle sprite");
+
+// Search within TMC items: the two boomerangs are the only "boomerang" hits
+byId["search"].value = "boomerang";
+byId["search"].dispatch("input");
+assert(cards().length === 2,
+  "TMC items search \"boomerang\" finds the Boomerang and the Magical Boomerang");
+byId["search"].value = "";
+byId["search"].dispatch("input");
+
+// Lightbox: sprite styling with the pixelated treatment, description, no conditions
+cards()[0].click();
+assert(byId["lightbox-location"].textContent === "Smith's Sword",
+  "TMC items lightbox shows the item name");
+assert(byId["lightbox-img"].classList.contains("sprite") &&
+  byId["lightbox-img"].classList.contains("pixelated"),
+  "TMC items lightbox image is pixel art in the sprite layout");
+assert(byId["lightbox-img"].src === "assets/hearts/tmc-items/smith-s-sword.png",
+  "TMC items lightbox shows the item sprite");
+assert(byId["lightbox-conds"].hidden === true, "TMC items lightbox hides the conditions list");
+assert(byId["lightbox-desc"].textContent.length > 50, "TMC items lightbox shows a description");
+byId["lightbox-close"].click();
+
+// The bottle lightbox swaps to the location screenshot — full-bleed, not the
+// sprite layout the card uses.
+tmcBottleCards[0].click();
+assert(byId["lightbox-img"].src === "assets/hearts/tmc-items/trilby-highlands-bottle.png",
+  "the bottle lightbox shows the location screenshot");
+assert(!byId["lightbox-img"].classList.contains("sprite"),
+  "the bottle lightbox screenshot renders full-bleed, not in the sprite layout");
+assert(byId["lightbox-location"].textContent === "Trilby Highlands Bottle",
+  "the bottle lightbox names the bottle");
+byId["lightbox-close"].click();
+
+// Progress lives under its own key and mirrors nothing: there is no
+// Upgrades tab to pair these items against.
+const tmcItemHeart = cards()[0].querySelector(".card-heart");
+tmcItemHeart.click();
+assert(byId["count-collected"].textContent === "1", "toggling Smith's Sword collects it");
+assert(JSON.parse(store[TMC_ITEMS_KEY]).includes(1), "TMC item progress persisted under its own key");
+assert(JSON.parse(store[TMC_KEY]).length === 0,
+  "TMC items toggle leaves the heart-pieces store untouched");
+
+// Mark all and reset on TMC items
+byId["btn-all"].click();
+assert(byId["count-collected"].textContent === "26", "mark-all sets TMC items count to 26");
+assert(byId["complete-banner"].hidden === false, "completion banner appears at 26/26");
+assert(byId["complete-text"].textContent.includes("Items"),
+  "completion banner uses the items collection name");
+byId["btn-reset"].click();
+assert(byId["count-collected"].textContent === "0", "reset clears TMC items progress");
+
+// Tiger Scrolls: the Minish Cap's third collection tab — eight Blade Brother
+// techniques. Cards carry each scroll's custom icon; the lightbox shows the
+// per-scroll banner with the required-items / get-from / location lines.
+const tmcScrollsBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "tmc-scrolls");
+assert(tmcScrollsBtn !== undefined && tmcScrollsBtn.querySelector(".tab-label").textContent === "Tiger Scrolls",
+  "TMC collection switcher offers the Tiger Scrolls tab");
+assert(tmcScrollsBtn.querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/scroll.png",
+  "Tiger Scrolls tab shows the rolled-scroll emblem");
+tmcScrollsBtn.click();
+
+assert(cards().length === 8, "Tiger Scrolls grid renders 8 cards");
+assert(cards().map((c) => c.querySelector(".card-loc").textContent).join("|") ===
+  "Spin Attack|Sword Beam|Dash Attack|Peril Beam|Rock Breaker|Roll Attack|Down Thrust|Great Spin Attack",
+  "the eight scrolls are named after the techniques they teach");
+assert(cards().every((c) => c.querySelector(".card-thumb").classList.contains("sprite")),
+  "scroll cards show the scroll sprite in the centred sprite layout");
+const SCROLL_SLUGS = ["spin-attack", "sword-beam", "dash-attack", "peril-beam",
+  "rock-breaker", "roll-attack", "down-thrust", "great-spin-attack"];
+assert(cards().every((c, i) => {
+  const img = c.querySelector(".card-thumb").children.find((ch) => ch.tagName === "IMG");
+  return img.classList.contains("pixelated") &&
+    img.src === `assets/hearts/tmc-scrolls/${SCROLL_SLUGS[i]}.png`;
+}), "every scroll card shows its own custom scroll icon");
+
+// Lightbox: the technique banner, full-bleed, with the three info lines.
+cards()[0].click();
+assert(byId["lightbox-img"].src === "assets/hearts/tmc-scrolls/spin-attack-banner.png",
+  "the scroll lightbox shows the technique banner");
+assert(!byId["lightbox-img"].classList.contains("sprite"),
+  "the scroll lightbox banner renders full-bleed, not in the sprite layout");
+assert(byId["lightbox-location"].textContent === "Spin Attack",
+  "the scroll lightbox names the technique");
+assert(byId["lightbox-conds"].children.length === 3 &&
+  byId["lightbox-conds"].children[0].textContent === "Required Items: Smith's Sword",
+  "the scroll lightbox lists the required items, get-from and location lines");
+assert(byId["lightbox-desc"].textContent.length > 50,
+  "the scroll lightbox shows the technique description");
+byId["lightbox-close"].click();
 
 // Switch to Skyward Sword
 const ssGameBtn = byId["game-switch"].children[5];
