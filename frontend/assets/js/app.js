@@ -1027,10 +1027,11 @@
     });
   }
 
-  // On narrow screens the collection strip scrolls sideways; after a rebuild
-  // (a game switch, or a hash jump) the active chip must be visible, so the
-  // strip's scrollLeft is nudged just far enough to bring it into view. Only
-  // the strip moves — never the page — and environments without layout
+  // While the collection strip scrolls sideways (mid widths; below 640px it
+  // is a vertical column where every chip is already on screen) a rebuild —
+  // a game switch, or a hash jump — must leave the active chip visible, so
+  // the strip's scrollLeft is nudged just far enough to bring it into view.
+  // Only the strip moves — never the page — and environments without layout
   // geometry simply skip the nudge.
   function keepActiveChipInView() {
     var strip = elCollectionSwitch.parentNode;
@@ -1046,6 +1047,30 @@
     if (bRect.left < sRect.left) strip.scrollLeft += bRect.left - sRect.left;
     else if (bRect.right > sRect.right) strip.scrollLeft += bRect.right - sRect.right;
   }
+
+  // The chip strip only scrolls when the chips outrun it. When they do, its
+  // edges fade (CSS) to say "more this way" — the fade follows the scroll
+  // position, so whichever end holds content fades and the true end of the
+  // strip never does. Called after every rebuild, on every scroll, and on
+  // resize, since overflow depends on the viewport width.
+  function syncStripFades() {
+    var strip = elCollectionSwitch.parentNode;
+    if (!strip || typeof strip.scrollWidth !== "number") return;
+    // Below 640px the strip is a vertical column that never scrolls
+    // sideways, and the fade belongs to the horizontal strip only.
+    var sideways = typeof window.getComputedStyle === "function" &&
+      window.getComputedStyle(strip).overflowX === "auto";
+    var max = strip.scrollWidth - strip.clientWidth;
+    strip.classList.toggle("has-overflow", sideways && max > 1);
+    strip.classList.toggle("scrolled-start", strip.scrollLeft <= 1);
+    strip.classList.toggle("scrolled-end", strip.scrollLeft >= max - 1);
+  }
+
+  var elSwitchStrip = elCollectionSwitch.parentNode;
+  if (elSwitchStrip && elSwitchStrip.addEventListener) {
+    elSwitchStrip.addEventListener("scroll", syncStripFades, { passive: true });
+  }
+  window.addEventListener("resize", syncStripFades);
 
   // Load the named game (falling back to the first game when the id is
   // unknown or missing) and rebuild every piece of game-dependent UI.
@@ -1067,6 +1092,7 @@
     buildCollectionSwitch(game);
     syncGameSwitch();
     keepActiveChipInView();
+    syncStripFades();
     syncFilterButtons();
     applyGameChrome();
     buildHeartRow();

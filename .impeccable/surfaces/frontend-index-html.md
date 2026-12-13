@@ -11,7 +11,7 @@ related_targets: ["frontend/assets/css/style.css"]
 
 ## Scope
 
-Rebuild the site header as a tab-bar nav: an identity bar (brand left, sign-in right), an evenly-spread game tab row where all five games are visible at every width, and a band pairing a fixed-size artwork slot with the collection chip row. Composition, data flow, and the stats strip / toolbar below stay as they are. `signin.html` is untouched.
+Rebuild the site header as a tab-bar nav: an identity bar (brand left, sign-in right), an evenly-spread game tab row where all six games are visible at every width, and a band pairing a fixed-size artwork slot with the collection chip row. Composition, data flow, and the stats strip / toolbar below stay as they are. `signin.html` is untouched.
 
 ## Mode
 
@@ -28,7 +28,7 @@ Choose game and collection without losing their place: the header must never ref
 ## Proof
 
 - Switching games or collections produces no header layout shift: fixed artwork box on every screen, fixed-height rows, left-anchored chip column that never re-centres.
-- All five game tabs are visible at every width (emblems alone below 1000px, with one fixed aria-hidden active-game line naming the selection beneath the row; full name in aria-label and title); collection chips never push past the viewport — one line on wide screens, a sideways strip on narrow ones with the active chip scrolled into view on rebuild.
+- All six game tabs are visible at every width (emblems alone below 1000px, with one fixed aria-hidden active-game line naming the selection beneath the row; full name in aria-label and title); collection chips never push past the viewport — one line on wide screens, a sideways strip with edge fades and the active chip scrolled into view on rebuild at mid widths, a vertical column beside the artwork below 640px (one collection per row, full column width, counts right-aligned, nothing scrolls), and a tighter tier below 400px (smaller artwork box, lighter chip hand) so even the longest collection name stays whole.
 - `npm test` (smoke + dom) passes; the Impeccable detector stays clean on the changed files.
 
 ## Constraints

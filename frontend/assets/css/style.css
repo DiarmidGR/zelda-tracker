@@ -259,12 +259,33 @@ body {
 }
 
 /* Collection chips sit in a sideways strip that only scrolls as long as it
- * must: one line on wide screens, a scroll strip on narrow ones. app.js
- * keeps the active chip in view when the row is rebuilt, so the selection
- * is never off-screen. */
+ * must: one line on wide screens, a scroll strip on mid widths. Below 640px
+ * the strip becomes a vertical column beside the artwork instead (see the
+ * narrow-screen block), where every chip is on screen and nothing scrolls.
+ * app.js keeps the active chip in view when the row is rebuilt, so the
+ * selection is never off-screen while the strip does scroll. */
 .switch-line {
   overflow-x: auto;
   overscroll-behavior-x: contain;
+}
+
+/* When the chip strip overflows, its cut edge fades to say "more this way"
+ * instead of reading as a clipped layout. app.js keeps the classes in step
+ * with the strip's scroll position, so whichever end holds content is the
+ * one that fades — the true end of the strip is never faded. */
+.switch-line.has-overflow:not(.scrolled-start):not(.scrolled-end) {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+}
+
+.switch-line.has-overflow.scrolled-start:not(.scrolled-end) {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+}
+
+.switch-line.has-overflow.scrolled-end:not(.scrolled-start) {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px);
+  mask-image: linear-gradient(to right, transparent 0, #000 28px);
 }
 
 .collection-switch button {
@@ -1247,18 +1268,27 @@ a.tag.link:hover {
     text-align: center;
   }
 
-  /* Narrow screens: the artwork slot shrinks to its own fixed box and the
-   * collection chips keep their tighter treatment — the strip scrolls
-   * sideways rather than clipping the pill or wrapping it mid-row, and
-   * app.js keeps the active chip in view. */
+  /* Narrow screens turn the chip row into a vertical column in the space
+   * beside the artwork: one collection per row, each as wide as the column,
+   * so every tab is on screen at once — nothing to scroll, no edge to fade.
+   * The artwork shrinks to a fixed box so the column keeps its room. */
   .game-logo {
-    width: 150px;
-    height: 104px;
+    width: 132px;
+    height: 96px;
   }
 
   .header-band {
-    gap: 1rem;
+    gap: 0.9rem;
     padding: 0.9rem 0 1.1rem;
+  }
+
+  .switch-line {
+    overflow: visible;
+  }
+
+  .collection-switch {
+    flex-direction: column;
+    width: 100%;
   }
 
   .collection-switch button {
@@ -1266,7 +1296,24 @@ a.tag.link:hover {
     padding: 0.4rem 0.6rem;
   }
 
+  /* Joined rows: the hairline runs between chips, not into them. */
+  .collection-switch button + button {
+    border-left: none;
+    border-top: 1px solid var(--panel-edge);
+  }
+
+  /* The label yields first when the column is tighter than the longest
+   * name; the emblem and the count always stay whole. */
+  .collection-switch .tab-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* The count right-aligns to the column edge — a quiet ledger column. */
   .collection-switch .tab-count {
+    margin-left: auto;
     font-size: 0.72rem;
   }
 }
@@ -1291,6 +1338,33 @@ a.tag.link:hover {
 
   .lightbox-close {
     padding: 0.6rem;
+  }
+}
+
+/* The tightest phones: the column gives the artwork a smaller fixed box and
+ * the chips a lighter hand — smaller emblem, label, and count — so even the
+ * longest collection name stays whole instead of truncating to a fragment.
+ * Declared after the coarse-pointer block so it wins there too; the rows
+ * stay full column width, so the tap targets remain generous. */
+@media (max-width: 400px) {
+  .game-logo {
+    width: 104px;
+    height: 76px;
+  }
+
+  .collection-switch button {
+    gap: 0.3rem;
+    padding: 0.6rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .collection-switch .collection-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .collection-switch .tab-count {
+    font-size: 0.66rem;
   }
 }
 
