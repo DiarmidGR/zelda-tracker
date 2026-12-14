@@ -99,6 +99,13 @@ the images they reference. To add a game or collection:
    Attack at 100 Maiamai).
 3. Run `npm run extract`, then `npm test`.
 
+Icon assets follow the same discipline: game-nav emblems live on 64×64
+canvases and collection emblems on 256×256, each trimmed to its content,
+centred with identical padding, and cleaned of semi-transparent halos and
+stray specks by `scripts/normalize_icons.py` — re-run it after adding or
+replacing an icon; the smoke test fails if a declared icon breaks the
+convention.
+
 ## Project layout
 
 - `frontend/` — the web app: `index.html`, `signin.html`, and `assets/`

@@ -12,6 +12,15 @@ let failures = 0;
 const fail = (msg) => { failures++; console.error("FAIL: " + msg); };
 const ok = (msg) => console.log("ok: " + msg);
 
+// PNG canvas size from the IHDR header (big-endian uint32 width/height at
+// bytes 16/20). The icon convention (scripts/normalize_icons.py): every
+// game-nav emblem is a 64x64 canvas, every collection emblem 256x256, so the
+// switcher rows draw them at one apparent size.
+const pngSize = (file) => {
+  const buf = fs.readFileSync(path.join(web, file));
+  return [buf.readUInt32BE(16), buf.readUInt32BE(20)];
+};
+
 // 1. Every id app.js looks up must exist in index.html.
 const htmlIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map((m) => m[1]));
 const appIds = new Set([
@@ -67,6 +76,18 @@ for (const g of games || []) {
   }
   if (g.collectionIcon && !fs.existsSync(path.join(web, g.collectionIcon))) {
     fail(`game ${g.id}: collection icon missing on disk: ${g.collectionIcon}`);
+  }
+  if (g.navIcon && g.navIcon.endsWith(".png")) {
+    const [w, h] = pngSize(g.navIcon);
+    if (w !== 64 || h !== 64) {
+      fail(`game ${g.id}: nav icon ${g.navIcon} is ${w}x${h}, convention is 64x64`);
+    }
+  }
+  if (g.collectionIcon && g.collectionIcon.endsWith(".png")) {
+    const [w, h] = pngSize(g.collectionIcon);
+    if (w !== 256 || h !== 256) {
+      fail(`game ${g.id}: collection icon ${g.collectionIcon} is ${w}x${h}, convention is 256x256`);
+    }
   }
   for (const f of ["item", "itemPlural", "collection"]) {
     if (!g.labels || !(f in g.labels) || !g.labels[f]) {
