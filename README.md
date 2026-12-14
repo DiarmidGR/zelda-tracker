@@ -1,9 +1,10 @@
 # Zelda Tracker
 
 A web app for tracking collectibles across The Legend of Zelda games —
-heart pieces for *A Link to the Past*, *Twilight Princess*, and *Ocarina of
-Time* (Switch 2), the Ocarina of Time Gold Skulltulas, plus the ALttP
-Upgrades and Items lists. Progress lives in
+heart pieces for *A Link to the Past*, *Twilight Princess*, *Ocarina of
+Time* (Switch 2), and *A Link Between Worlds* (plus that game's 100 Maiamai
+and 20 upgrades), the Ocarina of Time Gold Skulltulas, and the upgrades and
+items lists for ALttP and ALBW. Progress lives in
 the browser (localStorage); signed-in players have it synced to their account
 so a collection follows them across browsers, with JSON export/import for
 manual backups. Accounts and the session-backed API live in `backend/`
@@ -89,9 +90,13 @@ the images they reference. To add a game or collection:
 1. Save the relevant wiki page into `source/` (browser "Save Page As…",
    HTML only — the `_files` folder is kept too, minus page chrome).
 2. Add a config entry to `GAMES` in `scripts/extract_data.py`: an `html_glob`
-   matching the saved page, a `parser` (`gallery`, `sections`,
-   `oot-sections`, `skulltula-gallery`, or `items`), labels, and — for
-   heart-piece pages — the light/dark `world` map.
+   matching the saved page, a `parser` (`gallery`, `sections`, `oot-sections`,
+   `skulltula-gallery`, `items`, or one of the `albw-*` parsers), labels, and —
+   for pages with a world split — the `world` map (light/dark, or Hyrule/Lorule;
+   the app relabels its world filter from the map, so new worlds need no UI
+   changes). A piece can also declare a `count_sync` threshold that unlocks it
+   once another collection's collected count reaches it (ALBW's Great Spin
+   Attack at 100 Maiamai).
 3. Run `npm run extract`, then `npm test`.
 
 ## Project layout
