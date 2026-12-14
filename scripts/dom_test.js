@@ -1085,11 +1085,14 @@ assert(twwGameBtn.textContent === "The Wind Waker" &&
   "The Wind Waker game tab shows its label and nav icon");
 twwGameBtn.click();
 
-assert(byId["collection-switch"].children.length === 1 &&
-  byId["collection-switch"].children[0].dataset.collection === "tww-heartpieces",
-  "TWW collection switcher shows only the Heart Pieces tab");
+assert(byId["collection-switch"].children.length === 5 &&
+  byId["collection-switch"].children.map((c) => c.dataset.collection).join(",") ===
+    "tww-heartpieces,tww-items,tww-shards,tww-charts,tww-upgrades",
+  "TWW collection switcher shows the five Wind Waker tabs");
 assert(byId["collection-switch"].children[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
   "TWW Heart Pieces tab shows the heart-container emblem");
+assert(byId["collection-switch"].children[4].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/upgrades.png",
+  "TWW Upgrades tab shows the pouch emblem");
 
 assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker for The Wind Waker");
 assert(logo.getAttribute("src") === "assets/titles/tww.webp", "header logo switches to TWW artwork");

@@ -854,6 +854,317 @@ GAMES = [
         "world": None,
     },
     {
+        "id": "tww-items",
+        "game_id": "tww",
+        "game_title": "The Wind Waker",
+        "html_glob": "The Wind Waker Items*.html",
+        "parser": "items",
+        "title": "The Wind Waker — Items",
+        # Same game as the heart-pieces collection, so the header keeps the
+        # same title artwork and switcher emblem.
+        "title_logo": "assets/titles/tww.webp",
+        "nav_icon": "assets/icons/tww.png",
+        # Slingshot emblem beside the Items collection tab — the same emblem
+        # the OoT, Minish Cap and ALttP items lists use.
+        "collection_icon": "assets/icons/items.png",
+        "source": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items",
+        # Items are not grouped into heart containers.
+        "pieces_per_container": None,
+        "heart_row": False,
+        "labels": {
+            "item": "item",
+            "itemPlural": "items",
+            "collection": "Items",
+        },
+        # The Wind Waker has no light/dark world split.
+        "world": None,
+        # The Items page also lists Charts, Dungeon Items and the GCN Tingle
+        # Tuner items, which stay out; within a tracked section only the
+        # named headings are items — the Trading Sequence section's own
+        # header heading is not one of its twelve entries.
+        "tracked_sections": {
+            "Inventory/Equipment": [
+                "Hero's Sword", "Master Sword", "Hero's Shield", "Mirror Shield",
+                "Telescope", "Sail", "Swift Sail (HD only)", "Wind Waker",
+                "Grappling Hook", "Tingle Bottle (HD only)", "Picto Box",
+                "Deluxe Picto Box", "Power Bracelets", "Iron Boots",
+                "Magic Armor", "Boomerang", "Deku Leaf", "Hero's Bow",
+                "Fire & Ice Arrows", "Light Arrows", "Bomb", "Hookshot",
+                "Skull Hammer", "Spoils Bag", "Bait Bag", "Delivery Bag",
+                "Pirate's Charm", "Hero's Charm", "All-Purpose Bait",
+                "Hyoi Pear", "Complimentary ID", "Fill-Up Coupon",
+                "Cabana Deed",
+            ],
+            "Bottled Items": [
+                "Bottle", "Bottled Water", "Bottled Forest Water",
+                "Forest Firefly", "Bottled Fairy", "Elixir Soup", "Red Potion",
+                "Green Potion", "Blue Potion",
+            ],
+            "Goddess Pearls": ["Din's Pearl", "Farore's Pearl", "Nayru's Pearl"],
+            "Spoils": [
+                "Boko Baba Seed", "Red Chu Jelly", "Green Chu Jelly",
+                "Blue Chu Jelly", "Golden Feather", "Joy Pendant",
+                "Knight's Crest", "Skull Necklace",
+            ],
+            "Trading Sequence Items": [
+                "Town Flower", "Sea Flower", "Exotic Flower", "Pinwheel",
+                "Sickle Moon Flag", "Big Catch Flag", "Big Sale Flag",
+                "Hero's Flag", "Fountain Idol", "Skull Tower Idol",
+                "Postman Statue", "Shop Guru Statue",
+            ],
+            "Letters": [
+                "Note to Mom", "Father's Letter", "Maggie's Letter",
+                "Moblin's Letter",
+            ],
+        },
+        # Swift Sail (HD only) carries only a main-article hatnote, so a
+        # missing description is expected rather than an extraction error.
+        "optional_descriptions": True,
+    },
+    {
+        "id": "tww-shards",
+        "game_id": "tww",
+        "game_title": "The Wind Waker",
+        "html_glob": "The Wind Waker Items*.html",
+        "parser": "items",
+        "title": "The Wind Waker — Triforce Shards",
+        # Same game as the items collection, so the header keeps the same
+        # title artwork and switcher emblem.
+        "title_logo": "assets/titles/tww.webp",
+        "nav_icon": "assets/icons/tww.png",
+        # Triforce emblem beside the Triforce Shards collection tab — the
+        # same emblem the original Legend of Zelda's shard list uses.
+        "collection_icon": "assets/icons/triforce.png",
+        "source": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items",
+        # Items are not grouped into heart containers.
+        "pieces_per_container": None,
+        "heart_row": False,
+        "labels": {
+            "item": "shard",
+            "itemPlural": "shards",
+            "collection": "Triforce Shards",
+        },
+        # The Wind Waker has no light/dark world split.
+        "world": None,
+        # The eight Triforce Shards of the Items page's own section, each
+        # with its own artwork on the card.
+        "tracked_sections": {
+            "Triforce Shards": [f"Triforce Shard {i}" for i in range(1, 9)],
+        },
+        # The whole collection shares one section heading, so a "Triforce
+        # Shards" category tag would repeat the collection name on every
+        # card.
+        "category_overrides": {"Triforce Shards": None},
+    },
+    {
+        "id": "tww-charts",
+        "game_id": "tww",
+        "game_title": "The Wind Waker",
+        "html_glob": "The Wind Waker Treasure Charts*.html",
+        "parser": "tww-charts",
+        "title": "The Wind Waker — Treasure Charts",
+        # Same game as the other Wind Waker collections, so the header keeps
+        # the same title artwork and switcher emblem.
+        "title_logo": "assets/titles/tww.webp",
+        "nav_icon": "assets/icons/tww.png",
+        # Rolled-chart emblem beside the Treasure Charts collection tab,
+        # derived from the wiki's chart artwork.
+        "collection_icon": "assets/icons/charts.png",
+        "source": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Treasure_Charts",
+        # Charts are not grouped into heart containers.
+        "pieces_per_container": None,
+        "heart_row": False,
+        "labels": {
+            "item": "chart",
+            "itemPlural": "charts",
+            "collection": "Treasure Charts",
+        },
+        # The Wind Waker has no light/dark world split.
+        "world": None,
+        # The wiki carries one rolled-chart render for the whole collection;
+        # every card shares it.
+        "art": "Treasure_Chart_Artwork_(TWW).png",
+    },
+    {
+        "id": "tww-upgrades",
+        "game_id": "tww",
+        "game_title": "The Wind Waker",
+        # Defined collection: the wiki's Upgrades page is prose-only — the
+        # 2026 capture embeds no images at all — so the twelve pieces live in
+        # this config with artwork borrowed from adjacent wiki files.
+        "parser": "defined",
+        "title": "The Wind Waker — Upgrades",
+        # Same game as the other Wind Waker collections, so the header keeps
+        # the same title artwork and switcher emblem.
+        "title_logo": "assets/titles/tww.webp",
+        "nav_icon": "assets/icons/tww.png",
+        # Pouch emblem beside the Upgrades collection tab — the same emblem
+        # the OoT and ALBW upgrade lists use.
+        "collection_icon": "assets/icons/upgrades.png",
+        "source": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades",
+        # Upgrades are not grouped into heart containers, so there is no
+        # pieces-per-container math for this collection.
+        "pieces_per_container": None,
+        # No heart-piece tracker for upgrade-style collections.
+        "heart_row": False,
+        "labels": {
+            "item": "upgrade",
+            "itemPlural": "upgrades",
+            "collection": "Upgrades",
+        },
+        # The Wind Waker has no light/dark world split.
+        "world": None,
+        # The wiki renders art only for the wallet tiers and the magic-meter
+        # gauge (a 273×16 HUD sliver); the quivers, bomb bags and starting
+        # wallet have no artwork of their own. Their cards borrow adjacent
+        # Wind Waker art — the hero's bow for the starting quiver (it comes
+        # with the Bow & Arrow), fire & ice arrows for the quiver upgrades,
+        # a bomb for the bomb bags, and the first wallet tier for the
+        # starting wallet. The Wind Waker renders are smooth, not pixel art,
+        # so the sprite lists skip the pixelated treatment.
+        "sprite": True,
+        "pixelated": False,
+        "pieces": [
+            {
+                "location": "Original Quiver",
+                "art": "Hero-Bow-TWW.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Original_Quiver",
+                "category": "Quiver",
+                "description": "The smallest quiver, obtained when Link receives "
+                               "the Bow & Arrow from the Tower of the Gods. It "
+                               "holds only 30 arrows.",
+            },
+            {
+                "location": "Thorned Fairy Island Upgrade",
+                "art": "Fire-Ice-Arrows-TWW.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Thorned_Fairy_Island_Upgrade",
+                "category": "Quiver",
+                "description": "One of the two quiver upgrades, found on Thorned "
+                               "Fairy Island (G4). Pound the stakes blocking the "
+                               "entrance with the Skull Hammer and speak to the "
+                               "fairy inside: Link carries up to 60 arrows — or "
+                               "99 if he has already visited the Great Fairy on "
+                               "Western Fairy Island.",
+            },
+            {
+                "location": "Western Fairy Island Upgrade",
+                "art": "Fire-Ice-Arrows-TWW.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Western_Fairy_Island_Upgrade",
+                "category": "Quiver",
+                "description": "The other quiver upgrade, found on Western Fairy "
+                               "Island (A3). Pound the stake with the Skull "
+                               "Hammer to quench the flames blocking the entrance, "
+                               "then speak to the fairy inside: Link carries up to "
+                               "60 arrows — or 99 if he has already visited the "
+                               "Great Fairy on Thorned Fairy Island.",
+            },
+            {
+                "location": "Original Bomb Bag",
+                "art": "Bomb-TWW.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Original_Bomb_Bag",
+                "category": "Bomb Bag",
+                "description": "Link's first bomb bag, holding up to 30 bombs. "
+                               "The bombs are the primary reward of the quest to "
+                               "find Jabun: the pirates steal them from the Bomb "
+                               "Shop and stash them aboard their ship, and Link "
+                               "wins them back after playing Niko's game while "
+                               "they are stalled at Windfall Island.",
+            },
+            {
+                "location": "Bigger Bomb Bag",
+                "art": "Bomb-TWW.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Bigger_Bomb_Bag",
+                "category": "Bomb Bag",
+                "description": "The first bomb bag upgrade, found on Southern "
+                               "Fairy Island. Blow open the panel blocking the "
+                               "door with the bombs Link already carries, drop "
+                               "down the hole and speak to the fairy to raise his "
+                               "capacity to 60 bombs.",
+            },
+            {
+                "location": "Biggest Bomb Bag",
+                "art": "Bomb-TWW.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Biggest_Bomb_Bag",
+                "category": "Bomb Bag",
+                "description": "The second and final bomb bag upgrade, found on "
+                               "Eastern Fairy Island. Use one of Link's bombs to "
+                               "blow open the rock next to the shell, then speak "
+                               "to the fairy inside to raise his capacity to the "
+                               "maximum 99 bombs.",
+            },
+            {
+                "location": "Original Wallet",
+                "art": "Wallet-Upgrade-1-TWW.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Original_Wallet",
+                "category": "Wallet",
+                "description": "The wallet Link carries from the very start of "
+                               "the game on Outset Island. In the original "
+                               "release it holds up to 200 rupees; in The Wind "
+                               "Waker HD it holds 500 rupees instead.",
+            },
+            {
+                "location": "Bigger Wallet",
+                "art": "Wallet-Upgrade-1-TWW.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Bigger_Wallet",
+                "category": "Wallet",
+                "description": "The first wallet upgrade, hidden high above "
+                               "Outset Island. The bridge to the Forest of "
+                               "Fairies is broken, so Link uses the Deku Leaf to "
+                               "float over, blows up the rock with a bomb and "
+                               "speaks to the fairy inside to raise his capacity "
+                               "to 1,000 rupees.",
+            },
+            {
+                "location": "Biggest Wallet",
+                "art": "Wallet-Upgrade-2-TWW.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Biggest_Wallet",
+                "category": "Wallet",
+                "description": "The second and final wallet upgrade, found on "
+                               "Northern Fairy Island. Sail there, head inside "
+                               "the shell and speak to the fairy to raise Link's "
+                               "capacity to the maximum 5,000 rupees.",
+            },
+            {
+                "location": "Original Magic Meter",
+                "art": "WW-Magic-Meter.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Original_Magic_Meter",
+                "category": "Magic Meter",
+                "description": "The magic meter Link receives after obtaining "
+                               "the Deku Leaf atop the Great Deku Tree in the "
+                               "Forest Haven. When the gauge runs out, magic "
+                               "items such as the Deku Leaf and the Fire & Ice "
+                               "Arrows cannot be used; Link recovers magic by "
+                               "cutting grass and collecting magic jars, or by "
+                               "buying green potions.",
+            },
+            {
+                "location": "Biggest Magic Meter",
+                "art": "WW-Magic-Meter.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Biggest_Magic_Meter",
+                "category": "Magic Meter",
+                "description": "The second and only magic meter upgrade, found "
+                               "near Two-Eye Reef. Sail there and search the "
+                               "water for a flock of seagulls; entering the area "
+                               "summons a Big Octo, and defeating it draws out a "
+                               "fairy who upgrades the meter.",
+            },
+            {
+                "location": "Hurricane Spin",
+                "art": "Hurricane-Spin-TWW.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Hurricane_Spin",
+                # The wiki gives the spin its own top-level section with no
+                # upgrade family beneath it, so the card carries no category
+                # tag rather than one that repeats its name.
+                "category": None,
+                "description": "Link learns this ability from Orca on Outset "
+                               "Island in exchange for 10 Knight's Crests — "
+                               "found in chests and as spoils from Darknuts. It "
+                               "charges a spin attack into a larger one that "
+                               "lasts several seconds.",
+            },
+        ],
+    },
+    {
         "id": "tmc-heartpieces",
         "game_id": "tmc",
         "game_title": "The Minish Cap",
@@ -1825,6 +2136,91 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
     return found
 
 
+def parse_tww_charts_pieces(cfg: dict, raw: str, files_dir: Path,
+                            hearts_dir: Path) -> list[dict]:
+    """The Wind Waker Treasure Charts table: one wikitable row per chart —
+    Chart Number, Location, Location Details, Treasure Location and Treasure.
+    The five charts the HD release swapped in for Triforce Charts carry an
+    "(HD-only)" marker in their number cell, which the card repeats as a
+    condition note.
+
+    Every chart shares the wiki's single rolled-chart render, copied from
+    source/ once the way the defined collections' shared art is; the table's
+    16px rupee and heart icons are display noise, so the treasure rides in
+    the description instead."""
+    start = raw.find('<div class="mw-content-ltr mw-parser-output"')
+    if start == -1:
+        sys.exit(f"{cfg['id']}: no parser-output div found — is this the right saved page?")
+    catlinks = raw.find('<div id="catlinks"', start)
+    body = raw[start:catlinks] if catlinks != -1 else raw[start:]
+
+    table_m = re.search(r'<table[^>]*class="[^"]*wikitable[^"]*"[^>]*>[\s\S]*?</table>', body)
+    if table_m is None:
+        sys.exit(f"{cfg['id']}: no wikitable found — is this the right saved page?")
+
+    art_src = SRC / cfg["art"]
+    if not art_src.exists():
+        sys.exit(f"{cfg['id']}: shared chart artwork missing in source/: {cfg['art']}")
+    dest_img = hearts_dir / "treasure-chart.png"
+    shutil.copyfile(art_src, dest_img)
+    size = image_size(dest_img)
+    image = f"assets/hearts/{cfg['id']}/treasure-chart.png"
+
+    pieces = []
+    seen = set()
+    for row in re.findall(r"<tr[^>]*>([\s\S]*?)</tr>", table_m.group(0)):
+        cells = re.findall(r"<td[^>]*>([\s\S]*?)</td>", row)
+        if len(cells) < 5:
+            continue  # the header row carries <th> cells, not <td>
+        first = strip_tags(cells[0])
+        num_m = re.match(r"(\d+)", first)
+        if num_m is None:
+            continue  # not a numbered chart row
+        num = int(num_m.group(1))
+        if num in seen:
+            sys.exit(f"{cfg['id']}: chart #{num} appears twice — fix the parser")
+        seen.add(num)
+
+        location = strip_tags(cells[1])
+        details = strip_tags(cells[2])
+        treasure_at = strip_tags(cells[3])
+        treasure = strip_tags(cells[4])
+        # The wiki draws rupee amounts as a 16px rupee icon plus the number,
+        # so the currency word never reaches the text; put it back.
+        if "Rupee icon" in cells[4] and re.search(r"\d", treasure):
+            treasure = f"{treasure} Rupees"
+        for column, value in (("Location", location), ("Location Details", details),
+                              ("Treasure Location", treasure_at), ("Treasure", treasure)):
+            if not value:
+                sys.exit(f"{cfg['id']}: chart #{num} has an empty {column!r} cell — "
+                         f"fix the parser")
+        # The card's location link points at the place the chart is found.
+        location_url = None
+        a = re.search(r'<a[^>]+href="([^"]+)"', cells[1])
+        if a:
+            location_url = absolute_wiki_url(a.group(1))
+
+        pieces.append({
+            "id": num,
+            "image": image,
+            "imageWidth": size[0] if size else None,
+            "imageHeight": size[1] if size else None,
+            "location": location,
+            "locationUrl": location_url,
+            "conditions": [],
+            "conditionText": "HD only" if "HD" in first else "",
+            "world": None,
+            "category": None,
+            "description": f"{details} Treasure: {treasure} at {treasure_at}.",
+            "sprite": True,
+            "pixelated": False,
+        })
+
+    if sorted(seen) != list(range(1, 47)):
+        sys.exit(f"{cfg['id']}: expected charts 1-46, found {sorted(seen)}")
+    return pieces
+
+
 def parse_albw_hp_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path) -> list[dict]:
     """A Link Between Worlds heart-piece table: one wikitable row per piece —
     Number, Location (with its wiki link), Requirements (possibly several,
@@ -2735,6 +3131,8 @@ def extract_game(cfg: dict, registry: dict) -> dict:
             if bottles_cfg:
                 pieces.extend(parse_bottles_pieces(cfg, bottles_cfg, files_dir,
                                                    hearts_dir, len(pieces) + 1))
+        elif parser == "tww-charts":
+            pieces = parse_tww_charts_pieces(cfg, raw, files_dir, hearts_dir)
         elif parser == "scrolls":
             pieces = parse_scroll_pieces(cfg, raw, files_dir, hearts_dir)
         else:

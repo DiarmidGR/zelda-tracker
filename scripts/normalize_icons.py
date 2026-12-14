@@ -133,7 +133,7 @@ def main():
          NAV_CANVAS, NAV_PAD),
         ([f"assets/icons/{n}.png" for n in
           ("heartpiece", "skulltula", "upgrades", "items", "scroll", "maiamai",
-           "triforce")],
+           "triforce", "charts")],
          COLLECTION_CANVAS, COLLECTION_PAD),
         (["favicon.webp"], FAVICON_CANVAS, FAVICON_PAD),
     ]
