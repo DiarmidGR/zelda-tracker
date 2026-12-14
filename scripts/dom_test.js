@@ -208,13 +208,13 @@ assert(byId["heart-row"].hidden === false, "heart row visible for a heart-piece 
 assert(byId["heart-row"].style.gridTemplateColumns === "repeat(12, auto)",
   "ALttP heart row lays out in 12 even columns (24 divides evenly)");
 
-// Two-tier switcher: six games in release order, and ALttP offers
+// Two-tier switcher: seven games in release order, and ALttP offers
 // Heart Pieces + Upgrades + Items
 const gameButtons = byId["game-switch"].children;
-assert(gameButtons.length === 6, "game switcher renders one button per game (6)");
+assert(gameButtons.length === 7, "game switcher renders one button per game (7)");
 assert(gameButtons.map((b) => b.textContent).join("|") ===
-  "A Link to the Past|Ocarina of Time|The Wind Waker|The Minish Cap|Twilight Princess|Skyward Sword",
-  "game tabs appear in release order (1991, 1998, 2002, 2004, 2006, 2011)");
+  "A Link to the Past|Ocarina of Time|The Wind Waker|The Minish Cap|Twilight Princess|Skyward Sword|A Link Between Worlds",
+  "game tabs appear in release order (1991, 1998, 2002, 2004, 2006, 2011, 2013)");
 assert(gameButtons[0].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/alttp.png",
   "ALttP game tab shows its Zelda Dungeon nav icon");
 assert(gameButtons[1].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/oot.png",
@@ -225,6 +225,8 @@ assert(gameButtons[3].querySelectorAll(".game-icon")[0]?.getAttribute("src") ===
   "The Minish Cap game tab shows its Zelda Dungeon nav icon");
 assert(gameButtons[4].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/tp.png",
   "Twilight Princess game tab shows its Zelda Dungeon nav icon");
+assert(gameButtons[6].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/albw.png",
+  "A Link Between Worlds game tab shows its Zelda Dungeon nav icon");
 const collectionButtons = byId["collection-switch"].children;
 assert(collectionButtons.length === 3,
   "ALttP collection switcher shows Heart Pieces + Upgrades + Items");
@@ -412,7 +414,7 @@ assert(byId["count-collected"].textContent === "1", "reload reads persisted TP p
 const UPGRADES_KEY = "zelda-tracker-collected:alttp-upgrades";
 // The reload restored TP; pick ALttP in the game row, then the Upgrades tab.
 const gameBtns = byId["game-switch"].children;
-assert(gameBtns.length === 6, "game row still offers all six games after reload");
+assert(gameBtns.length === 7, "game row still offers all seven games after reload");
 gameBtns[0].click(); // A Link to the Past
 const upgBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "alttp-upgrades");
 assert(upgBtn !== undefined, "collection switcher includes the upgrades tab");
@@ -1410,6 +1412,226 @@ assert(byId["stats-note"].textContent.includes("6 extra heart containers"),
 assert(byId["complete-banner"].hidden === false, "completion banner appears at 24/24");
 byId["btn-reset"].click();
 assert(byId["count-collected"].textContent === "0", "reset clears SS progress");
+
+/* ------------------------------------------------------------------ *
+ * Switch to A Link Between Worlds — Heart Pieces (world filter)       *
+ * ------------------------------------------------------------------ */
+
+const ALBW_KEY = "zelda-tracker-collected:albw-heartpieces";
+const MAIAMAI_KEY = "zelda-tracker-collected:albw-maiamai";
+const ALBW_UPG_KEY = "zelda-tracker-collected:albw-upgrades";
+
+const albwGameBtn = byId["game-switch"].children[6];
+assert(albwGameBtn.textContent === "A Link Between Worlds" &&
+  albwGameBtn.querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/albw.png",
+  "A Link Between Worlds game tab shows its label and nav icon");
+albwGameBtn.click();
+
+assert(byId["collection-switch"].children.length === 4 &&
+  byId["collection-switch"].children[0].dataset.collection === "albw-heartpieces" &&
+  byId["collection-switch"].children[1].dataset.collection === "albw-maiamai" &&
+  byId["collection-switch"].children[2].dataset.collection === "albw-upgrades" &&
+  byId["collection-switch"].children[3].dataset.collection === "albw-items",
+  "ALBW collection switcher shows Heart Pieces + Maiamai + Upgrades + Items");
+assert(byId["collection-switch"].children[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
+  "ALBW Heart Pieces tab shows the heart-container emblem");
+assert(byId["collection-switch"].children[1].querySelector(".tab-label").textContent === "Maiamai" &&
+  byId["collection-switch"].children[1].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/maiamai.png",
+  "second ALBW tab is Maiamai with its emblem");
+
+assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker for A Link Between Worlds");
+assert(logo.getAttribute("src") === "assets/titles/albw.webp", "header logo switches to ALBW artwork");
+assert(cards().length === 28, "ALBW grid renders 28 cards");
+assert(byId["heart-row"].children.length === 28, "ALBW heart row renders 28 mini-hearts");
+assert(byId["heart-row"].style.gridTemplateColumns === "repeat(7, auto)",
+  "ALBW heart row lays out in 7 even columns (28 divides evenly)");
+assert(byId["stats-total"].textContent === "/ 28", "ALBW stats total reads / 28");
+assert(store["zelda-tracker-game"] === "albw-heartpieces", "ALBW game persisted to localStorage");
+
+// The two world buttons relabel themselves from the game's worlds map:
+// ALBW splits its pieces across Hyrule and Lorule instead of light and dark.
+assert(byId["world-filter"].hidden === false, "world filter visible for ALBW");
+assert(worldBtns[1].dataset.world === "hyrule" && worldBtns[1].textContent === "Hyrule",
+  "first world button relabels to Hyrule for ALBW");
+assert(worldBtns[2].dataset.world === "lorule" && worldBtns[2].textContent === "Lorule",
+  "second world button relabels to Lorule for ALBW");
+
+worldBtns[1].click(); // Hyrule
+assert(cards().length === 14, "Hyrule filter shows the first 14 pieces");
+assert(cards().every((c) => c.querySelectorAll(".tag")[0].textContent === "Hyrule"),
+  "every visible card carries the Hyrule tag");
+worldBtns[2].click(); // Lorule
+assert(cards().length === 14, "Lorule filter shows the next 14 pieces");
+assert(cards().every((c) => c.querySelectorAll(".tag")[0].textContent === "Lorule"),
+  "every visible card carries the Lorule tag");
+worldBtns[0].click(); // back to all
+assert(cards().length === 28, "clearing the world filter restores 28 cards");
+
+// Lightbox: piece #1 — the Kakariko Village well
+cards()[0].click();
+assert(byId["lightbox-location"].textContent === "Kakariko Village",
+  "ALBW lightbox shows piece location");
+assert(byId["lightbox-num"].textContent === "#01 of 28", "ALBW lightbox number uses the 28-piece total");
+assert(byId["lightbox-conds"].hidden === true,
+  "ALBW piece #1 has no wiki conditions, so no conditions list is shown");
+assert(byId["lightbox-desc"].textContent.length > 50,
+  "ALBW lightbox shows the walkthrough text as description");
+byId["lightbox-toggle"].click();
+assert(JSON.parse(store[ALBW_KEY]).includes(1), "ALBW progress persisted under its own key");
+assert(JSON.parse(store[TP_KEY]).length === 1, "TP progress untouched by ALBW toggle");
+byId["lightbox-close"].click();
+
+// Container math: four pieces per heart container
+assert(byId["stats-note"].textContent.includes("1 of 4 pieces"),
+  "ALBW progress note counts 4 pieces per container");
+byId["btn-reset"].click();
+assert(JSON.parse(store[ALBW_KEY]).length === 0, "reset clears ALBW progress");
+
+/* ------------------------------------------------------------------ *
+ * ALBW — Maiamai (and the Great Spin Attack count sync)               *
+ * ------------------------------------------------------------------ */
+
+const maiamaiBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "albw-maiamai");
+assert(maiamaiBtn !== undefined && maiamaiBtn.querySelector(".tab-label").textContent === "Maiamai",
+  "ALBW collection switcher offers the Maiamai tab");
+maiamaiBtn.click();
+
+assert(cards().length === 100, "Maiamai grid renders 100 cards");
+assert(byId["heart-row"].hidden === true, "heart-row tracker hidden for Maiamai");
+assert(byId["stats-total"].textContent === "/ 100", "Maiamai stats total reads / 100");
+assert(byId["stats-label"].textContent === "Maiamai", "stats label switches to Maiamai");
+assert(store["zelda-tracker-game"] === "albw-maiamai", "Maiamai game persisted to localStorage");
+assert(cards().every((c) => c.querySelector(".card-heart") !== null),
+  "every Maiamai card carries a heart toggle");
+
+// Lightbox: the area as location, the requirement as a condition, the
+// map-and-screenshot composite as the image
+cards()[0].click();
+assert(byId["lightbox-location"].textContent === "Lake Hylia (Southeast Hyrule)",
+  "Maiamai lightbox shows the area");
+assert(byId["lightbox-num"].textContent === "#01 of 100", "Maiamai lightbox number uses the 100-piece total");
+assert(byId["lightbox-conds"].children.length === 1 &&
+  byId["lightbox-conds"].children[0].textContent === "Merge",
+  "Maiamai lightbox lists the requirement as a condition");
+assert(byId["lightbox-desc"].textContent.length > 50,
+  "Maiamai lightbox shows the how-to-find text as description");
+byId["lightbox-toggle"].click();
+assert(JSON.parse(store[MAIAMAI_KEY]).includes(1), "Maiamai progress persisted under its own key");
+// One Maiamai short of the threshold: Great Spin Attack stays locked.
+assert(JSON.parse(store[ALBW_UPG_KEY] || "[]").length === 0,
+  "one Maiamai leaves the Great Spin Attack locked");
+byId["lightbox-close"].click();
+
+// Mark all: the 100th Maiamai unlocks Great Spin Attack on the Upgrades tab.
+byId["btn-all"].click();
+assert(byId["count-collected"].textContent === "100", "mark-all sets Maiamai count to 100");
+assert(byId["complete-banner"].hidden === false, "completion banner appears at 100/100");
+assert(byId["complete-text"].textContent.includes("Maiamai"),
+  "completion banner uses the Maiamai collection name");
+assert(JSON.parse(store[ALBW_UPG_KEY]).includes(17),
+  "all 100 Maiamai unlock the Great Spin Attack on the Upgrades store");
+const albwUpgTab = byId["collection-switch"].children.find((b) => b.dataset.collection === "albw-upgrades");
+assert(albwUpgTab.querySelector(".tab-count").textContent === "1/20",
+  "the Upgrades tab counts the unlocked Great Spin Attack");
+
+/* ------------------------------------------------------------------ *
+ * ALBW — Upgrades (the derived Great Spin Attack)                     *
+ * ------------------------------------------------------------------ */
+
+const albwUpgBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "albw-upgrades");
+assert(albwUpgBtn !== undefined && albwUpgBtn.querySelector(".tab-label").textContent === "Upgrades",
+  "ALBW collection switcher offers the Upgrades tab");
+albwUpgBtn.click();
+
+assert(cards().length === 20, "ALBW Upgrades grid renders 20 cards");
+assert(byId["heart-row"].hidden === true, "heart-row tracker hidden for ALBW Upgrades");
+assert(byId["stats-total"].textContent === "/ 20", "ALBW Upgrades stats total reads / 20");
+assert(byId["stats-label"].textContent === "Upgrades", "stats label switches to Upgrades");
+assert(store["zelda-tracker-game"] === "albw-upgrades", "ALBW Upgrades game persisted to localStorage");
+
+// The Great Spin Attack is derived state: no heart toggle on its card, and
+// the lightbox explains the lock instead of offering a control.
+assert(byId["count-collected"].textContent === "1",
+  "Upgrades progress counts only the unlocked Great Spin Attack");
+const gsaCard = cards().find((c) => c.dataset.id === "17");
+assert(gsaCard.querySelector(".card-heart") === null,
+  "the Great Spin Attack's card carries no heart toggle");
+assert(gsaCard.classList.contains("collected"),
+  "the Great Spin Attack's card reads as collected once the Maiamai are all in");
+gsaCard.click();
+assert(byId["lightbox-toggle"].getAttribute("aria-disabled") === "true" &&
+  byId["lightbox-toggle"].textContent === "\u2713 Collected \u2014 all 100 Maiamai",
+  "the unlocked Great Spin Attack's lightbox toggle states the condition");
+byId["lightbox-toggle"].click();
+assert(byId["count-collected"].textContent === "1",
+  "the derived lightbox toggle changes nothing");
+byId["lightbox-close"].click();
+
+// Falling back below the threshold relocks it: reset the Maiamai and the
+// Great Spin Attack's derived state disappears with them.
+const maiamaiBtn2 = byId["collection-switch"].children.find((b) => b.dataset.collection === "albw-maiamai");
+maiamaiBtn2.click();
+byId["btn-reset"].click();
+assert(JSON.parse(store[MAIAMAI_KEY]).length === 0, "reset clears Maiamai progress");
+assert(JSON.parse(store[ALBW_UPG_KEY]).length === 0,
+  "reset relocks the Great Spin Attack on the Upgrades store");
+const albwUpgBtn2 = byId["collection-switch"].children.find((b) => b.dataset.collection === "albw-upgrades");
+albwUpgBtn2.click();
+const gsaCard2 = cards().find((c) => c.dataset.id === "17");
+assert(gsaCard2.querySelector(".card-heart") === null,
+  "the locked Great Spin Attack still carries no heart toggle");
+assert(!gsaCard2.classList.contains("collected"),
+  "the Great Spin Attack reads as not collected below the threshold");
+gsaCard2.click();
+assert(byId["lightbox-toggle"].getAttribute("aria-disabled") === "true" &&
+  byId["lightbox-toggle"].textContent === "\u2661 Locked \u2014 collect 100 Maiamai",
+  "the locked Great Spin Attack's lightbox toggle explains the requirement");
+byId["lightbox-toggle"].click();
+assert(byId["count-collected"].textContent === "0",
+  "the locked lightbox toggle changes nothing");
+byId["lightbox-close"].click();
+
+/* ------------------------------------------------------------------ *
+ * ALBW — Items                                                        *
+ * ------------------------------------------------------------------ */
+
+const albwItemsBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "albw-items");
+assert(albwItemsBtn !== undefined && albwItemsBtn.querySelector(".tab-label").textContent === "Items",
+  "ALBW collection switcher offers the Items tab");
+albwItemsBtn.click();
+
+assert(cards().length === 12, "ALBW Items grid renders 12 cards");
+assert(byId["heart-row"].hidden === true, "heart-row tracker hidden for ALBW Items");
+assert(byId["stats-total"].textContent === "/ 12", "ALBW Items stats total reads / 12");
+assert(byId["stats-label"].textContent === "Items", "stats label switches to Items");
+assert(byId["world-filter"].hidden === true, "world filter hidden for ALBW Items");
+assert(store["zelda-tracker-game"] === "albw-items", "ALBW Items game persisted to localStorage");
+
+// The twelve tracked headings of the page's Items section, in page order;
+// Bombs, Foul Fruit, Hint Glasses and Scoot Fruit stay out.
+assert(cards().map((c) => c.querySelector(".card-loc").textContent).join("|") ===
+  "Boomerang|Bottles (5)|Bow|Bow of Light|Bug Net|Fire Rod|Hammer|Hookshot|Ice Rod|Lamp|Sand Rod|Tornado Rod",
+  "the twelve tracked items render in page order");
+// The collection is already named Items, so no card repeats it as a tag —
+// and with no world dimension there is no world tag either.
+assert(cards().every((c) => c.querySelectorAll(".tag").length === 0),
+  "ALBW item cards carry no tags at all");
+// Smooth 3DS renders: centred sprite layout without the pixelated treatment.
+assert(cards().every((c) => {
+  const thumb = c.querySelector(".card-thumb");
+  const img = thumb.children.find((ch) => ch.tagName === "IMG");
+  return thumb.classList.contains("sprite") && !img.classList.contains("pixelated");
+}), "ALBW item thumbnails use the centred sprite layout without pixelation");
+
+// Lightbox: item name, sprite image, description on the three prose items
+cards()[1].click(); // Bottles (5) — one of the three with walkthrough prose
+assert(byId["lightbox-location"].textContent === "Bottles (5)",
+  "items lightbox shows the item name");
+assert(byId["lightbox-img"].classList.contains("sprite"),
+  "items lightbox image gets the sprite class");
+assert(byId["lightbox-desc"].textContent.length > 50,
+  "the prose item shows its description");
+byId["lightbox-close"].click();
 
 /* ------------------------------------------------------------------ *
  * The status filter survives collection switches                      *
