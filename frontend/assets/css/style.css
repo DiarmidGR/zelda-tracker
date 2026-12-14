@@ -32,6 +32,10 @@
   --red: #e5606b;
   --light-tag: #e3cd85;
   --dark-tag: #8fb5a3;
+  /* A Link Between Worlds' two worlds: Hyrule keeps the warm sand family,
+   * Lorule — its darker mirror — takes a cool dusk blue-grey. */
+  --hyrule-tag: #e0ce8b;
+  --lorule-tag: #9aa7c4;
   --radius: 12px;
   /* Offset, soft-blur shadow reserved for the few things that truly float —
    * the lightbox and register dialog over their backdrops. Zero-offset
@@ -1135,6 +1139,19 @@ body {
   background: rgba(143, 181, 163, 0.16);
   color: var(--dark-tag);
   border: 1px solid var(--dark-tag);
+}
+
+/* A Link Between Worlds worlds — same pill, the two worlds' own hues. */
+.tag.hyrule {
+  background: rgba(224, 206, 139, 0.14);
+  color: var(--hyrule-tag);
+  border: 1px solid var(--hyrule-tag);
+}
+
+.tag.lorule {
+  background: rgba(154, 167, 196, 0.16);
+  color: var(--lorule-tag);
+  border: 1px solid var(--lorule-tag);
 }
 
 /* Equipment-category tag (Arrows, Swords, Mails…); upgrade-style pieces only. */
