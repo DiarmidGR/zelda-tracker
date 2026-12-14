@@ -9534,7 +9534,7 @@ window.ZELDA_GAMES = [
     "heartPieces": [
       {
         "id": 1,
-        "image": "assets/hearts/albw-upgrades/master-sword-lvl-1.jpg",
+        "image": "assets/hearts/albw-upgrades/master-sword-lvl-1.png",
         "imageWidth": 900,
         "imageHeight": 900,
         "location": "Master Sword Lvl 1",
@@ -9649,7 +9649,7 @@ window.ZELDA_GAMES = [
       },
       {
         "id": 8,
-        "image": "assets/hearts/albw-upgrades/nice-fire-rod.jpg",
+        "image": "assets/hearts/albw-upgrades/nice-fire-rod.png",
         "imageWidth": 60,
         "imageHeight": 59,
         "location": "Nice Fire Rod",
@@ -9700,7 +9700,7 @@ window.ZELDA_GAMES = [
       },
       {
         "id": 11,
-        "image": "assets/hearts/albw-upgrades/nice-boomerang.jpg",
+        "image": "assets/hearts/albw-upgrades/nice-boomerang.png",
         "imageWidth": 60,
         "imageHeight": 60,
         "location": "Nice Boomerang",
@@ -9751,7 +9751,7 @@ window.ZELDA_GAMES = [
       },
       {
         "id": 14,
-        "image": "assets/hearts/albw-upgrades/nice-bow.jpg",
+        "image": "assets/hearts/albw-upgrades/nice-bow.png",
         "imageWidth": 59,
         "imageHeight": 60,
         "location": "Nice Bow",
@@ -9785,7 +9785,7 @@ window.ZELDA_GAMES = [
       },
       {
         "id": 16,
-        "image": "assets/hearts/albw-upgrades/nice-hookshot.jpg",
+        "image": "assets/hearts/albw-upgrades/nice-hookshot.png",
         "imageWidth": 60,
         "imageHeight": 55,
         "location": "Nice Hookshot",
@@ -9803,8 +9803,8 @@ window.ZELDA_GAMES = [
       {
         "id": 17,
         "image": "assets/icons/upgrades.png",
-        "imageWidth": 341,
-        "imageHeight": 341,
+        "imageWidth": 256,
+        "imageHeight": 256,
         "location": "Great Spin Attack",
         "locationUrl": "https://www.zeldadungeon.net/wiki/Great_Spin_Attack",
         "conditions": [

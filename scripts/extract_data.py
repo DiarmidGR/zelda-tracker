@@ -997,35 +997,54 @@ def apply_pixel_icons(cfg: dict, pieces: list[dict]) -> None:
         piece["imageWidth"], piece["imageHeight"] = size
 
 
-def white_to_transparent(path: Path, threshold: int = 240) -> None:
-    """Make the flat near-white backdrop of a wiki banner transparent.
+def white_to_transparent(path: Path, threshold: int = 240) -> Path:
+    """Make the flat near-white backdrop of wiki artwork transparent.
 
     Flood-fills inward from the image border, so only the backdrop the
-    scroll sits on drops out; the near-white paper inside the scroll
-    artwork is enclosed by its orange frame and stays opaque. The wiki
-    banners arrive as flat RGB with a 248/255 grey-white backdrop and
-    hard edges, so a plain min-channel threshold needs no feathering.
+    artwork sits on drops out; near-white pixels enclosed by the art (the
+    scroll's paper, a sword's pale blade facets) stay opaque. The flood
+    steps only through fully opaque backdrop pixels, so artwork that
+    already ships with a transparent background is left untouched.
+    Backdrop candidates are flat whites: min-channel at or above the
+    threshold, or a low-saturation near-white (JPEG chroma noise puts a
+    few 255/255/230 pixels in the corners). Formats without an alpha
+    channel (JPEG renders) are re-encoded as PNG beside the original and
+    the original removed, so callers must use the returned path.
     """
-    im = Image.open(path).convert("RGBA")
-    w, h = im.size
-    px = im.load()
+    im = Image.open(path)
+    fmt = im.format
+    rgba = im.convert("RGBA")
+    w, h = rgba.size
+    px = rgba.load()
     stack = ([(x, 0) for x in range(w)] + [(x, h - 1) for x in range(w)] +
              [(0, y) for y in range(h)] + [(w - 1, y) for y in range(h)])
     seen = set()
+    removed = False
     while stack:
         x, y = stack.pop()
         if (x, y) in seen:
             continue
         seen.add((x, y))
-        r, g, b, _a = px[x, y]
-        if min(r, g, b) < threshold:
+        r, g, b, a = px[x, y]
+        spread = max(r, g, b) - min(r, g, b)
+        if a != 255 or not (min(r, g, b) >= threshold or
+                            (min(r, g, b) >= 215 and spread <= 45)):
             continue
         px[x, y] = (r, g, b, 0)
+        removed = True
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             nxt = (x + dx, y + dy)
             if 0 <= nxt[0] < w and 0 <= nxt[1] < h and nxt not in seen:
                 stack.append(nxt)
-    im.save(path)
+    if not removed:
+        return path
+    if fmt == "JPEG":
+        png = path.with_suffix(".png")
+        rgba.save(png)
+        path.unlink()
+        return png
+    rgba.save(path)
+    return path
 
 
 def image_size(path: Path) -> tuple[int, int] | None:
@@ -1728,8 +1747,14 @@ def parse_albw_upgrade_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: 
             ext = src_img.suffix.lower()
             dest_img = hearts_dir / f"{slug}{ext}"
             shutil.copyfile(src_img, dest_img)
+            # The sword-level and "nice weapon" renders ship on a flat white
+            # backdrop; drop it so the art floats on the card instead of
+            # sitting in a white box. JPEG renders come back re-encoded as
+            # PNG (JPEG has no alpha channel), so the reference follows the
+            # returned name.
+            dest_img = white_to_transparent(dest_img)
             size = image_size(dest_img)
-            image = f"assets/hearts/{cfg['id']}/{slug}{ext}"
+            image = f"assets/hearts/{cfg['id']}/{dest_img.name}"
 
         # Link to the upgrade's own wiki article; the table rows carry no
         # anchors of their own.
