@@ -29,7 +29,7 @@ new Function("window", fs.readFileSync(path.join(web, "assets/js/data.js"), "utf
 const games = window.ZELDA_GAMES;
 if (!Array.isArray(games) || games.length < 2) fail("window.ZELDA_GAMES missing or malformed");
 
-const expectedCounts = { "alttp-heartpieces": 24, "tp-heartpieces": 45, "oot-heartpieces": 36, "alttp-upgrades": 18, "oot-skulltulas": 100, "oot-items": 55, "tww-heartpieces": 44, "tmc-heartpieces": 44, "tmc-items": 26, "tmc-scrolls": 8, "ss-heartpieces": 24 };
+const expectedCounts = { "alttp-heartpieces": 24, "tp-heartpieces": 45, "oot-heartpieces": 36, "alttp-upgrades": 18, "oot-skulltulas": 100, "oot-items": 55, "tww-heartpieces": 44, "tmc-heartpieces": 44, "tmc-items": 26, "tmc-scrolls": 8, "ss-heartpieces": 24, "albw-heartpieces": 28, "albw-maiamai": 100, "albw-upgrades": 20, "albw-items": 12 };
 const gameIds = new Set();
 const groupTitles = new Map();
 const groupIcons = new Map();
@@ -42,11 +42,11 @@ for (const g of games || []) {
     "heartRow", "gameId", "gameTitle", "labels", "heartPieces"]) {
     if (!(f in g)) fail(`game ${g.id}: missing field "${f}"`);
   }
-  const expectedGameId = { "alttp-heartpieces": "alttp", "tp-heartpieces": "tp", "oot-heartpieces": "oot", "alttp-upgrades": "alttp", "oot-skulltulas": "oot", "oot-items": "oot", "tww-heartpieces": "tww", "tmc-heartpieces": "tmc", "tmc-items": "tmc", "tmc-scrolls": "tmc", "ss-heartpieces": "ss" };
+  const expectedGameId = { "alttp-heartpieces": "alttp", "tp-heartpieces": "tp", "oot-heartpieces": "oot", "alttp-upgrades": "alttp", "oot-skulltulas": "oot", "oot-items": "oot", "tww-heartpieces": "tww", "tmc-heartpieces": "tmc", "tmc-items": "tmc", "tmc-scrolls": "tmc", "ss-heartpieces": "ss", "albw-heartpieces": "albw", "albw-maiamai": "albw", "albw-upgrades": "albw", "albw-items": "albw" };
   if (expectedGameId[g.id] !== undefined && g.gameId !== expectedGameId[g.id]) {
     fail(`game ${g.id}: expected game group "${expectedGameId[g.id]}", got "${g.gameId}"`);
   }
-  const expectedHeartRow = { "alttp-heartpieces": true, "tp-heartpieces": true, "oot-heartpieces": true, "alttp-upgrades": false, "oot-skulltulas": false, "oot-items": false, "tww-heartpieces": true, "tmc-heartpieces": true, "tmc-items": false, "tmc-scrolls": false, "ss-heartpieces": true };
+  const expectedHeartRow = { "alttp-heartpieces": true, "tp-heartpieces": true, "oot-heartpieces": true, "alttp-upgrades": false, "oot-skulltulas": false, "oot-items": false, "tww-heartpieces": true, "tmc-heartpieces": true, "tmc-items": false, "tmc-scrolls": false, "ss-heartpieces": true, "albw-heartpieces": true, "albw-maiamai": false, "albw-upgrades": false, "albw-items": false };
   if (expectedHeartRow[g.id] !== undefined && g.heartRow !== expectedHeartRow[g.id]) {
     fail(`game ${g.id}: expected heartRow ${expectedHeartRow[g.id]}, got ${g.heartRow}`);
   }
@@ -73,7 +73,7 @@ for (const g of games || []) {
       fail(`game ${g.id}: missing label "${f}"`);
     }
   }
-  const expectedPer = { "alttp-heartpieces": 4, "tp-heartpieces": 5, "oot-heartpieces": 4, "alttp-upgrades": null, "oot-skulltulas": null, "oot-items": null, "tww-heartpieces": 4, "tmc-heartpieces": 4, "tmc-items": null, "tmc-scrolls": null, "ss-heartpieces": 4 };
+  const expectedPer = { "alttp-heartpieces": 4, "tp-heartpieces": 5, "oot-heartpieces": 4, "alttp-upgrades": null, "oot-skulltulas": null, "oot-items": null, "tww-heartpieces": 4, "tmc-heartpieces": 4, "tmc-items": null, "tmc-scrolls": null, "ss-heartpieces": 4, "albw-heartpieces": 4, "albw-maiamai": null, "albw-upgrades": null, "albw-items": null };
   if (expectedPer[g.id] !== undefined && g.piecesPerContainer !== expectedPer[g.id]) {
     fail(`game ${g.id}: expected ${expectedPer[g.id]} pieces per container, got ${g.piecesPerContainer}`);
   }
@@ -88,7 +88,11 @@ for (const g of games || []) {
     for (const f of ["id", "image", "location", "conditions", "conditionText", "world", "category", "description"]) {
       if (!(f in p)) fail(`${g.id} piece ${p.id}: missing field "${f}"`);
     }
-    if (p.world !== null && !["light", "dark"].includes(p.world)) {
+    // Worlds come from the game's emitted "worlds" map (light/dark for
+    // ALttP, hyrule/lorule for ALBW); a game without one must not tag
+    // its pieces with a world.
+    const allowedWorlds = g.worlds ? Object.keys(g.worlds) : [];
+    if (p.world !== null && !allowedWorlds.includes(p.world)) {
       fail(`${g.id} piece ${p.id}: bad world "${p.world}"`);
     }
     if (p.category !== null && typeof p.category !== "string") {
@@ -101,7 +105,9 @@ for (const g of games || []) {
   }
 
   const counts = g.heartPieces.reduce((a, p) => (a[p.world] = (a[p.world] || 0) + 1, a), {});
-  ok(`game ${g.id} "${g.title}": ${g.heartPieces.length} pieces — light: ${counts.light || 0}, dark: ${counts.dark || 0}, none: ${counts.null || 0}`);
+  const worldParts = (g.worlds ? Object.keys(g.worlds) : [])
+    .map((w) => `${w}: ${counts[w] || 0}`);
+  ok(`game ${g.id} "${g.title}": ${g.heartPieces.length} pieces — ${worldParts.join(", ")}${worldParts.length ? ", " : ""}none: ${counts.null || 0}`);
 }
 
 // 3. Every "sync" reference must point at a collection that exists —
@@ -115,6 +121,24 @@ for (const g of games || []) {
   }
 }
 ok("all sync references point at known collections");
+
+// 3a. Count-synced pieces (derived state, never toggled): every "countSync"
+//     must point at a known collection and a threshold that collection can
+//     actually reach — the app derives the piece from that total.
+for (const g of games || []) {
+  for (const p of g.heartPieces || []) {
+    if (!p.countSync) continue;
+    const ref = (games || []).find((x) => x.id === p.countSync.collection);
+    if (!ref) {
+      fail(`${g.id} piece ${p.id}: countSync points at unknown collection "${p.countSync.collection}"`);
+      continue;
+    }
+    if (!(p.countSync.count >= 1 && p.countSync.count <= ref.heartPieces.length)) {
+      fail(`${g.id} piece ${p.id}: countSync count ${p.countSync.count} is outside 1..${ref.heartPieces.length} for "${p.countSync.collection}"`);
+    }
+  }
+}
+ok("all countSync references point at reachable totals");
 
 // 3b. Given-by-default pieces: every collection that hands the player items
 //     at the start declares them in defaultIds. The declared ids must resolve

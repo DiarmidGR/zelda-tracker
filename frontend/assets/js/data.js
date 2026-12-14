@@ -384,7 +384,11 @@ window.ZELDA_GAMES = [
         "category": null,
         "description": "In Turtle Rock, there are two rooms where Link can choose which pipe to take. In the lava-filled room, take the left pipe and go through the door it takes him to. In this room, defeat the two Hokkubokku and continue through the door to the south. Travel west and you should see a door to the south that leads outside. Dodge the Laser Eyes and exit through it. Once outside, you should be on a ledge. Go to the far right side of the ledge, but do not go back inside the dungeon. Instead, use the Magic Mirror to warp back to the Light World and then go inside the cave. In order to go to the next room, defeat the four green Goriyas. Once you have, proceed to the next room where you will find a treasure chest containing the final Piece of Heart."
       }
-    ]
+    ],
+    "worlds": {
+      "light": "Light World",
+      "dark": "Dark World"
+    }
   },
   {
     "id": "oot-heartpieces",
@@ -7556,6 +7560,2515 @@ window.ZELDA_GAMES = [
         "world": null,
         "category": null,
         "description": "After completing the Thunder Dragon portion of the Song of the Hero, you can return to the Lanayru Gorge to take part in the Thunder Dragon's Lightning Round. This is a boss challenge mode where you can play previously-defeated bosses again. If you can win four consecutive battles without stopping, you will get the Piece of Heart. (Note: You must stop battling after four wins to receive the Piece of Heart; 'big' prizes are awarded only for the most recent battle, not accumulated.)"
+      }
+    ]
+  },
+  {
+    "id": "albw-heartpieces",
+    "title": "A Link Between Worlds",
+    "titleLogo": "assets/titles/albw.webp",
+    "navIcon": "assets/icons/albw.png",
+    "collectionIcon": "assets/icons/heartpiece.png",
+    "piecesPerContainer": 4,
+    "heartRow": true,
+    "gameId": "albw",
+    "gameTitle": "A Link Between Worlds",
+    "labels": {
+      "item": "heart piece",
+      "itemPlural": "heart pieces",
+      "collection": "Heart Pieces"
+    },
+    "heartPieces": [
+      {
+        "id": 1,
+        "image": "assets/hearts/albw-heartpieces/heart-01.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Kakariko Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(A_Link_Between_Worlds)",
+        "conditions": [],
+        "conditionText": "",
+        "world": "hyrule",
+        "category": null,
+        "description": "At the northwest part of Kakariko Village there is a cave with a well located just to the west. There are a pair of rocks just above the well, which prevent you from dropping in. You can use the Power Glove to lift up these rocks and then drop down into the well. Alternatively, you can grab a Cucco nearby and use it to leap off the ledge just to the right and float over to the cave. Inside you can climb the stairs to reach the heart piece."
+      },
+      {
+        "id": 2,
+        "image": "assets/hearts/albw-heartpieces/heart-02.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "South of Kakariko Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(A_Link_Between_Worlds)",
+        "conditions": [
+          "Rupees"
+        ],
+        "conditionText": "Rupees",
+        "world": "hyrule",
+        "category": null,
+        "description": "Complete the Cucco Rush mini-game on Rooster difficulty."
+      },
+      {
+        "id": 3,
+        "image": "assets/hearts/albw-heartpieces/heart-03.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Sewers",
+        "locationUrl": null,
+        "conditions": [
+          "Merge Ability"
+        ],
+        "conditionText": "Merge Ability",
+        "world": "hyrule",
+        "category": null,
+        "description": "Re-enter the sewers from the beginning of the game found within the Graveyard. In the second room, there is a heart piece at the north-east corner. Climb to the higher ledge and merge into the wall to reach the heart piece."
+      },
+      {
+        "id": 4,
+        "image": "assets/hearts/albw-heartpieces/heart-04.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Hyrule Field",
+        "locationUrl": null,
+        "conditions": [
+          "Merge Ability"
+        ],
+        "conditionText": "Merge Ability",
+        "world": "hyrule",
+        "category": null,
+        "description": "After completing the Eastern Palace, return to the Blacksmith's House. Merge along the side wall to reach the north end of the house. Walk up a screen to find the heart piece."
+      },
+      {
+        "id": 5,
+        "image": "assets/hearts/albw-heartpieces/heart-05.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Lost Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Lost_Woods",
+        "conditions": [
+          "Merge Ability"
+        ],
+        "conditionText": "Merge Ability",
+        "world": "hyrule",
+        "category": null,
+        "description": "Enter the Lost Woods area from the northeast, just west of Rosso's house. Walk to the southwest and you'll see a broken log. There is a very narrow gap just to the south of this log. Merge into the wall and walk southward to collect the heart piece."
+      },
+      {
+        "id": 6,
+        "image": "assets/hearts/albw-heartpieces/heart-06.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Hyrule Castle Grounds",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Castle",
+        "conditions": [
+          "Power Glove"
+        ],
+        "conditionText": "Power Glove",
+        "world": "hyrule",
+        "category": null,
+        "description": "Just east of the Hyrule Castle, Link can use the Power Glove to pick up a series of rocks that are surrounding the piece of heart."
+      },
+      {
+        "id": 7,
+        "image": "assets/hearts/albw-heartpieces/heart-07.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Zora's Domain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Zora%27s_Domain",
+        "conditions": [
+          "Zora's Flippers"
+        ],
+        "conditionText": "Zora's Flippers",
+        "world": "hyrule",
+        "category": null,
+        "description": "Just south of Zora's Domain where you met Queen Oren, hop off of the waterfall and head down a screen. If you carefully look through the waterfall you'll see a cave. The heart piece is located inside."
+      },
+      {
+        "id": 8,
+        "image": "assets/hearts/albw-heartpieces/heart-08.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "South of Kakariko Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(A_Link_Between_Worlds)",
+        "conditions": [
+          "Rupees"
+        ],
+        "conditionText": "Rupees",
+        "world": "hyrule",
+        "category": null,
+        "description": "This game becomes available after you are able to rent items from Ravio's Shop. Play the Rupee Rush game and collect at least 100 Rupees. If you finish with less than 3 seconds remaining, you get a 2× multiplier to your Rupee count. If you finish with less than 1 second remaining, you get a 3× multiplier."
+      },
+      {
+        "id": 9,
+        "image": "assets/hearts/albw-heartpieces/heart-09.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Death Mountain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Death_Mountain",
+        "conditions": [
+          "Merge",
+          "Power Glove"
+        ],
+        "conditionText": "Merge, Power Glove",
+        "world": "hyrule",
+        "category": null,
+        "description": "From just outside the Tower of Hera, travel to the southwest. You'll see what appears to be a cave on the lower ledge to the west, but there is no other way to access it. Merge against the wall, stand just above the ledge, then exit the wall. Walk through what looks like a cave entrance to find a piece of heart to the north."
+      },
+      {
+        "id": 10,
+        "image": "assets/hearts/albw-heartpieces/heart-10.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Great Swamp",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Great_Swamp",
+        "conditions": [
+          "Bombs"
+        ],
+        "conditionText": "Bombs",
+        "world": "hyrule",
+        "category": null,
+        "description": "Just south of Link's House, there is a heart piece that is visible next to a cave, but it appears to be blocked off. Walk to the southeast and you'll see a pair of large stone pillars. Place a bomb between the pillars to reveal a cave. Make your way through this straightforward cave and head outside to find the piece of heart."
+      },
+      {
+        "id": 11,
+        "image": "assets/hearts/albw-heartpieces/heart-11.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "South of Eastern Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Eastern_Palace_(A_Link_Between_Worlds)",
+        "conditions": [
+          "Merge",
+          "Bombs"
+        ],
+        "conditionText": "Merge, Bombs",
+        "world": "hyrule",
+        "category": null,
+        "description": "Just south of the Eastern Palace, there is a cracked wall that can be blown up. The wall can be reached by merging into a wall on the level just below and then walking to the east side of the Eastern Palace. Alternatively, this area is easily accessible after acquiring the Power Glove. Blast open the cracked boulder and merge along the wall to reach the piece of heart."
+      },
+      {
+        "id": 12,
+        "image": "assets/hearts/albw-heartpieces/heart-12.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "South of Eastern Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Eastern_Palace_(A_Link_Between_Worlds)",
+        "conditions": [
+          "Hammer"
+        ],
+        "conditionText": "Hammer",
+        "world": "hyrule",
+        "category": null,
+        "description": "From the Eastern Palace, walk one screen to the south. At the southeast corner of this region you'll find a piece of heart that is surrounded by a bunch of stakes. Pound the stakes with the hammer and grab the heart piece."
+      },
+      {
+        "id": 13,
+        "image": "assets/hearts/albw-heartpieces/heart-13.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Death Mountain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Death_Mountain",
+        "conditions": [
+          "Power Glove",
+          "Hookshot",
+          "Hammer"
+        ],
+        "conditionText": "Power Glove, Hookshot, Hammer",
+        "world": "hyrule",
+        "category": null,
+        "description": "From just outside of the Tower of Hera, head eastward until you come to a cave with a sign pointing you in the direction of Rosso's Ore Mine. Enter this cave and fall down a series of moving platforms until you reach a large central platform with a pair of Lynels. Merge along the western wall and land on the moving platform. Use the hammer to smash a series of spring pads, while timing the jumps. After a series of platforms you'll come to a large pillar that has a piece of heart on it."
+      },
+      {
+        "id": 14,
+        "image": "assets/hearts/albw-heartpieces/heart-14.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Hyrule Field",
+        "locationUrl": null,
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": "hyrule",
+        "category": null,
+        "description": "Make your way to the far southeast corner of Hyrule and head north from there. On a higher ledge you will find a Racing Bro. He challenges you to play Hyrule Hotfoot for 20 Rupees. Link will need to run to the north end of Hyrule, right near Rosso's house. Link is not able to use the Bell during this mini-game. The first time Link plays, he has to reach the goal and the other Racing Bro in 75 seconds. This is possible to do without the Pegasus Boots, but it is rather difficult. The reward is 100 Rupees. The second time, Link must reach the goal in 65 seconds. This time he has to use the Pegasus Boots, and if he makes it successfully, he can earn a Piece of Heart. Both races can be more easily completed by entering Lorule as the race begins, fast-traveling to Skull Woods, and then re-entering Hyrule."
+      },
+      {
+        "id": 15,
+        "image": "assets/hearts/albw-heartpieces/heart-15.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Kakariko Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(A_Link_Between_Worlds)",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "There is a locked house in Kakariko Village that Link cannot enter from Hyrule. After entering Lorule for the first time, head to Thieves' Town and the corresponding house is not there. However, there is a Fissure that leads back to Hyrule. Go through the crack and you'll appear inside the locked house within Kakariko Village. The Stylish Woman will blow you a kiss, giving you a heart piece."
+      },
+      {
+        "id": 16,
+        "image": "assets/hearts/albw-heartpieces/heart-16.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "South of Skull Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Skull_Woods_(Location)",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "Directly south of Skull Woods, make your way to the house that corresponds to Sahasrahla's in Hyrule. Merge along the wall and travel to the south end of the house to find the heart piece."
+      },
+      {
+        "id": 17,
+        "image": "assets/hearts/albw-heartpieces/heart-17.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Lorule Field",
+        "locationUrl": null,
+        "conditions": [],
+        "conditionText": "",
+        "world": "lorule",
+        "category": null,
+        "description": "In the area just east of Skull Woods and west of Death Mountain, a piece of heart can be found on top of the roof of a crumbling building. This corresponds to Rosso's house in Hyrule. Travel to the southeast and climb the ladder on the next screen. Lift up the cucco and make your way to the far north part of this higher ledge. Leap off the ledge and try to fly so that you land right on top of the piece of heart. Although it seems you can land on the roof, its steep slant will send you dropping to the ground."
+      },
+      {
+        "id": 18,
+        "image": "assets/hearts/albw-heartpieces/heart-18.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Fortune's Choice Thieves' Town",
+        "locationUrl": null,
+        "conditions": [
+          "Rupees"
+        ],
+        "conditionText": "Rupees",
+        "world": "lorule",
+        "category": null,
+        "description": "At the east part of Thieves' Town, there is a treasure chest game. Pay the Fortune's Choice Guy 200 Rupees to play and you can open up three treasure chests. One of the treasure chests contains a piece of heart. You may need to play multiple times, and it can be quite costly."
+      },
+      {
+        "id": 19,
+        "image": "assets/hearts/albw-heartpieces/heart-19.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "South of Thieves' Town",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Thieves%27_Town",
+        "conditions": [
+          "Rupees"
+        ],
+        "conditionText": "Rupees",
+        "world": "lorule",
+        "category": null,
+        "description": "Play the Rupee Rush game in Lorule and collect at least 150 Rupees, while finishing the game with less than 3 seconds remaining."
+      },
+      {
+        "id": 20,
+        "image": "assets/hearts/albw-heartpieces/heart-20.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Southeast of Thieves' Town",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Thieves%27_Town",
+        "conditions": [
+          "Rupees"
+        ],
+        "conditionText": "Rupees",
+        "world": "lorule",
+        "category": null,
+        "description": "Play the Octoball Derby game and score at least 100 points."
+      },
+      {
+        "id": 21,
+        "image": "assets/hearts/albw-heartpieces/heart-21.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Graveyard",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Graveyard_(A_Link_Between_Worlds)",
+        "conditions": [
+          "Bombs",
+          "Merge"
+        ],
+        "conditionText": "Bombs, Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "Enter Lorule through the Fissure that is in the Sanctuary. Just north of the Graveyard in Lorule, there is another fissure on the higher ledge. Return to Hyrule and enter the cave to find the heart piece."
+      },
+      {
+        "id": 22,
+        "image": "assets/hearts/albw-heartpieces/heart-22.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Outside Dark Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Dark_Palace_(A_Link_Between_Worlds)",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "While going through the maze just outside of the Dark Palace, there is a piece of heart that can be reached on a higher ledge where the guards are patrolling. You can sneak by the guards to collect the heart piece. Alternatively, the guards will disappear after completing the Dark Palace, making it significantly easier to acquire the piece of heart."
+      },
+      {
+        "id": 23,
+        "image": "assets/hearts/albw-heartpieces/heart-23.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "East of Swamp Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Swamp_Palace_(A_Link_Between_Worlds)",
+        "conditions": [
+          "Bomb Flower"
+        ],
+        "conditionText": "Bomb Flower",
+        "world": "lorule",
+        "category": null,
+        "description": "Grab a bomb flower from the bomb flower shop and lead it just east of the Swamp Palace. Blow up the large boulder found here, and enter the cave to get the heart piece, along with 400 Rupees."
+      },
+      {
+        "id": 24,
+        "image": "assets/hearts/albw-heartpieces/heart-24.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Death Mountain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Death_Mountain",
+        "conditions": [
+          "Merge",
+          "Tornado Rod"
+        ],
+        "conditionText": "Merge, Tornado Rod",
+        "world": "lorule",
+        "category": null,
+        "description": "Just east of the Tower of Hera, there is a piece of heart that can be seen on an unreachable spire. Follow the pathway to reach Rosso's Ore Mine, and then access Lorule through the fissure in the wall. Now in Lorule, enter the cave along the right side that leads to the Ice Ruins. Follow the platforms until you reach the large platform with the giant ice gargoyle. You can travel northward to make your way to the Ice Ruins, but instead, travel to the west using the nearby platform. You will need to use the Tornado Rod to reach the higher platform. Continue to the next stationary platform and take the northern route. You'll reach a few platforms that move at the same time. Wait until one has moved northward, and then use the Tornado to launch yourself in the air; you'll land on the next platform as it moves southward. Continue doing this and then exit the cave at the end of the pathway. Merge onto the pillar to renter Hyrule where you will find the piece of heart."
+      },
+      {
+        "id": 25,
+        "image": "assets/hearts/albw-heartpieces/heart-25.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Treacherous Tower",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Treacherous_Tower",
+        "conditions": [
+          "Rupees"
+        ],
+        "conditionText": "Rupees",
+        "world": "lorule",
+        "category": null,
+        "description": "Located in Lorule, corresponding to the location of the Tower of Hera, is the Treacherous Tower. There are three difficulty levels, each unlocked by completing the preceding one. Completing the game on the intermediate level will earn the piece of heart."
+      },
+      {
+        "id": 26,
+        "image": "assets/hearts/albw-heartpieces/heart-26.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Turtle Rock",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Turtle_Rock_(A_Link_Between_Worlds)",
+        "conditions": [
+          "Ice Rod"
+        ],
+        "conditionText": "Ice Rod",
+        "world": "lorule",
+        "category": null,
+        "description": "While inside of Turtle Rock on the first floor, go through the door at the southwest portion of the large chamber. Use the see-saw to get to the higher platform and step into the warp tile. Step into a second warp tile to reach a lava-filled room. Use the Ice Rod to create platforms, and navigate your way to the exit. Back outside, you'll find yourself right at a piece of heart."
+      },
+      {
+        "id": 27,
+        "image": "assets/hearts/albw-heartpieces/heart-27.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Desert Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Desert_Palace_(A_Link_Between_Worlds)",
+        "conditions": [
+          "Bombs",
+          "Merge",
+          "Sand Rod"
+        ],
+        "conditionText": "Bombs, Merge, Sand Rod",
+        "world": "lorule",
+        "category": null,
+        "description": "In Hyrule, make your way to the north end of the desert and climb the staircase that is accessible. Use the sand rod to create a pathway heading eastward to the platform. You can either time a bomb throw or make a path against the wall with the sand rod and lay a bomb, blowing up before the sand falls, so that you can crack the boulder that is hiding a Fissure along the northern wall. Merge into the wall and travel into Lorule to find the heart piece."
+      },
+      {
+        "id": 28,
+        "image": "assets/hearts/albw-heartpieces/heart-28.png",
+        "imageWidth": 400,
+        "imageHeight": 240,
+        "location": "Next to Blacksmith's House",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Blacksmith%27s_House_(Hyrule)",
+        "conditions": [
+          "Titan's Mitt"
+        ],
+        "conditionText": "Titan's Mitt",
+        "world": "lorule",
+        "category": null,
+        "description": "Lift the large rock in front of the Blacksmith's House in Hyrule to find a cave that holds the heart piece."
+      }
+    ],
+    "worlds": {
+      "hyrule": "Hyrule",
+      "lorule": "Lorule"
+    }
+  },
+  {
+    "id": "albw-maiamai",
+    "title": "A Link Between Worlds — Maiamai",
+    "titleLogo": "assets/titles/albw.webp",
+    "navIcon": "assets/icons/albw.png",
+    "collectionIcon": "assets/icons/maiamai.png",
+    "piecesPerContainer": null,
+    "heartRow": false,
+    "gameId": "albw",
+    "gameTitle": "A Link Between Worlds",
+    "labels": {
+      "item": "Maiamai",
+      "itemPlural": "Maiamai",
+      "collection": "Maiamai"
+    },
+    "heartPieces": [
+      {
+        "id": 1,
+        "image": "assets/hearts/albw-maiamai/maimai-001.png",
+        "imageWidth": 706,
+        "imageHeight": 240,
+        "location": "Lake Hylia (Southeast Hyrule)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lake_Hylia_%28Southeast_Hyrule%29",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "hyrule",
+        "category": null,
+        "description": "Just outside the Mother Maiamai cave. As is the case with several Maiamai, you must merge on the wall and then return to normal once the creature is on top of your painting."
+      },
+      {
+        "id": 2,
+        "image": "assets/hearts/albw-maiamai/maimai-002.png",
+        "imageWidth": 706,
+        "imageHeight": 240,
+        "location": "Lake Hylia (Southeast Hyrule)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lake_Hylia_%28Southeast_Hyrule%29",
+        "conditions": [
+          "Zora's Flippers"
+        ],
+        "conditionText": "Zora's Flippers",
+        "world": "hyrule",
+        "category": null,
+        "description": "Just south of the House of Gales. Dive down in the middle of the shallow ring to get it."
+      },
+      {
+        "id": 3,
+        "image": "assets/hearts/albw-maiamai/maimai-003.png",
+        "imageWidth": 706,
+        "imageHeight": 240,
+        "location": "Lake Hylia (Southeast Hyrule)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lake_Hylia_%28Southeast_Hyrule%29",
+        "conditions": [
+          "Zora's Flippers"
+        ],
+        "conditionText": "Zora's Flippers",
+        "world": "hyrule",
+        "category": null,
+        "description": "Southeast of the House of Gales."
+      },
+      {
+        "id": 4,
+        "image": "assets/hearts/albw-maiamai/maimai-004.png",
+        "imageWidth": 706,
+        "imageHeight": 240,
+        "location": "Lake Hylia (Southeast Hyrule)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lake_Hylia_%28Southeast_Hyrule%29",
+        "conditions": [
+          "Tornado Rod"
+        ],
+        "conditionText": "Tornado Rod",
+        "world": "hyrule",
+        "category": null,
+        "description": "On the island of the House of Gales. Self explanatory; use the Tornado Rod near the tile to reveal a Maiamai."
+      },
+      {
+        "id": 5,
+        "image": "assets/hearts/albw-maiamai/maimai-005.png",
+        "imageWidth": 706,
+        "imageHeight": 240,
+        "location": "Lake Hylia (Southeast Hyrule)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lake_Hylia_%28Southeast_Hyrule%29",
+        "conditions": [
+          "Titan's Mitt"
+        ],
+        "conditionText": "Titan's Mitt",
+        "world": "hyrule",
+        "category": null,
+        "description": "At the east end of the map. Stand near the Racing Bro and merge along the eastern wall. Walk southward and lift the large rock with the Titan's Mitt."
+      },
+      {
+        "id": 6,
+        "image": "assets/hearts/albw-maiamai/maimai-006.png",
+        "imageWidth": 594,
+        "imageHeight": 240,
+        "location": "Central Hyrule",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Central_Hyrule",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "hyrule",
+        "category": null,
+        "description": "Located on the backside of Link's House."
+      },
+      {
+        "id": 7,
+        "image": "assets/hearts/albw-maiamai/maimai-007.png",
+        "imageWidth": 594,
+        "imageHeight": 240,
+        "location": "Central Hyrule",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Central_Hyrule",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": "hyrule",
+        "category": null,
+        "description": "Just outside the Castle grounds to the west there is a large tree. Dash into it with the Pegasus Boots to knock down the Maiamai."
+      },
+      {
+        "id": 8,
+        "image": "assets/hearts/albw-maiamai/maimai-008.png",
+        "imageWidth": 594,
+        "imageHeight": 240,
+        "location": "Central Hyrule",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Central_Hyrule",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": "hyrule",
+        "category": null,
+        "description": "In the area located west of Hyrule Castle and north of the Blacksmith's House, there are a ton of large trees. One of them in center part of the area has a Maiamai on top of it."
+      },
+      {
+        "id": 9,
+        "image": "assets/hearts/albw-maiamai/maimai-009.png",
+        "imageWidth": 594,
+        "imageHeight": 240,
+        "location": "Central Hyrule",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Central_Hyrule",
+        "conditions": [
+          "Tornado Rod"
+        ],
+        "conditionText": "Tornado Rod",
+        "world": "hyrule",
+        "category": null,
+        "description": "Located just west of the Blacksmith's House there is a batch of tiles on the ground. Use the Tornado Rod to lift them up to reveal the Maiamai."
+      },
+      {
+        "id": 10,
+        "image": "assets/hearts/albw-maiamai/maimai-010.png",
+        "imageWidth": 594,
+        "imageHeight": 240,
+        "location": "Central Hyrule",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Central_Hyrule",
+        "conditions": [
+          "Tornado Rod"
+        ],
+        "conditionText": "Tornado Rod",
+        "world": "hyrule",
+        "category": null,
+        "description": "Northwest of Link's House on the way to the Blacksmith's House you will find more tiles. Use the Tornado Rod to lift them up to find the Maiamai."
+      },
+      {
+        "id": 11,
+        "image": "assets/hearts/albw-maiamai/maimai-011.png",
+        "imageWidth": 594,
+        "imageHeight": 240,
+        "location": "Central Hyrule",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Central_Hyrule",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": "hyrule",
+        "category": null,
+        "description": "One screen west of Link's House, a Maiamai can be heard on top of a tree. Dash into it with the Pegasus Boots to knock it down."
+      },
+      {
+        "id": 12,
+        "image": "assets/hearts/albw-maiamai/maimai-012.png",
+        "imageWidth": 594,
+        "imageHeight": 240,
+        "location": "Central Hyrule",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Central_Hyrule",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": "hyrule",
+        "category": null,
+        "description": "The Maiamai is found directly south of the Blacksmith's House in Gulley's Woods. At the north part of this area, dash into the large tree to knock down the Maiamai."
+      },
+      {
+        "id": 13,
+        "image": "assets/hearts/albw-maiamai/maimai-013.png",
+        "imageWidth": 594,
+        "imageHeight": 240,
+        "location": "Central Hyrule",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Central_Hyrule",
+        "conditions": [
+          "Titan's Mitt"
+        ],
+        "conditionText": "Titan's Mitt",
+        "world": "hyrule",
+        "category": null,
+        "description": "Just south of Gulley's Woods, use the Fissure to enter Lorule. Drop down to the left and use the Fissure to re-enter Hyrule. The Maiamai can be found underneath the large rock."
+      },
+      {
+        "id": 14,
+        "image": "assets/hearts/albw-maiamai/maimai-014.png",
+        "imageWidth": 569,
+        "imageHeight": 240,
+        "location": "Kakariko Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Kakariko_Village",
+        "conditions": [],
+        "conditionText": "",
+        "world": "hyrule",
+        "category": null,
+        "description": "At the northeast part of town, there are a pair of small bushes. Slash at them to reveal the Maiamai."
+      },
+      {
+        "id": 15,
+        "image": "assets/hearts/albw-maiamai/maimai-015.png",
+        "imageWidth": 569,
+        "imageHeight": 240,
+        "location": "Kakariko Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Kakariko_Village",
+        "conditions": [
+          "Power Glove"
+        ],
+        "conditionText": "Power Glove",
+        "world": "hyrule",
+        "category": null,
+        "description": "At the northeast part of town there is a building with a purple roof that has a small rock on top of it. Grab one of the nearby Cuccos and walk over to the higher area near Sahasrahla's house. Float over to the purple building and lift the rock to get the Maiamai."
+      },
+      {
+        "id": 16,
+        "image": "assets/hearts/albw-maiamai/maimai-016.png",
+        "imageWidth": 569,
+        "imageHeight": 240,
+        "location": "Kakariko Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Kakariko_Village",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": "hyrule",
+        "category": null,
+        "description": "Just east of the Cucco Rush mini-game there is a tree between the fencing. Dash into it with the Pegasus Boots to get the Maiamai."
+      },
+      {
+        "id": 17,
+        "image": "assets/hearts/albw-maiamai/maimai-017.png",
+        "imageWidth": 569,
+        "imageHeight": 240,
+        "location": "Kakariko Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Kakariko_Village",
+        "conditions": [
+          "Rupees"
+        ],
+        "conditionText": "Rupees",
+        "world": "hyrule",
+        "category": null,
+        "description": "Found while playing the Rupee Rush mini-game, the Maiamai is located along the southern wall."
+      },
+      {
+        "id": 18,
+        "image": "assets/hearts/albw-maiamai/maimai-018.png",
+        "imageWidth": 569,
+        "imageHeight": 240,
+        "location": "Kakariko Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Kakariko_Village",
+        "conditions": [
+          "Sand Rod"
+        ],
+        "conditionText": "Sand Rod",
+        "world": "hyrule",
+        "category": null,
+        "description": "Enter the Cucco lady's house at the southwest part of town and then leave through the northern exit. Outside, use the Sand Rod by the patch of dirt to find the Maiamai."
+      },
+      {
+        "id": 19,
+        "image": "assets/hearts/albw-maiamai/maimai-019.png",
+        "imageWidth": 650,
+        "imageHeight": 240,
+        "location": "Great Swamp",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Great_Swamp",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": "hyrule",
+        "category": null,
+        "description": "Directly south of Link's House or Ravio's Shop there are a series of stone pillars. One of them is surrounded by water and has a Maiamai on top. Dash into it with the Pegasus Boots to knock it down."
+      },
+      {
+        "id": 20,
+        "image": "assets/hearts/albw-maiamai/maimai-020.png",
+        "imageWidth": 650,
+        "imageHeight": 240,
+        "location": "Great Swamp",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Great_Swamp",
+        "conditions": [
+          "Zora's Flippers"
+        ],
+        "conditionText": "Zora's Flippers",
+        "world": "hyrule",
+        "category": null,
+        "description": "Found in the water, just east of the ruins at the south end of the Great Swamp."
+      },
+      {
+        "id": 21,
+        "image": "assets/hearts/albw-maiamai/maimai-021.png",
+        "imageWidth": 650,
+        "imageHeight": 240,
+        "location": "Great Swamp",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Great_Swamp",
+        "conditions": [
+          "Bombs"
+        ],
+        "conditionText": "Bombs",
+        "world": "hyrule",
+        "category": null,
+        "description": "At the southeast corner of the Great Swamp, there are two stone pillars. Place a bomb in between them to blow open a hole. Inside the cave head north to find a fairy fountain where a Maiamai resides."
+      },
+      {
+        "id": 22,
+        "image": "assets/hearts/albw-maiamai/maimai-022.png",
+        "imageWidth": 607,
+        "imageHeight": 240,
+        "location": "Eastern Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Eastern_Palace",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": "hyrule",
+        "category": null,
+        "description": "Just north of the bridge, there is an area with a series of rocks and enemy Octoroks. On the right there is a Maiamai on top of the pillar. Knock it down with the Pegasus Boots."
+      },
+      {
+        "id": 23,
+        "image": "assets/hearts/albw-maiamai/maimai-023.png",
+        "imageWidth": 607,
+        "imageHeight": 240,
+        "location": "Eastern Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Eastern_Palace",
+        "conditions": [
+          "Zora's Flippers"
+        ],
+        "conditionText": "Zora's Flippers",
+        "world": "hyrule",
+        "category": null,
+        "description": "Just east of the bridge, there is a Maiamai in the water. The river can only be reached by Lake Hylia, located near the House of Gales."
+      },
+      {
+        "id": 24,
+        "image": "assets/hearts/albw-maiamai/maimai-024.png",
+        "imageWidth": 607,
+        "imageHeight": 240,
+        "location": "Eastern Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Eastern_Palace",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": "hyrule",
+        "category": null,
+        "description": "One screen east of the bridge, there is a series of large green trees. The one on the right holds the Maiamai. Dash into it the same as the other tree-loving Maiamai."
+      },
+      {
+        "id": 25,
+        "image": "assets/hearts/albw-maiamai/maimai-025.png",
+        "imageWidth": 607,
+        "imageHeight": 240,
+        "location": "Eastern Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Eastern_Palace",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "hyrule",
+        "category": null,
+        "description": "This Maiamai is in the center of the Eastern Ruins, just east of the pillars with the Bow and Arrow symbols. Merge along the wall to reach the Maiamai."
+      },
+      {
+        "id": 26,
+        "image": "assets/hearts/albw-maiamai/maimai-026.png",
+        "imageWidth": 607,
+        "imageHeight": 240,
+        "location": "Eastern Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Eastern_Palace",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": "hyrule",
+        "category": null,
+        "description": "Within the Eastern Ruins, there is a large brown tree at the south-central portion of the map. Dash into it with the Pegasus Boots to knock it down."
+      },
+      {
+        "id": 27,
+        "image": "assets/hearts/albw-maiamai/maimai-027.png",
+        "imageWidth": 607,
+        "imageHeight": 240,
+        "location": "Eastern Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Eastern_Palace",
+        "conditions": [
+          "Titan's Mitt"
+        ],
+        "conditionText": "Titan's Mitt",
+        "world": "hyrule",
+        "category": null,
+        "description": "In the area one screen directly south of the Eastern Palace, there is a large rock on the higher ledge to the south. Stand on the higher platform to the north and merge along the wall. Walk to the left side and then to the south side of the screen. Lift the rock to find the Maiamai."
+      },
+      {
+        "id": 28,
+        "image": "assets/hearts/albw-maiamai/maimai-028.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Lost Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lost_Woods",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "hyrule",
+        "category": null,
+        "description": "Found on the Fortune Teller's tent, just north of Kakariko Village."
+      },
+      {
+        "id": 29,
+        "image": "assets/hearts/albw-maiamai/maimai-029.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Lost Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lost_Woods",
+        "conditions": [
+          "Zora's Flippers"
+        ],
+        "conditionText": "Zora's Flippers",
+        "world": "hyrule",
+        "category": null,
+        "description": "One screen east of the Fortune Teller, there is a small pond with a Maiamai hiding at the bottom."
+      },
+      {
+        "id": 30,
+        "image": "assets/hearts/albw-maiamai/maimai-030.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Lost Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lost_Woods",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "hyrule",
+        "category": null,
+        "description": "Found on the same screen as Rosso's House, the Maiamai can be seen along the right wall."
+      },
+      {
+        "id": 31,
+        "image": "assets/hearts/albw-maiamai/maimai-031.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Lost Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lost_Woods",
+        "conditions": [
+          "Power Glove"
+        ],
+        "conditionText": "Power Glove",
+        "world": "hyrule",
+        "category": null,
+        "description": "Enter the Lost Woods from the northeast entrance. Just to the south there are two small boulders and a Maiamai can be found underneath one of them."
+      },
+      {
+        "id": 32,
+        "image": "assets/hearts/albw-maiamai/maimai-032.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Lost Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lost_Woods",
+        "conditions": [],
+        "conditionText": "",
+        "world": "hyrule",
+        "category": null,
+        "description": "There are three small bushes at the northwest corner of the woods, just before you enter the pathway that leads to the Master Sword. The Maiamai can be found underneath."
+      },
+      {
+        "id": 33,
+        "image": "assets/hearts/albw-maiamai/maimai-033.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Lost Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lost_Woods",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": "hyrule",
+        "category": null,
+        "description": "Enter the Lost Woods from just near the Fortune Teller's Tent and you'll see a Maiamai on top of a tree. Dash into it with the Pegasus Boots."
+      },
+      {
+        "id": 34,
+        "image": "assets/hearts/albw-maiamai/maimai-034.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Lost Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lost_Woods",
+        "conditions": [
+          "Hammer or Titan's Mitt"
+        ],
+        "conditionText": "Hammer or Titan's Mitt",
+        "world": "hyrule",
+        "category": null,
+        "description": "There are two entrance to the Lost Woods from Kakariko Village. The entrance on the right has a small boulder that can be reached by pounding the stakes to the north with a Hammer, or by lifting the large boulder with the Titan's Mitt."
+      },
+      {
+        "id": 35,
+        "image": "assets/hearts/albw-maiamai/maimai-035.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Lost Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lost_Woods",
+        "conditions": [
+          "Titan's Mitt"
+        ],
+        "conditionText": "Titan's Mitt",
+        "world": "hyrule",
+        "category": null,
+        "description": "Enter the cave as if you were first heading to Death Mountain. Inside, lift the large boulder that is straight ahead with the Titan's Mitt and exit the cave. The Maiamai can be found right against the wall."
+      },
+      {
+        "id": 36,
+        "image": "assets/hearts/albw-maiamai/maimai-036.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Sanctuary, Graveyard, Witch's House, Zora's Domain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Sanctuary%2C_Graveyard%2C_Witch%27s_House%2C_Zora%27s_Domain",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "hyrule",
+        "category": null,
+        "description": "Located just southwest of the Sanctuary along the wall."
+      },
+      {
+        "id": 37,
+        "image": "assets/hearts/albw-maiamai/maimai-037.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Sanctuary, Graveyard, Witch's House, Zora's Domain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Sanctuary%2C_Graveyard%2C_Witch%27s_House%2C_Zora%27s_Domain",
+        "conditions": [
+          "Zora's Flippers"
+        ],
+        "conditionText": "Zora's Flippers",
+        "world": "hyrule",
+        "category": null,
+        "description": "One screen west of the Witch's Hut, a Maiamai can be found along the northern wall. Jump into the water and climb the nearby ladder to reach it."
+      },
+      {
+        "id": 38,
+        "image": "assets/hearts/albw-maiamai/maimai-038.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Sanctuary, Graveyard, Witch's House, Zora's Domain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Sanctuary%2C_Graveyard%2C_Witch%27s_House%2C_Zora%27s_Domain",
+        "conditions": [
+          "Zora's Flippers"
+        ],
+        "conditionText": "Zora's Flippers",
+        "world": "hyrule",
+        "category": null,
+        "description": "Found under the water near the bridge just southwest of the Witch's House."
+      },
+      {
+        "id": 39,
+        "image": "assets/hearts/albw-maiamai/maimai-039.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Sanctuary, Graveyard, Witch's House, Zora's Domain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Sanctuary%2C_Graveyard%2C_Witch%27s_House%2C_Zora%27s_Domain",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "hyrule",
+        "category": null,
+        "description": "Found inside of the Witch's Hut, located on the western wall."
+      },
+      {
+        "id": 40,
+        "image": "assets/hearts/albw-maiamai/maimai-040.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Sanctuary, Graveyard, Witch's House, Zora's Domain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Sanctuary%2C_Graveyard%2C_Witch%27s_House%2C_Zora%27s_Domain",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "hyrule",
+        "category": null,
+        "description": "One screen east of the Witch's Hut, the Maiamai can be found higher up along the southern wall."
+      },
+      {
+        "id": 41,
+        "image": "assets/hearts/albw-maiamai/maimai-041.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Sanctuary, Graveyard, Witch's House, Zora's Domain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Sanctuary%2C_Graveyard%2C_Witch%27s_House%2C_Zora%27s_Domain",
+        "conditions": [
+          "Zora's Flippers"
+        ],
+        "conditionText": "Zora's Flippers",
+        "world": "hyrule",
+        "category": null,
+        "description": "Found in the water near Zora's Domain, just south of where Link meets with Queen Oren."
+      },
+      {
+        "id": 42,
+        "image": "assets/hearts/albw-maiamai/maimai-042.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Sanctuary, Graveyard, Witch's House, Zora's Domain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Sanctuary%2C_Graveyard%2C_Witch%27s_House%2C_Zora%27s_Domain",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "hyrule",
+        "category": null,
+        "description": "Located just north of the Graveyard on the higher ledge next to the Fissure. First enter Lorule using the Fissure that is inside the Sanctuary. Then use the fissure that is just north of the Graveyard to get back to Hyrule. Merge against the wall to reach the Maiamai."
+      },
+      {
+        "id": 43,
+        "image": "assets/hearts/albw-maiamai/maimai-043.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Death Mountain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain",
+        "conditions": [
+          "Power Glove"
+        ],
+        "conditionText": "Power Glove",
+        "world": "hyrule",
+        "category": null,
+        "description": "From the Weather Vane found on Death Mountain, walk to the southeast to see a series of large rocks as well as a smaller rock. The Maiamai can be found underneath the smaller rock."
+      },
+      {
+        "id": 44,
+        "image": "assets/hearts/albw-maiamai/maimai-044.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Death Mountain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "hyrule",
+        "category": null,
+        "description": "In the first cave where the boulders are rolling down towards Link there are two exits. The further exit to the west can be reached by breaking the rolling boulders or merging into the wall to avoid them. Exit the cave and merge along the wall to the right to find the Maiamai."
+      },
+      {
+        "id": 45,
+        "image": "assets/hearts/albw-maiamai/maimai-045.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Death Mountain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "hyrule",
+        "category": null,
+        "description": "At the far northeast corner of the mountain there is a Treasure Hunter cave. The Maiamai can be found on the wall to the right."
+      },
+      {
+        "id": 46,
+        "image": "assets/hearts/albw-maiamai/maimai-046.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Death Mountain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain",
+        "conditions": [
+          "Power Glove"
+        ],
+        "conditionText": "Power Glove",
+        "world": "hyrule",
+        "category": null,
+        "description": "East of the Tower of Hera, enter the cave that leads to Rosso's Ore Mine. Take the moving platforms until you reach the ledge with the two Lynels. Merge along the southern wall and take the platform until you reach two more platforms. Take the path on the right and exit the cave. the Maiamai is underneath the rock."
+      },
+      {
+        "id": 47,
+        "image": "assets/hearts/albw-maiamai/maimai-047.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Death Mountain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain",
+        "conditions": [
+          "Power Glove"
+        ],
+        "conditionText": "Power Glove",
+        "world": "hyrule",
+        "category": null,
+        "description": "At the west side of Rosso's Ore Mine there is a broken bridge. You can Hookshot across it, or take the narrow ledges to the south to reach the other side. Lift one of the small rocks above to find the Maiamai."
+      },
+      {
+        "id": 48,
+        "image": "assets/hearts/albw-maiamai/maimai-048.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Desert Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Desert_Palace",
+        "conditions": [
+          "Sand Rod"
+        ],
+        "conditionText": "Sand Rod",
+        "world": "hyrule",
+        "category": null,
+        "description": "At the northern part of the desert, just south of the Fissure on the wall. The Maiamai is located underneath the sand and you'll need to use the Sand Rod to bring it to the surface."
+      },
+      {
+        "id": 49,
+        "image": "assets/hearts/albw-maiamai/maimai-049.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Desert Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Desert_Palace",
+        "conditions": [
+          "Sand Rod"
+        ],
+        "conditionText": "Sand Rod",
+        "world": "hyrule",
+        "category": null,
+        "description": "Directly south of the Weather Vane, there is a Maiamai burrowed underneath the sand. Use the Sand Rod to bring it up to the surface."
+      },
+      {
+        "id": 50,
+        "image": "assets/hearts/albw-maiamai/maimai-050.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Desert Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Desert_Palace",
+        "conditions": [
+          "Titan's Mitt"
+        ],
+        "conditionText": "Titan's Mitt",
+        "world": "hyrule",
+        "category": null,
+        "description": "The Maiamai is located outside of the actual Desert, just to the east, more towards the Great Swamp. It is accessible only from the Swamp and can be found underneath one of the large rocks."
+      },
+      {
+        "id": 51,
+        "image": "assets/hearts/albw-maiamai/maimai-051.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "Just outside the Blacksmith's House on the left wall. Merge onto the right wall and walk around the building until you get to left wall."
+      },
+      {
+        "id": 52,
+        "image": "assets/hearts/albw-maiamai/maimai-052.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": "lorule",
+        "category": null,
+        "description": "From the Blacksmith's House, walk one screen left to enter Thieves' Town. The first tree can be dashed into using the Pegasus Boots, revealing the Maiamai."
+      },
+      {
+        "id": 53,
+        "image": "assets/hearts/albw-maiamai/maimai-053.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "At the southwest part of Thieves' Town, there is a building in ruins with the Maiamai attached to it."
+      },
+      {
+        "id": 54,
+        "image": "assets/hearts/albw-maiamai/maimai-054.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
+        "conditions": [],
+        "conditionText": "",
+        "world": "lorule",
+        "category": null,
+        "description": "Just south of Thieves' Town, you'll see the Big Bomb Flower. Rent the bomb to be given access and then slash the patch of grass just north of the actual bomb flower."
+      },
+      {
+        "id": 55,
+        "image": "assets/hearts/albw-maiamai/maimai-055.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
+        "conditions": [
+          "Merge",
+          "Rupees"
+        ],
+        "conditionText": "Merge, Rupees",
+        "world": "lorule",
+        "category": null,
+        "description": "The Rupee Rush game is just west of the Bomb Flower shop. Play the game and you'll find the Maiamai attached to the northernmost wall on the left side."
+      },
+      {
+        "id": 56,
+        "image": "assets/hearts/albw-maiamai/maimai-056.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
+        "conditions": [],
+        "conditionText": "",
+        "world": "lorule",
+        "category": null,
+        "description": "Found at the Octoball Derby mini-game. Just to the west of Links there is a trio of skulls and the Maiamai is underneath."
+      },
+      {
+        "id": 57,
+        "image": "assets/hearts/albw-maiamai/maimai-057.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "One screen south of the Octoball Derby mini-game, step through the Fissure in the wall to get back to Hyrule. Just east of this fissure you will find another fissure. Step through that one to get back to Lorule, now on a higher platform. Walk along the wall heading westward to find the Maiamai."
+      },
+      {
+        "id": 58,
+        "image": "assets/hearts/albw-maiamai/maimai-058.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "Make your way to the Vacant House, which corresponds to Link's House or Ravio's Shop in Hyrule. Just northwest of house, there is a Maiamai attached to the wall."
+      },
+      {
+        "id": 59,
+        "image": "assets/hearts/albw-maiamai/maimai-059.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "Make your way to Lorule Castle in the center of Lorule. Just outside of the castle wall to the southeast there is a Maiamai attached to the wall."
+      },
+      {
+        "id": 60,
+        "image": "assets/hearts/albw-maiamai/maimai-060.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": "lorule",
+        "category": null,
+        "description": "Just southeast of Lorule Castle, there is a large tree that holds a Maiamai. Dash into it with the Pegasus Boots to get the Maiamai to drop down."
+      },
+      {
+        "id": 61,
+        "image": "assets/hearts/albw-maiamai/maimai-061.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "Just south of the Vacant House is the area known as the Swamp of Evil. This area surrounds the Swamp Palace and there is a Maiamai at the northeast corner of the swamp."
+      },
+      {
+        "id": 62,
+        "image": "assets/hearts/albw-maiamai/maimai-062.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": "lorule",
+        "category": null,
+        "description": "At the eastern portion of the Swamp of Evil, there is a Maiamai sitting on top of a pillar. Use the Pegasus to dash into it and grab the Maiamai."
+      },
+      {
+        "id": 63,
+        "image": "assets/hearts/albw-maiamai/maimai-063.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
+        "conditions": [
+          "Zora's Flippers"
+        ],
+        "conditionText": "Zora's Flippers",
+        "world": "lorule",
+        "category": null,
+        "description": "At the northwest part of the Swamp of Evil, there are a series of small rocks within a pond. Dive underwater to grab the Maiamai."
+      },
+      {
+        "id": 64,
+        "image": "assets/hearts/albw-maiamai/maimai-064.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
+        "conditions": [
+          "Titan's Mitt"
+        ],
+        "conditionText": "Titan's Mitt",
+        "world": "lorule",
+        "category": null,
+        "description": "Walk north from the Blacksmith's House and you'll encounter the Lorule Fortune Teller. There's a large boulder just to the left of this building with a Maiamai underneath."
+      },
+      {
+        "id": 65,
+        "image": "assets/hearts/albw-maiamai/maimai-065.png",
+        "imageWidth": 643,
+        "imageHeight": 240,
+        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
+        "conditions": [
+          "Titan's Mitt"
+        ],
+        "conditionText": "Titan's Mitt",
+        "world": "lorule",
+        "category": null,
+        "description": "Make your way one screen west of the Vacant House. There is a large rock that can be lifted using the Titan's Mitt. This Maiamai is underneath."
+      },
+      {
+        "id": 66,
+        "image": "assets/hearts/albw-maiamai/maimai-066.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Graveyard (Lorule)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Graveyard_%28Lorule%29",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "Just north of the Graveyard, the Maiamai can be found against the wall."
+      },
+      {
+        "id": 67,
+        "image": "assets/hearts/albw-maiamai/maimai-067.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Graveyard (Lorule)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Graveyard_%28Lorule%29",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": "lorule",
+        "category": null,
+        "description": "Southeast of the Graveyard, there is a Maiamai hiding in a tree. Dash into it with the Pegasus Boots to get it down."
+      },
+      {
+        "id": 68,
+        "image": "assets/hearts/albw-maiamai/maimai-068.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Graveyard (Lorule)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Graveyard_%28Lorule%29",
+        "conditions": [
+          "Titan's Mitt"
+        ],
+        "conditionText": "Titan's Mitt",
+        "world": "lorule",
+        "category": null,
+        "description": "Just west of the cave that corresponds to the Sanctuary in Hyrule, there is a large rock. Use the Titan's Mitt to lift it up and get the Maiamai."
+      },
+      {
+        "id": 69,
+        "image": "assets/hearts/albw-maiamai/maimai-069.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Misery Mire",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Misery_Mire",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "Just north of the Weather Vane, the Maiamai can be found along the wall."
+      },
+      {
+        "id": 70,
+        "image": "assets/hearts/albw-maiamai/maimai-070.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Misery Mire",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Misery_Mire",
+        "conditions": [
+          "Zora's Flippers"
+        ],
+        "conditionText": "Zora's Flippers",
+        "world": "lorule",
+        "category": null,
+        "description": "The Maiamai is found in the water at the southwest corner of Misery Mire."
+      },
+      {
+        "id": 71,
+        "image": "assets/hearts/albw-maiamai/maimai-071.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Misery Mire",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Misery_Mire",
+        "conditions": [
+          "Titan's Mitt"
+        ],
+        "conditionText": "Titan's Mitt",
+        "world": "lorule",
+        "category": null,
+        "description": "Located east of the swamp, Link will find a pair of large rocks. Lift the lower rock to get the Maiamai."
+      },
+      {
+        "id": 72,
+        "image": "assets/hearts/albw-maiamai/maimai-072.png",
+        "imageWidth": 550,
+        "imageHeight": 240,
+        "location": "Dark Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "Found in the Dark Ruins maze directly west of the Dark Palace entrance."
+      },
+      {
+        "id": 73,
+        "image": "assets/hearts/albw-maiamai/maimai-073.png",
+        "imageWidth": 550,
+        "imageHeight": 240,
+        "location": "Dark Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "Found at the far southwest portion of the maze in the Dark Ruins."
+      },
+      {
+        "id": 74,
+        "image": "assets/hearts/albw-maiamai/maimai-074.png",
+        "imageWidth": 550,
+        "imageHeight": 240,
+        "location": "Dark Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "Located in the large area south of the Dark Palace. Stand on the higher ledge to the north and merge onto the wall. Walk along the northern wall and the western wall to reach the higher ledge to the south. Merge onto the wall to knock down the Maiamai."
+      },
+      {
+        "id": 75,
+        "image": "assets/hearts/albw-maiamai/maimai-075.png",
+        "imageWidth": 550,
+        "imageHeight": 240,
+        "location": "Dark Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": "lorule",
+        "category": null,
+        "description": "Exit the Dark Palace grounds to the southwest and you'll find a series of five trees. Dash into the one on the far left to knock down the Maiamai."
+      },
+      {
+        "id": 76,
+        "image": "assets/hearts/albw-maiamai/maimai-076.png",
+        "imageWidth": 550,
+        "imageHeight": 240,
+        "location": "Dark Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": "lorule",
+        "category": null,
+        "description": "Just where the bridge was located in Hyrule, you'll find a large tree to the northwest. Dash into it with the Pegasus Boots to get the Maiamai."
+      },
+      {
+        "id": 77,
+        "image": "assets/hearts/albw-maiamai/maimai-077.png",
+        "imageWidth": 550,
+        "imageHeight": 240,
+        "location": "Dark Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": "lorule",
+        "category": null,
+        "description": "In the area that is directly east of Lorule Castle, there is a series of large rocks. Towards the right is a rock holding a Maiamai that can be brought down by dashing into it."
+      },
+      {
+        "id": 78,
+        "image": "assets/hearts/albw-maiamai/maimai-078.png",
+        "imageWidth": 550,
+        "imageHeight": 240,
+        "location": "Dark Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
+        "conditions": [
+          "Zora's Flippers"
+        ],
+        "conditionText": "Zora's Flippers",
+        "world": "lorule",
+        "category": null,
+        "description": "Jump into the water one screen west of where the Witch's Hut was in Hyrule. There is a waterfall to the north and the Maiamai is located right next to it."
+      },
+      {
+        "id": 79,
+        "image": "assets/hearts/albw-maiamai/maimai-079.png",
+        "imageWidth": 550,
+        "imageHeight": 240,
+        "location": "Dark Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "Use the Fissure south of Zora's Domain to enter Lorule. There is a Maiamai underneath the grass on the higher ledge, but you'll need to climb the western wall and merge against it in order to reach the patch of grass."
+      },
+      {
+        "id": 80,
+        "image": "assets/hearts/albw-maiamai/maimai-080.png",
+        "imageWidth": 550,
+        "imageHeight": 240,
+        "location": "Dark Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
+        "conditions": [
+          "Zora's Flippers"
+        ],
+        "conditionText": "Zora's Flippers",
+        "world": "lorule",
+        "category": null,
+        "description": "In Ku's Domain, just outside of where the Queen Zora's waterfall was located in Hyrule. The Maiamai is found underwater so dive down to grab it."
+      },
+      {
+        "id": 81,
+        "image": "assets/hearts/albw-maiamai/maimai-081.png",
+        "imageWidth": 550,
+        "imageHeight": 240,
+        "location": "Dark Palace",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
+        "conditions": [
+          "Zora's Flippers"
+        ],
+        "conditionText": "Zora's Flippers",
+        "world": "lorule",
+        "category": null,
+        "description": "Found just northeast of where the Witch's Hut is in Hyrule, jump into the water and dive down to get the Maiamai."
+      },
+      {
+        "id": 82,
+        "image": "assets/hearts/albw-maiamai/maimai-082.png",
+        "imageWidth": 605,
+        "imageHeight": 240,
+        "location": "Skull Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Skull_Woods",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "The Maiamai is located outside of the Skull Woods area, located at the southeast corner of this region. There is a lower area that is accessible by ladder and the Maiamai is against the eastern wall."
+      },
+      {
+        "id": 83,
+        "image": "assets/hearts/albw-maiamai/maimai-083.png",
+        "imageWidth": 605,
+        "imageHeight": 240,
+        "location": "Skull Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Skull_Woods",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "Located just south of the woods, corresponding to the location of the Fortune Teller in Hyrule. The Maiamai is located on the wall near the three skulls."
+      },
+      {
+        "id": 84,
+        "image": "assets/hearts/albw-maiamai/maimai-084.png",
+        "imageWidth": 605,
+        "imageHeight": 240,
+        "location": "Skull Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Skull_Woods",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "Located at what would be the north end of Kakariko Village in Hyrule, corresponding to Sahasrahla's Cottage in Hyrule. It is along the western wall of the lone building."
+      },
+      {
+        "id": 85,
+        "image": "assets/hearts/albw-maiamai/maimai-085.png",
+        "imageWidth": 605,
+        "imageHeight": 240,
+        "location": "Skull Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Skull_Woods",
+        "conditions": [],
+        "conditionText": "",
+        "world": "lorule",
+        "category": null,
+        "description": "Enter the Skull Woods from the westernmost entrance. Follow the pathway until you see two squares of tall grass. Slash at the grass to find the Maiamai."
+      },
+      {
+        "id": 86,
+        "image": "assets/hearts/albw-maiamai/maimai-086.png",
+        "imageWidth": 605,
+        "imageHeight": 240,
+        "location": "Skull Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Skull_Woods",
+        "conditions": [],
+        "conditionText": "",
+        "world": "lorule",
+        "category": null,
+        "description": "Enter the Skull Woods from the northeast entrance and walk directly westward. At the northwest corner of the woods there is a circle of grass with a skull that contains the Maiamai."
+      },
+      {
+        "id": 87,
+        "image": "assets/hearts/albw-maiamai/maimai-087.png",
+        "imageWidth": 605,
+        "imageHeight": 240,
+        "location": "Skull Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Skull_Woods",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": "lorule",
+        "category": null,
+        "description": "At the northeast corner of the region, there is a bush just south of where Rosso's House is in Hyrule. Use the Pegasus Boots to dash into the tree and get the Maiamai."
+      },
+      {
+        "id": 88,
+        "image": "assets/hearts/albw-maiamai/maimai-088.png",
+        "imageWidth": 605,
+        "imageHeight": 240,
+        "location": "Skull Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Skull_Woods",
+        "conditions": [],
+        "conditionText": "",
+        "world": "lorule",
+        "category": null,
+        "description": "The Maiamai is located one screen south of where Rosso's House is in Hyrule. There is a group of six trees with a bunch of bushes right in the middle. Slash at the bushes to get the heart piece."
+      },
+      {
+        "id": 89,
+        "image": "assets/hearts/albw-maiamai/maimai-089.png",
+        "imageWidth": 605,
+        "imageHeight": 240,
+        "location": "Skull Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Skull_Woods",
+        "conditions": [
+          "Titan's Mitt"
+        ],
+        "conditionText": "Titan's Mitt",
+        "world": "lorule",
+        "category": null,
+        "description": "There are two entrances into the Skull Woods from what would be Kakariko Village. The entrance on the right has a large boulder that can be lifted up with the Titan's Mitt to get the Maiamai."
+      },
+      {
+        "id": 90,
+        "image": "assets/hearts/albw-maiamai/maimai-090.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Turtle Rock",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Turtle_Rock",
+        "conditions": [
+          "Zora's Flippers"
+        ],
+        "conditionText": "Zora's Flippers",
+        "world": "lorule",
+        "category": null,
+        "description": "Found under the water just east of Turtle Rock."
+      },
+      {
+        "id": 91,
+        "image": "assets/hearts/albw-maiamai/maimai-091.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Turtle Rock",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Turtle_Rock",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "Found on the large land area to the west of Turtle Rock. Walk south from the shop and the Maiamai can be seen on the wall."
+      },
+      {
+        "id": 92,
+        "image": "assets/hearts/albw-maiamai/maimai-092.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Turtle Rock",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Turtle_Rock",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "Found along the wall at the southeast corner of the region."
+      },
+      {
+        "id": 93,
+        "image": "assets/hearts/albw-maiamai/maimai-093.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Turtle Rock",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Turtle_Rock",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "At the northeast corner of the region, climb the ladder that leads to some Rupees. Merge along the wall and walk to the west until you reach a higher platform. The Maiamai is underneath the skull here."
+      },
+      {
+        "id": 94,
+        "image": "assets/hearts/albw-maiamai/maimai-094.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Turtle Rock",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Turtle_Rock",
+        "conditions": [
+          "Titan's Mitt"
+        ],
+        "conditionText": "Titan's Mitt",
+        "world": "lorule",
+        "category": null,
+        "description": "Found underneath a large boulder at the southwest corner of this region."
+      },
+      {
+        "id": 95,
+        "image": "assets/hearts/albw-maiamai/maimai-095.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Death Mountain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain_2",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "The Maiamai is located in the same area when you first enter Death Mountain in Lorule. Near where Rosso's Ore Mine is located in Hyrule, the Maiamai is at the southeastern corner of the region. Merge along the wall on the higher ledge to reach the Maiamai."
+      },
+      {
+        "id": 96,
+        "image": "assets/hearts/albw-maiamai/maimai-096.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Death Mountain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain_2",
+        "conditions": [],
+        "conditionText": "",
+        "world": "lorule",
+        "category": null,
+        "description": "When you are scaling the inner-mountain on your way to the Ice Ruins, you'll come across a large platform with a giant Ice Gargoyle. Take the path that heads south and exit the cave. The Maiamai can be found underneath the skull."
+      },
+      {
+        "id": 97,
+        "image": "assets/hearts/albw-maiamai/maimai-097.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Death Mountain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain_2",
+        "conditions": [
+          "Merge"
+        ],
+        "conditionText": "Merge",
+        "world": "lorule",
+        "category": null,
+        "description": "Just outside of the Ice Ruins, the Maiamai can be found on the wall to the north."
+      },
+      {
+        "id": 98,
+        "image": "assets/hearts/albw-maiamai/maimai-098.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Death Mountain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain_2",
+        "conditions": [],
+        "conditionText": "",
+        "world": "lorule",
+        "category": null,
+        "description": "Southwest of the Treacherous Tower, there is a small ledge with a skull on it next to the very large ladder. Link can leap off the higher ledge to reach this smaller ledge, or he can reach this area from the Fissure. The Maiamai can be found underneath the skull."
+      },
+      {
+        "id": 99,
+        "image": "assets/hearts/albw-maiamai/maimai-099.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Death Mountain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain_2",
+        "conditions": [
+          "Hookshot",
+          "Titan's Mitt"
+        ],
+        "conditionText": "Hookshot, Titan's Mitt",
+        "world": "lorule",
+        "category": null,
+        "description": "In Hyrule, use the Fissure near Rosso's Ore Mine to enter Lorule. There is a broken bridge just to the west. Hookshot across the bridge and lift the large boulder to get the Maiamai."
+      },
+      {
+        "id": 100,
+        "image": "assets/hearts/albw-maiamai/maimai-100.png",
+        "imageWidth": 708,
+        "imageHeight": 240,
+        "location": "Death Mountain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain_2",
+        "conditions": [
+          "Hammer",
+          "Titan's Mitt"
+        ],
+        "conditionText": "Hammer, Titan's Mitt",
+        "world": "lorule",
+        "category": null,
+        "description": "Directly west of the Treacherous Tower there are a few stakes that can be pounded with the hammer. Further west, there is a large boulder hiding the Maiamai underneath."
+      }
+    ],
+    "worlds": {
+      "hyrule": "Hyrule",
+      "lorule": "Lorule"
+    }
+  },
+  {
+    "id": "albw-upgrades",
+    "title": "A Link Between Worlds — Upgrades",
+    "titleLogo": "assets/titles/albw.webp",
+    "navIcon": "assets/icons/albw.png",
+    "collectionIcon": "assets/icons/upgrades.png",
+    "piecesPerContainer": null,
+    "heartRow": false,
+    "gameId": "albw",
+    "gameTitle": "A Link Between Worlds",
+    "labels": {
+      "item": "upgrade",
+      "itemPlural": "upgrades",
+      "collection": "Upgrades"
+    },
+    "heartPieces": [
+      {
+        "id": 1,
+        "image": "assets/hearts/albw-upgrades/master-sword-lvl-1.jpg",
+        "imageWidth": 900,
+        "imageHeight": 900,
+        "location": "Master Sword Lvl 1",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Master_Sword",
+        "conditions": [
+          "Have all 3 Pendants"
+        ],
+        "conditionText": "Have all 3 Pendants",
+        "world": null,
+        "category": null,
+        "description": "Get all three pendants, go into the Lost Woods, and follow the correct Poes. Greater Damage",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 2,
+        "image": "assets/hearts/albw-upgrades/master-sword-lvl-2-red.png",
+        "imageWidth": 900,
+        "imageHeight": 900,
+        "location": "Master Sword Lvl 2 (Red)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Master_Sword",
+        "conditions": [
+          "2 Master Ore"
+        ],
+        "conditionText": "2 Master Ore",
+        "world": null,
+        "category": null,
+        "description": "Bring two chunks of Master Ore to the Blacksmith in Hyrule. Double Damage",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 3,
+        "image": "assets/hearts/albw-upgrades/master-sword-lvl-3-gold.png",
+        "imageWidth": 900,
+        "imageHeight": 900,
+        "location": "Master Sword Lvl 3 (Gold)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Master_Sword",
+        "conditions": [
+          "2 Master Ore"
+        ],
+        "conditionText": "2 Master Ore",
+        "world": null,
+        "category": null,
+        "description": "Bring two chunks of Master Ore to the Blacksmith in Lorule. Doubles Damage further",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 4,
+        "image": "assets/hearts/albw-upgrades/hylian-shield.png",
+        "imageWidth": 100,
+        "imageHeight": 100,
+        "location": "Hylian Shield",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Hylian_Shield",
+        "conditions": [
+          "Ice Rod"
+        ],
+        "conditionText": "Ice Rod",
+        "world": null,
+        "category": null,
+        "description": "Open a chest in Turtle Rock. Shield protects against magic attacks",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 5,
+        "image": "assets/hearts/albw-upgrades/blue-mail.png",
+        "imageWidth": 100,
+        "imageHeight": 100,
+        "location": "Blue Mail",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Blue_Mail",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "Open a chest in the Swamp Palace. All damage taken is halved",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 6,
+        "image": "assets/hearts/albw-upgrades/red-mail.png",
+        "imageWidth": 100,
+        "imageHeight": 100,
+        "location": "Red Mail",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Red_Mail",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "Open a chest in Lorule Castle. All damage taken gets halved again, decreasing the damage to 1/4 of original",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 7,
+        "image": "assets/hearts/albw-upgrades/titan-s-mitt.png",
+        "imageWidth": 100,
+        "imageHeight": 100,
+        "location": "Titan's Mitt",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Titan%27s_Mitt",
+        "conditions": [
+          "Sand Rod"
+        ],
+        "conditionText": "Sand Rod",
+        "world": null,
+        "category": null,
+        "description": "Open a chest in the Desert Palace. Pick up bigger rocks",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 8,
+        "image": "assets/hearts/albw-upgrades/nice-fire-rod.jpg",
+        "imageWidth": 60,
+        "imageHeight": 59,
+        "location": "Nice Fire Rod",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Nice_Fire_Rod",
+        "conditions": [
+          "10 Maiamais"
+        ],
+        "conditionText": "10 Maiamais",
+        "world": null,
+        "category": null,
+        "description": "Bring 10 Maiamais to Mother Maiamai and choose to upgrade the Fire Rod. Bigger, longer lasting, and more powerful fire",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 9,
+        "image": "assets/hearts/albw-upgrades/nice-ice-rod.png",
+        "imageWidth": 60,
+        "imageHeight": 54,
+        "location": "Nice Ice Rod",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Nice_Ice_Rod",
+        "conditions": [
+          "10 Maiamais"
+        ],
+        "conditionText": "10 Maiamais",
+        "world": null,
+        "category": null,
+        "description": "Bring 10 Maiamais to Mother Maiamai and choose to upgrade the Ice Rod. Throw 4 ice shards at once",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 10,
+        "image": "assets/hearts/albw-upgrades/nice-sand-rod.png",
+        "imageWidth": 60,
+        "imageHeight": 53,
+        "location": "Nice Sand Rod",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Nice_Sand_Rod",
+        "conditions": [
+          "10 Maiamais"
+        ],
+        "conditionText": "10 Maiamais",
+        "world": null,
+        "category": null,
+        "description": "Bring 10 Maiamais to Mother Maiamai and choose to upgrade the Sand Rod. Sand pillars last longer, range higher",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 11,
+        "image": "assets/hearts/albw-upgrades/nice-boomerang.jpg",
+        "imageWidth": 60,
+        "imageHeight": 60,
+        "location": "Nice Boomerang",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Nice_Boomerang",
+        "conditions": [
+          "10 Maiamais"
+        ],
+        "conditionText": "10 Maiamais",
+        "world": null,
+        "category": null,
+        "description": "Bring 10 Maiamais to Mother Maiamai and choose to upgrade the Boomerang. Throw up to three boomerangs at once and improved speed and range",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 12,
+        "image": "assets/hearts/albw-upgrades/nice-tornado-rod.png",
+        "imageWidth": 60,
+        "imageHeight": 52,
+        "location": "Nice Tornado Rod",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Nice_Tornado_Rod",
+        "conditions": [
+          "10 Maiamais"
+        ],
+        "conditionText": "10 Maiamais",
+        "world": null,
+        "category": null,
+        "description": "Bring 10 Maiamais to Mother Maiamai and choose to upgrade the Tornado Rod. Larger affected area",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 13,
+        "image": "assets/hearts/albw-upgrades/nice-hammer.png",
+        "imageWidth": 48,
+        "imageHeight": 60,
+        "location": "Nice Hammer",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Nice_Hammer",
+        "conditions": [
+          "10 Maiamais"
+        ],
+        "conditionText": "10 Maiamais",
+        "world": null,
+        "category": null,
+        "description": "Bring 10 Maiamais to Mother Maiamai and choose to upgrade the Hammer. Doubled Damage and Range",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 14,
+        "image": "assets/hearts/albw-upgrades/nice-bow.jpg",
+        "imageWidth": 59,
+        "imageHeight": 60,
+        "location": "Nice Bow",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Nice_Bow",
+        "conditions": [
+          "10 Maiamais"
+        ],
+        "conditionText": "10 Maiamais",
+        "world": null,
+        "category": null,
+        "description": "Bring 10 Maiamais to Mother Maiamai and choose to upgrade the Bow. 3 arrows at once",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 15,
+        "image": "assets/hearts/albw-upgrades/nice-bombs.png",
+        "imageWidth": 49,
+        "imageHeight": 60,
+        "location": "Nice Bombs",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Nice_Bombs",
+        "conditions": [
+          "10 Maiamais"
+        ],
+        "conditionText": "10 Maiamais",
+        "world": null,
+        "category": null,
+        "description": "Bring 10 Maiamais to Mother Maiamai and choose to upgrade the bombs. Wider Range, more damage, and bigger bomb",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 16,
+        "image": "assets/hearts/albw-upgrades/nice-hookshot.jpg",
+        "imageWidth": 60,
+        "imageHeight": 55,
+        "location": "Nice Hookshot",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Nice_Hookshot",
+        "conditions": [
+          "10 Maiamais"
+        ],
+        "conditionText": "10 Maiamais",
+        "world": null,
+        "category": null,
+        "description": "Bring 10 Maiamais to Mother Maiamai and choose to upgrade the Hookshot. Faster shot that deals damage",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 17,
+        "image": "assets/icons/upgrades.png",
+        "imageWidth": 341,
+        "imageHeight": 341,
+        "location": "Great Spin Attack",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Great_Spin_Attack",
+        "conditions": [
+          "All 100 Maiamais"
+        ],
+        "conditionText": "All 100 Maiamais",
+        "world": null,
+        "category": null,
+        "description": "Bring all 100 Maiamais to Mother Maiamai and she will upgrade Link. Wider range spin",
+        "sprite": true,
+        "pixelated": false,
+        "countSync": {
+          "collection": "albw-maiamai",
+          "count": 100
+        }
+      },
+      {
+        "id": 18,
+        "image": "assets/hearts/albw-upgrades/stamina-scroll.png",
+        "imageWidth": 40,
+        "imageHeight": 40,
+        "location": "Stamina Scroll",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Stamina_Scroll",
+        "conditions": [
+          "Ravio's Bracelet"
+        ],
+        "conditionText": "Ravio's Bracelet",
+        "world": null,
+        "category": null,
+        "description": "It is found in the Ice Ruins on floor 3B after going through the dungeon and pulling a lever revealing the Treasure Chest. Bigger Stamina Gauge meaning Link can use Wall Merger for longer and use more of Ravio's items at a time",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 19,
+        "image": "assets/hearts/albw-upgrades/super-lamp.png",
+        "imageWidth": 38,
+        "imageHeight": 59,
+        "location": "Super Lamp",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Super_Lamp",
+        "conditions": [
+          "Ravio's Bracelet"
+        ],
+        "conditionText": "Ravio's Bracelet",
+        "world": null,
+        "category": null,
+        "description": "Complete Treacherous Tower on Advanced Mode once. Damage multiplied 8 times",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 20,
+        "image": "assets/hearts/albw-upgrades/super-net.png",
+        "imageWidth": 55,
+        "imageHeight": 60,
+        "location": "Super Net",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Super_Net",
+        "conditions": [
+          "Ravio's Bracelet"
+        ],
+        "conditionText": "Ravio's Bracelet",
+        "world": null,
+        "category": null,
+        "description": "Complete Treacherous Tower on Advanced Mode twice. Damage multiplied 8 times",
+        "sprite": true,
+        "pixelated": false
+      }
+    ]
+  },
+  {
+    "id": "albw-items",
+    "title": "A Link Between Worlds — Items",
+    "titleLogo": "assets/titles/albw.webp",
+    "navIcon": "assets/icons/albw.png",
+    "collectionIcon": "assets/icons/items.png",
+    "piecesPerContainer": null,
+    "heartRow": false,
+    "gameId": "albw",
+    "gameTitle": "A Link Between Worlds",
+    "labels": {
+      "item": "item",
+      "itemPlural": "items",
+      "collection": "Items"
+    },
+    "heartPieces": [
+      {
+        "id": 1,
+        "image": "assets/hearts/albw-items/boomerang.png",
+        "imageWidth": 763,
+        "imageHeight": 741,
+        "location": "Boomerang",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Boomerang",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 2,
+        "image": "assets/hearts/albw-items/bottles-5.png",
+        "imageWidth": 56,
+        "imageHeight": 62,
+        "location": "Bottles (5)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Bottles_%285%29",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "\"A container that can hold many things. You'll need one to buy potions.\"",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 3,
+        "image": "assets/hearts/albw-items/bow.png",
+        "imageWidth": 820,
+        "imageHeight": 822,
+        "location": "Bow",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Bow",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 4,
+        "image": "assets/hearts/albw-items/bow-of-light.png",
+        "imageWidth": 32,
+        "imageHeight": 32,
+        "location": "Bow of Light",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Bow_of_Light",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "\"A bow imbued with the light of the Triforce.\"",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 5,
+        "image": "assets/hearts/albw-items/bug-net.png",
+        "imageWidth": 100,
+        "imageHeight": 100,
+        "location": "Bug Net",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Bug_Net",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 6,
+        "image": "assets/hearts/albw-items/fire-rod.png",
+        "imageWidth": 799,
+        "imageHeight": 800,
+        "location": "Fire Rod",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Fire_Rod",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 7,
+        "image": "assets/hearts/albw-items/hammer.png",
+        "imageWidth": 879,
+        "imageHeight": 849,
+        "location": "Hammer",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Hammer",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 8,
+        "image": "assets/hearts/albw-items/hookshot.png",
+        "imageWidth": 776,
+        "imageHeight": 777,
+        "location": "Hookshot",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Hookshot",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 9,
+        "image": "assets/hearts/albw-items/ice-rod.png",
+        "imageWidth": 812,
+        "imageHeight": 813,
+        "location": "Ice Rod",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Ice_Rod",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 10,
+        "image": "assets/hearts/albw-items/lamp.png",
+        "imageWidth": 848,
+        "imageHeight": 848,
+        "location": "Lamp",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Lamp",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "\"A little light makes it a little safer...right? You can also use it to scorch enemies!\"",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 11,
+        "image": "assets/hearts/albw-items/sand-rod.png",
+        "imageWidth": 838,
+        "imageHeight": 839,
+        "location": "Sand Rod",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Sand_Rod",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 12,
+        "image": "assets/hearts/albw-items/tornado-rod.png",
+        "imageWidth": 848,
+        "imageHeight": 886,
+        "location": "Tornado Rod",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Tornado_Rod",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "",
+        "sprite": true,
+        "pixelated": false
       }
     ]
   }

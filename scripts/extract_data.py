@@ -4,7 +4,7 @@ Extract collectibles from the saved Zelda Dungeon wiki pages in source/
 into frontend/assets/js/data.js (as window.ZELDA_GAMES), and copy the
 images into frontend/assets/hearts/<game-id>/.
 
-Six page layouts are supported (per-game "parser" setting):
+Nine page layouts are supported (per-game "parser" setting):
   - "gallery"      — heart-piece pages: one <li class="gallerybox"> per piece
                      with "Location: ... Conditions: ... Heart Piece #N: ..." text.
                      Only boxes inside the page's "Locations" section count, so
@@ -42,6 +42,18 @@ Six page layouts are supported (per-game "parser" setting):
                      Location lines, a banner screenshot and a one-paragraph
                      explanation. Cards carry committed custom per-scroll
                      icons; the banners move to the lightbox as locationImage.
+  - "albw-hp-table" — the A Link Between Worlds heart-piece table: one
+                     wikitable row per piece (Number / Location / Requirements
+                     / Details / Screenshots); the row's first screenshot is
+                     the card image.
+  - "albw-maiamai-gallery" — the Maiamai Locations page: per-area galleries
+                     under the Hyrule and Lorule sections, each box captioned
+                     "Requirements: ..."; the area map and shot are composited
+                     side by side, the way the Skulltulas are.
+  - "albw-upgrades-table" — the A Link Between Worlds Upgrades table: one
+                     wikitable row per upgrade; the "Upgraded" artwork cell is
+                     the card image, with a configured fallback for the rows
+                     the wiki leaves as No_Image.
 
 Run from the repo root:
     python3 scripts/extract_data.py
@@ -115,10 +127,22 @@ ALttP_PIXEL_ICON_SWAPS = {
     "bombos-medallion.png": "Bombos-Medallion.png",
 }
 
-# Per-game configuration. `world` maps piece number -> light/dark pickup side
-# for games that have that dimension (A Link to the Past); games set to None
-# simply have no world tags or world filter. `labels` supplies the nouns the
-# UI uses for the collectibles ("heart pieces" vs "upgrades").
+# World-tag labels keyed by the world value a game's pieces carry. The app
+# looks them up through each game's emitted "worlds" map, so a game can
+# introduce its own worlds (A Link Between Worlds splits its pieces across
+# Hyrule and Lorule instead of light and dark) without UI code changes.
+WORLD_LABELS = {
+    "light": "Light World",
+    "dark": "Dark World",
+    "hyrule": "Hyrule",
+    "lorule": "Lorule",
+}
+
+# Per-game configuration. `world` maps piece number -> the world side a piece
+# is picked up on for games that have that dimension (A Link to the Past:
+# light/dark; A Link Between Worlds: hyrule/lorule); games set to None simply
+# have no world tags or world filter. `labels` supplies the nouns the UI uses
+# for the collectibles ("heart pieces" vs "upgrades").
 #
 # List order drives the switcher: game tabs appear in first-appearance order,
 # so keep the games in release order (ALttP 1991, Ocarina of Time 1998,
@@ -714,6 +738,151 @@ GAMES = [
         # never collide with piece ids.
         "world": None,
     },
+    {
+        "id": "albw-heartpieces",
+        "game_id": "albw",
+        "game_title": "A Link Between Worlds",
+        "html_glob": "A Link Between Worlds Heart Pieces*.html",
+        "parser": "albw-hp-table",
+        "title": "A Link Between Worlds",
+        # Title artwork shown in the header while this game is selected.
+        "title_logo": "assets/titles/albw.webp",
+        # Emblem shown beside the game tab in the switcher.
+        "nav_icon": "assets/icons/albw.png",
+        # Heart-container emblem beside the Heart Pieces collection tab.
+        "collection_icon": "assets/icons/heartpiece.png",
+        "source": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Heart_Pieces",
+        # Four pieces form a heart container, like most of the series.
+        "pieces_per_container": 4,
+        "heart_row": True,
+        "labels": {
+            "item": "heart piece",
+            "itemPlural": "heart pieces",
+            "collection": "Heart Pieces",
+        },
+        # The wiki splits the 28 pieces by world: "The first 14 can be
+        # acquired while in Hyrule, while the next 14 will have to wait until
+        # Link first enters Lorule."
+        "world": {**{n: "hyrule" for n in range(1, 15)},
+                  **{n: "lorule" for n in range(15, 29)}},
+    },
+    {
+        "id": "albw-maiamai",
+        "game_id": "albw",
+        "game_title": "A Link Between Worlds",
+        "html_glob": "A Link Between Worlds Maiamai Locations*.html",
+        "parser": "albw-maiamai-gallery",
+        "title": "A Link Between Worlds — Maiamai",
+        # Same game as the other three ALBW collections, so the header keeps
+        # the same title artwork and switcher emblem.
+        "title_logo": "assets/titles/albw.webp",
+        "nav_icon": "assets/icons/albw.png",
+        # Maiamai emblem beside the Maiamai collection tab.
+        "collection_icon": "assets/icons/maiamai.png",
+        "source": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations",
+        # Maiamai are not grouped into heart containers.
+        "pieces_per_container": None,
+        "heart_row": False,
+        "labels": {
+            # "Maiamai are pink creatures" — the wiki uses the same word for
+            # one and many.
+            "item": "Maiamai",
+            "itemPlural": "Maiamai",
+            "collection": "Maiamai",
+        },
+        # The parser derives each piece's world structurally from the page's
+        # h2 sections (Hyrule Maiamai / Lorule Maiamai) and cross-checks it
+        # against this map: the first 50 Maiamai sit in Hyrule, the last 50
+        # in Lorule.
+        "world": {**{n: "hyrule" for n in range(1, 51)},
+                  **{n: "lorule" for n in range(51, 101)}},
+    },
+    {
+        "id": "albw-upgrades",
+        "game_id": "albw",
+        "game_title": "A Link Between Worlds",
+        "html_glob": "A Link Between Worlds Item Upgrades*.html",
+        "parser": "albw-upgrades-table",
+        "title": "A Link Between Worlds — Upgrades",
+        "title_logo": "assets/titles/albw.webp",
+        "nav_icon": "assets/icons/albw.png",
+        # Pouch emblem beside the Upgrades collection tab.
+        "collection_icon": "assets/icons/upgrades.png",
+        "source": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Item_Upgrades",
+        # Upgrades are not grouped into heart containers.
+        "pieces_per_container": None,
+        "heart_row": False,
+        "labels": {
+            "item": "upgrade",
+            "itemPlural": "upgrades",
+            "collection": "Upgrades",
+        },
+        # Upgrades exist on both world sides; no world dimension.
+        "world": None,
+        # The Great Spin Attack cannot be toggled by hand: collecting all 100
+        # Maiamai grants it automatically, so the app derives its state from
+        # the Maiamai collection instead.
+        "count_sync": {
+            "piece": "Great Spin Attack",
+            "collection": "albw-maiamai",
+            "count": 100,
+        },
+        # The wiki has no artwork for the Great Spin Attack (its table cells
+        # carry the No_Image placeholder); the Upgrades emblem stands in.
+        "image_fallback": "assets/icons/upgrades.png",
+    },
+    {
+        "id": "albw-items",
+        "game_id": "albw",
+        "game_title": "A Link Between Worlds",
+        "html_glob": "A Link Between Worlds Items*.html",
+        "parser": "items",
+        "title": "A Link Between Worlds — Items",
+        "title_logo": "assets/titles/albw.webp",
+        "nav_icon": "assets/icons/albw.png",
+        # Slingshot emblem beside the Items collection tab.
+        "collection_icon": "assets/icons/items.png",
+        "source": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items",
+        # Items are not grouped into heart containers.
+        "pieces_per_container": None,
+        "heart_row": False,
+        "labels": {
+            "item": "item",
+            "itemPlural": "items",
+            "collection": "Items",
+        },
+        # Items exist on both world sides; no world dimension.
+        "world": None,
+        # Only these twelve of the base "Items" section's sixteen headings
+        # are tracked (Bombs, Foul Fruit, Hint Glasses and Scoot Fruit stay
+        # out); the page also lists Upgraded Items and Bottled Items sections,
+        # which stay out entirely.
+        "tracked_sections": {
+            "Items": [
+                "Boomerang",
+                "Bottles (5)",
+                "Bow",
+                "Bow of Light",
+                "Bug Net",
+                "Fire Rod",
+                "Hammer",
+                "Hookshot",
+                "Ice Rod",
+                "Lamp",
+                "Sand Rod",
+                "Tornado Rod",
+            ],
+        },
+        # The whole collection shares one section heading, so an "Items"
+        # category tag would repeat the collection name on every card.
+        "category_overrides": {"Items": None},
+        # Only three of the twelve tracked items carry prose on the page
+        # (Bottles, Bow of Light, Lamp); the rest are image-only, so a
+        # missing description is expected rather than an extraction error.
+        "optional_descriptions": True,
+        # No sync with the Upgrades collection: none of the twelve base items
+        # also appears on the Upgrades page under the same name.
+    },
 ]
 
 
@@ -731,6 +900,17 @@ def clean_url(href: str | None) -> str | None:
     href = html.unescape(href)
     if "action=edit" in href or "redlink" in href:
         return None
+    return href
+
+
+def absolute_wiki_url(href: str | None) -> str | None:
+    """clean_url plus absolutization. Older saved pages store absolute
+    hrefs, but the A Link Between Worlds pages carry relative ones
+    (/wiki/...), which would resolve against wherever the tracker is
+    served from instead of the wiki — prefix the site root for those."""
+    href = clean_url(href)
+    if href and not href.startswith("http"):
+        href = "https://www.zeldadungeon.net" + href
     return href
 
 
@@ -1115,8 +1295,11 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
     each tracked h2 section to the exact h3 headings to keep within it (a
     plain cfg["sections"] list instead keeps every h3 under the named
     sections). Every tracked heading must produce a piece — a tracked item
-    whose image or description is missing fails extraction loudly rather than
-    silently shrinking the collection.
+    whose image is missing fails extraction loudly rather than silently
+    shrinking the collection. A missing description only fails the same way
+    unless cfg["optional_descriptions"] is set (the A Link Between Worlds
+    Items page documents just three of its twelve tracked items); those
+    items still count, they simply carry no description prose.
 
     Items that also exist on the paired collection's page are matched by name
     (exact, or through cfg["sync_aliases"] for singular/plural variants). A
@@ -1212,7 +1395,7 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
 
         paras = re.findall(r"<p>([\s\S]*?)</p>", chunk)
         description = " ".join(strip_tags(p) for p in paras)
-        if not description:
+        if not description and not cfg.get("optional_descriptions"):
             print(f"WARN: {cfg['id']}: no description for {it['name']!r}",
                   file=sys.stderr)
             continue
@@ -1283,6 +1466,303 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
     for n, piece in enumerate(found, start=1):
         piece["id"] = n
     return found
+
+
+def parse_albw_hp_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path) -> list[dict]:
+    """A Link Between Worlds heart-piece table: one wikitable row per piece —
+    Number, Location (with its wiki link), Requirements (possibly several,
+    <br />-separated), Details prose, and a Screenshots cell whose first shot
+    stands in for the piece; later rows carry extra angles of the same spot
+    that the card does not need."""
+    start = raw.find('<div class="mw-content-ltr mw-parser-output"')
+    if start == -1:
+        sys.exit(f"{cfg['id']}: no parser-output div found — is this the right saved page?")
+    catlinks = raw.find('<div id="catlinks"', start)
+    body = raw[start:catlinks] if catlinks != -1 else raw[start:]
+
+    table = re.search(r'<table class="wikitable"[\s\S]*?</table>', body)
+    if table is None:
+        sys.exit(f"{cfg['id']}: no wikitable found — is this the right saved page?")
+    rows = re.findall(r'<tr[^>]*>[\s\S]*?</tr>', table.group(0))
+
+    pieces = []
+    for row in rows:
+        cells = re.findall(r'<td[^>]*>([\s\S]*?)</td>', row)
+        if len(cells) < 5:
+            continue  # the header row carries <th> cells, not <td>
+        num = int(strip_tags(cells[0]))
+        location = strip_tags(cells[1])
+
+        # Location link: the anchor in the Location cell. Redlinked places
+        # (Fortune's Choice, Lorule Field) carry edit hrefs that clean_url
+        # drops, so those pieces simply have no link.
+        location_url = None
+        a = re.search(r'<a[^>]+href="([^"]+)"', cells[1])
+        if a:
+            location_url = absolute_wiki_url(a.group(1))
+
+        # Requirements: one or more <br />-separated items; the wiki writes
+        # "None" for pieces with no requirement.
+        conditions: list[str] = []
+        for part in re.split(r"<br\s*/?>", cells[2]):
+            conditions.extend(parse_conditions(strip_tags(part)))
+
+        description = strip_tags(cells[3])
+
+        # The card carries the row's first screenshot.
+        img_m = re.search(r'<img[^>]+src="[^"]*?/([^"/]+\.(?:png|jpe?g))"', cells[4], re.I)
+        if img_m is None:
+            sys.exit(f"{cfg['id']}: heart piece #{num} has no screenshot in its row")
+        src_img = files_dir / img_m.group(1)
+        if not src_img.exists():
+            sys.exit(f"{cfg['id']}: heart piece #{num} screenshot not saved locally: "
+                     f"{img_m.group(1)}")
+
+        world_map = cfg["world"]
+        if num not in world_map:
+            sys.exit(f"{cfg['id']}: piece #{num} has no world classification — "
+                     f"update the 'world' map for this game")
+
+        ext = src_img.suffix.lower()
+        dest_img = hearts_dir / f"heart-{num:02d}{ext}"
+        shutil.copyfile(src_img, dest_img)
+        size = image_size(dest_img)
+
+        pieces.append({
+            "id": num,
+            "image": f"assets/hearts/{cfg['id']}/heart-{num:02d}{ext}",
+            "imageWidth": size[0] if size else None,
+            "imageHeight": size[1] if size else None,
+            "location": location,
+            "locationUrl": location_url,
+            "conditions": conditions,
+            # The UI reads an empty conditionText as "no conditions".
+            "conditionText": ", ".join(conditions),
+            "world": world_map[num],
+            "category": None,
+            "description": description,
+        })
+
+    pieces.sort(key=lambda p: p["id"])
+    nums = [p["id"] for p in pieces]
+    if nums != list(range(1, len(nums) + 1)):
+        sys.exit(f"{cfg['id']}: heart-piece rows are not numbered 1..{len(nums)} "
+                 f"continuously — check the saved page")
+    return pieces
+
+
+def parse_albw_maiamai_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path) -> list[dict]:
+    """A Link Between Worlds Maiamai page: the 100 Maiamai sit in per-area
+    galleries under two h2 sections — "Hyrule Maiamai" and "Lorule Maiamai" —
+    each area introduced by an h3 with one map image before its gallery, and
+    every gallery box captioned "Requirements: <item>. <prose>". The area map
+    and the shot are composited into a single side-by-side image, the same
+    rule the Gold Skulltulas follow."""
+    start = raw.find('<div class="mw-content-ltr mw-parser-output"')
+    if start == -1:
+        sys.exit(f"{cfg['id']}: no parser-output div found — is this the right saved page?")
+    catlinks = raw.find('<div id="catlinks"', start)
+    body = raw[start:catlinks] if catlinks != -1 else raw[start:]
+
+    # The two world sections and their h2 anchors. Every Maiamai gallery must
+    # sit under one of them; the Mother Maiamai intro section carries none.
+    world_anchors = {"Hyrule_Maiamai": "hyrule", "Lorule_Maiamai": "lorule"}
+
+    heads = []
+    for m in re.finditer(
+            r'<h([23])[^>]*>(?:(?!</h)[\s\S])*?<span class="mw-headline" id="([^"]+)">([\s\S]*?)</span>',
+            body):
+        heads.append({"level": int(m.group(1)), "anchor": m.group(2),
+                      "title": strip_tags(m.group(3)), "pos": m.start(), "end": m.end()})
+    if not heads:
+        sys.exit(f"{cfg['id']}: no section headings found — parser needs updating?")
+
+    pieces = []
+    n = 0
+    for gal in re.finditer(r'<ul class="gallery[^"]*"[\s\S]*?</ul>', body):
+        # The h3 area this gallery belongs to, and the world h2 above it.
+        area = None
+        world = None
+        for h in heads:
+            if h["pos"] >= gal.start():
+                break
+            if h["level"] == 2:
+                world = world_anchors.get(h["anchor"])
+            elif h["level"] == 3:
+                area = h
+        if area is None or world is None:
+            continue  # a gallery outside the two Maiamai sections
+
+        # The area's map: the first image between the h3 and the gallery.
+        map_m = re.search(r'<img[^>]+src="[^"]*?/([^"/]+\.(?:png|jpe?g))"',
+                          body[area["end"]:gal.start()], re.I)
+        if map_m is None:
+            sys.exit(f"{cfg['id']}: Maiamai area {area['title']!r} has no map image")
+        map_img = files_dir / map_m.group(1)
+        if not map_img.exists():
+            sys.exit(f"{cfg['id']}: area map not saved locally: {map_m.group(1)}")
+
+        for box in re.findall(r'<li class="gallerybox"[\s\S]*?</li>', gal.group(0)):
+            img_m = re.search(r'<img[^>]+src="[^"]*?/([^"/]+\.(?:png|jpe?g))"', box, re.I)
+            gt_m = re.search(r'<div class="gallerytext">([\s\S]*?)</div>', box)
+            if img_m is None or gt_m is None:
+                sys.exit(f"{cfg['id']}: a Maiamai gallery box in {area['title']!r} "
+                         f"is missing its image or caption")
+            shot_img = files_dir / img_m.group(1)
+            if not shot_img.exists():
+                sys.exit(f"{cfg['id']}: Maiamai shot not saved locally: {img_m.group(1)}")
+
+            text = strip_tags(gt_m.group(1))
+            cap = re.match(r"^Requirements:\s*(.+?)\.\s", text)
+            if cap is None:
+                sys.exit(f"{cfg['id']}: Maiamai #{n + 1} caption does not start with "
+                         f"'Requirements: ...': {text[:80]!r}")
+            requirement = cap.group(1)
+            description = text[cap.end():]
+
+            n += 1
+            if n not in cfg["world"]:
+                sys.exit(f"{cfg['id']}: the 'world' map covers Maiamai 1.."
+                         f"{max(cfg['world'])}, but the page has at least {n}")
+            if cfg["world"][n] != world:
+                sys.exit(f"{cfg['id']}: Maiamai #{n} sits under the {world} section but "
+                         f"the 'world' map says {cfg['world'][n]!r} — fix the map")
+
+            dest_img = hearts_dir / f"maimai-{n:03d}.png"
+            compose_pair(map_img, shot_img, dest_img)
+            size = image_size(dest_img)
+
+            if requirement.strip().lower() == "none":
+                conditions: list[str] = []
+                condition_text = ""
+            else:
+                # Comma-joined requirements split into one condition each;
+                # "Hammer or Titan's Mitt" has no comma and stays whole.
+                conditions = [p for part in requirement.split(", ")
+                              for p in parse_conditions(part)]
+                condition_text = requirement
+
+            pieces.append({
+                "id": n,
+                "image": f"assets/hearts/{cfg['id']}/maimai-{n:03d}.png",
+                "imageWidth": size[0] if size else None,
+                "imageHeight": size[1] if size else None,
+                "location": area["title"],
+                "locationUrl": cfg["source"] + "#" + quote(area["anchor"]),
+                "conditions": conditions,
+                "conditionText": condition_text,
+                "world": world,
+                "category": None,
+                "description": description,
+            })
+
+    if len(pieces) != len(cfg["world"]):
+        sys.exit(f"{cfg['id']}: extracted {len(pieces)} Maiamai, expected "
+                 f"{len(cfg['world'])} — check the saved page")
+    return pieces
+
+
+def parse_albw_upgrade_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path) -> list[dict]:
+    """A Link Between Worlds Upgrades table: one wikitable row per upgrade —
+    Item, Location, Requirement* (footnoted), Procurement, Upgrade effect,
+    and the Original/Upgraded artwork pair. The Upgraded cell is the piece's
+    art; the Great Spin Attack row carries the wiki's No_Image placeholder in
+    both art cells and falls back to the configured emblem instead."""
+    start = raw.find('<div class="mw-content-ltr mw-parser-output"')
+    if start == -1:
+        sys.exit(f"{cfg['id']}: no parser-output div found — is this the right saved page?")
+    catlinks = raw.find('<div id="catlinks"', start)
+    body = raw[start:catlinks] if catlinks != -1 else raw[start:]
+
+    table = re.search(r'<table class="wikitable"[\s\S]*?</table>', body)
+    if table is None:
+        sys.exit(f"{cfg['id']}: no wikitable found — is this the right saved page?")
+    rows = re.findall(r'<tr[^>]*>[\s\S]*?</tr>', table.group(0))
+
+    fallback = cfg.get("image_fallback")
+    if fallback and not (WEB / fallback).exists():
+        sys.exit(f"{cfg['id']}: image fallback missing on disk: {fallback}")
+
+    pieces = []
+    seen_slugs: set[str] = set()
+    n = 0
+    for row in rows:
+        cells = re.findall(r'<td[^>]*>([\s\S]*?)</td>', row)
+        if len(cells) < 7:
+            continue  # the header row carries <th> cells, not <td>
+        name = strip_tags(cells[0])
+
+        # Requirement footnote: "10 Maiamais*" points at the page's note about
+        # returning Maiamai in batches of ten; the asterisk adds nothing on a
+        # card, so it is trimmed.
+        requirement = strip_tags(cells[2]).rstrip("*").strip()
+        conditions = parse_conditions(requirement)
+
+        # Procurement and the upgrade effect read as one description.
+        proc = strip_tags(cells[3])
+        effect = strip_tags(cells[4])
+        if proc and effect:
+            joiner = "" if proc.endswith((".", "!", "?")) else "."
+            description = f"{proc}{joiner} {effect}"
+        else:
+            description = proc or effect
+
+        # The Upgraded cell holds the piece's artwork; the wiki's No_Image
+        # placeholder (or a missing cell) falls back to the configured emblem.
+        art_m = re.search(r'<img[^>]+src="[^"]*?/([^"/]+\.(?:png|jpe?g))"', cells[6], re.I)
+        if art_m is None or art_m.group(1) == "No_Image.png":
+            if not fallback:
+                sys.exit(f"{cfg['id']}: upgrade {name!r} has no artwork and no "
+                         f"image_fallback is configured")
+            image = fallback
+            size = image_size(WEB / fallback)
+        else:
+            src_img = files_dir / art_m.group(1)
+            if not src_img.exists():
+                sys.exit(f"{cfg['id']}: upgrade {name!r} artwork not saved locally: "
+                         f"{art_m.group(1)}")
+            slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+            if not slug or slug in seen_slugs:
+                sys.exit(f"{cfg['id']}: cannot build a unique image slug for {name!r}")
+            seen_slugs.add(slug)
+            ext = src_img.suffix.lower()
+            dest_img = hearts_dir / f"{slug}{ext}"
+            shutil.copyfile(src_img, dest_img)
+            size = image_size(dest_img)
+            image = f"assets/hearts/{cfg['id']}/{slug}{ext}"
+
+        # Link to the upgrade's own wiki article; the table rows carry no
+        # anchors of their own.
+        item_url = None
+        a = re.search(r'<a[^>]+href="([^"]+)"', cells[0])
+        if a:
+            item_url = absolute_wiki_url(a.group(1))
+        if item_url is None:
+            item_url = cfg["source"]
+
+        n += 1
+        pieces.append({
+            "id": n,
+            "image": image,
+            "imageWidth": size[0] if size else None,
+            "imageHeight": size[1] if size else None,
+            "location": name,
+            "locationUrl": item_url,
+            "conditions": conditions,
+            "conditionText": "" if requirement.strip().lower() in ("none", "")
+                              else requirement,
+            "world": None,
+            "category": None,
+            "description": description,
+            # Upgrade artwork centres in the card and modal like the other
+            # upgrade lists'; the ALBW renders are smooth, not pixel art.
+            "sprite": True,
+            "pixelated": bool(cfg.get("pixel_art", False)),
+        })
+
+    if not pieces:
+        sys.exit(f"{cfg['id']}: extracted 0 upgrades — parser needs updating?")
+    return pieces
 
 
 def parse_bottles_pieces(cfg: dict, bottles_cfg: dict, files_dir: Path,
@@ -1809,6 +2289,12 @@ def extract_game(cfg: dict, registry: dict) -> dict:
         pieces = parse_oot_pieces(cfg, raw, files_dir, hearts_dir)
     elif parser == "skulltula-gallery":
         pieces = parse_skulltula_pieces(cfg, raw, files_dir, hearts_dir)
+    elif parser == "albw-hp-table":
+        pieces = parse_albw_hp_pieces(cfg, raw, files_dir, hearts_dir)
+    elif parser == "albw-maiamai-gallery":
+        pieces = parse_albw_maiamai_pieces(cfg, raw, files_dir, hearts_dir)
+    elif parser == "albw-upgrades-table":
+        pieces = parse_albw_upgrade_pieces(cfg, raw, files_dir, hearts_dir)
     elif parser == "items":
         sync_cfg = cfg.get("sync_collection")
         sync_pieces = registry[sync_cfg]["heartPieces"] if sync_cfg else []
@@ -1848,6 +2334,29 @@ def extract_game(cfg: dict, registry: dict) -> dict:
             sys.exit(f"{cfg['id']}: default item {name!r} matches multiple pieces: {matches}")
         default_ids.append(matches[0])
 
+    # Count-synced pieces derive their collected state from another
+    # collection's total (ALBW's Great Spin Attack: all 100 Maiamai). The
+    # referenced collection must already be registered — keep it earlier in
+    # GAMES — and its threshold must be reachable within that collection.
+    count_sync = cfg.get("count_sync")
+    if count_sync:
+        name = count_sync["piece"]
+        matches = [p for p in pieces if p["location"] == name]
+        if len(matches) != 1:
+            sys.exit(f"{cfg['id']}: count-sync piece {name!r} matches "
+                     f"{len(matches)} extracted pieces")
+        ref_collection = count_sync["collection"]
+        ref_game = registry.get(ref_collection)
+        if ref_game is None:
+            sys.exit(f"{cfg['id']}: count-sync collection {ref_collection!r} is not "
+                     f"registered before this collection — move it earlier in GAMES")
+        threshold = count_sync["count"]
+        total = len(ref_game["heartPieces"])
+        if not 1 <= threshold <= total:
+            sys.exit(f"{cfg['id']}: count-sync threshold {threshold} is outside "
+                     f"1..{total} for {ref_collection!r}")
+        matches[0]["countSync"] = {"collection": ref_collection, "count": threshold}
+
     logo = cfg.get("title_logo")
     if logo and not (WEB / logo).exists():
         sys.exit(f"{cfg['id']}: title logo missing on disk: {logo}")
@@ -1877,6 +2386,19 @@ def extract_game(cfg: dict, registry: dict) -> dict:
     # counts them as collected from the start and refuses to toggle them off.
     if default_ids:
         game["defaultIds"] = default_ids
+
+    # World-tag labels for the filter, ordered by first appearance so the
+    # app can relabel its two world buttons from this map (ALttP: Light World
+    # / Dark World; ALBW: Hyrule / Lorule). Games without a world dimension
+    # emit nothing and keep the world filter hidden.
+    world_map = cfg.get("world")
+    if world_map:
+        for value in set(world_map.values()):
+            if value not in WORLD_LABELS:
+                sys.exit(f"{cfg['id']}: world value {value!r} has no entry in "
+                         f"WORLD_LABELS")
+        game["worlds"] = {value: WORLD_LABELS[value]
+                          for value in dict.fromkeys(world_map.values())}
     return game
 
 
