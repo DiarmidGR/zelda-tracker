@@ -50,7 +50,12 @@
   <!-- Progress strip: collection state, so it leads <main> rather than sitting
        in the site header — the header stays pure identity + navigation. -->
   <div class="stats panel">
-    <div class="stats-hearts" id="heart-row" aria-label="Heart containers earned"></div>
+    <div class="stats-hearts" id="heart-row" aria-label="Link's hearts"></div>
+    <!-- Triforce of Wisdom meter for the Zelda 1 shard collection: app.js
+         draws the golden triangle and fills it piece by piece. Hidden for
+         every other collection. -->
+    <svg class="stats-triforce" id="triforce" viewBox="0 0 72 60" role="img"
+         aria-label="Triforce of Wisdom" hidden></svg>
     <div class="stats-meta">
       <div class="stats-count">
         <span id="count-collected">0</span><span class="stats-total" id="stats-total">/ 0</span>

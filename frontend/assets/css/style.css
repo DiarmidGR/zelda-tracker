@@ -359,9 +359,9 @@ body {
 
 .stats-hearts {
   display: grid;
-  /* app.js refines the column count to a divisor of the piece count, so
-   * every row comes out full and the tracker reads as a deliberate heart
-   * grid rather than a ragged wrap. */
+  /* app.js refines the column count to a divisor of the heart count (pieces
+   * plus any starting hearts), so every row comes out full and the tracker
+   * reads as a deliberate heart grid rather than a ragged wrap. */
   grid-template-columns: repeat(12, auto);
   gap: 4px;
   font-size: 1.25rem;
@@ -377,6 +377,30 @@ body {
 .mini-heart.full {
   color: var(--red);
   transform: scale(1.12);
+}
+
+/* Triforce of Wisdom meter — the single golden triangle that stands in for
+ * the heart row on the Zelda 1 shard collection. The dim silhouette shows the
+ * empty Triforce; eight clipped bands fade gold in bottom-up, one per shard,
+ * so the triangle fills up as the Triforce of Wisdom is gathered. */
+.stats-triforce {
+  width: 72px;
+  height: 60px;
+  flex: none;
+}
+
+.triforce-base {
+  fill: #3d5c4b; /* the same dim as an unfilled mini-heart */
+}
+
+.triforce-band {
+  fill: var(--gold-bright);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.triforce-band.full {
+  opacity: 1;
 }
 
 .stats-meta {

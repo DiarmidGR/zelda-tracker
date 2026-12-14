@@ -129,10 +129,11 @@ def normalise(path, canvas, pad):
 def main():
     families = [
         ([f"assets/icons/{n}.png" for n in
-          ("alttp", "oot", "tww", "tmc", "tp", "ss", "albw")],
+          ("zelda", "alttp", "oot", "tww", "tmc", "tp", "ss", "albw")],
          NAV_CANVAS, NAV_PAD),
         ([f"assets/icons/{n}.png" for n in
-          ("heartpiece", "skulltula", "upgrades", "items", "scroll", "maiamai")],
+          ("heartpiece", "skulltula", "upgrades", "items", "scroll", "maiamai",
+           "triforce")],
          COLLECTION_CANVAS, COLLECTION_PAD),
         (["favicon.webp"], FAVICON_CANVAS, FAVICON_PAD),
     ]

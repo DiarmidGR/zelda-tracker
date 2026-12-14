@@ -1,11 +1,12 @@
 // DOM smoke test: loads app.js against a minimal DOM shim and exercises
 // rendering, filtering, toggling, persistence, game switching, and
-// mark-all/reset for all ten collections (four heart-piece games, the
-// ALttP upgrades list, the ALttP items list — including the progress sync
-// between the paired Upgrades/Items collections — the OoT Gold Skulltulas
-// list, the OoT items list, whose five overlapping pieces sync with the
-// OoT Upgrades tab, and The Wind Waker, The Minish Cap and Skyward Sword
-// heart pieces),
+// mark-all/reset for all thirteen collections (the original Legend of
+// Zelda's Triforce Shards, Items and Heart Containers, four heart-piece
+// games, the ALttP upgrades list, the ALttP items list — including the
+// progress sync between the paired Upgrades/Items collections — the OoT
+// Gold Skulltulas list, the OoT items list, whose five overlapping pieces
+// sync with the OoT Upgrades tab, and The Wind Waker, The Minish Cap and
+// Skyward Sword heart pieces),
 // plus URL-hash selection mirroring, the status filter surviving collection
 // and game switches, the fixed site title, and the pre-rename
 // collection-id migration.
@@ -60,7 +61,20 @@ class El {
     this._className = v;
     this.classList.set = new Set(v.split(/\s+/).filter(Boolean));
   }
-  setAttribute(k, v) { this.attrs[k] = String(v); }
+  setAttribute(k, v) {
+    this.attrs[k] = String(v);
+    // Keep classList in step with the class attribute, like a real DOM.
+    if (k === "class") {
+      this.classList.set = new Set(String(v).split(/\s+/).filter(Boolean));
+    }
+  }
+  toggleAttribute(k, force) {
+    const want = force === undefined ? !(k in this.attrs) : !!force;
+    if (want) this.attrs[k] = "";
+    else delete this.attrs[k];
+    if (k === "hidden") this.hidden = want;
+    return want;
+  }
   getAttribute(k) { return this.attrs[k] ?? null; }
   appendChild(child) {
     if (child.tagName === "#FRAGMENT") {
@@ -112,7 +126,7 @@ class El {
 
 const ids = [
   "site-header", "game-switch", "collection-switch", "game-subtitle", "game-logo", "active-game",
-  "heart-row", "count-collected",
+  "heart-row", "triforce", "count-collected",
   "stats-total",
   "stats-label", "progress-bar", "progress-fill", "stats-note", "search",
   "world-filter", "result-count", "complete-banner", "complete-text", "grid",
@@ -135,6 +149,7 @@ const statusBtns = ["all", "collected", "remaining"].map((s) => {
 const document = {
   title: "Zelda Tracker", // the page's <title>; app.js must never change it
   createElement: (t) => new El(t),
+  createElementNS: (_ns, t) => new El(t), // the Triforce meter is built in SVG
   createTextNode: (t) => { const n = new El("#text"); n._text = String(t); return n; },
   createDocumentFragment: () => { const f = new El("fragment"); f.tagName = "#FRAGMENT"; return f; },
   getElementById: (id) => byId[id] ?? null,
@@ -181,6 +196,10 @@ const loadApp = () =>
   new Function("window", "document", "localStorage", "URL", "location", appCode)(
     windowStub, document, localStorage, urlStub, locationStub
   );
+// The Legend of Zelda (1986) now leads the switcher, so an empty memory
+// would boot into it; the suite's first section asserts the ALttP-default
+// view, so remember that selection up front.
+store["zelda-tracker-game"] = "alttp-heartpieces";
 loadApp();
 
 /* ------------------------------------------------------------------ *
@@ -208,24 +227,26 @@ assert(byId["heart-row"].hidden === false, "heart row visible for a heart-piece 
 assert(byId["heart-row"].style.gridTemplateColumns === "repeat(12, auto)",
   "ALttP heart row lays out in 12 even columns (24 divides evenly)");
 
-// Two-tier switcher: seven games in release order, and ALttP offers
+// Two-tier switcher: eight games in release order, and ALttP offers
 // Heart Pieces + Upgrades + Items
 const gameButtons = byId["game-switch"].children;
-assert(gameButtons.length === 7, "game switcher renders one button per game (7)");
+assert(gameButtons.length === 8, "game switcher renders one button per game (8)");
 assert(gameButtons.map((b) => b.textContent).join("|") ===
-  "A Link to the Past|Ocarina of Time|The Wind Waker|The Minish Cap|Twilight Princess|Skyward Sword|A Link Between Worlds",
-  "game tabs appear in release order (1991, 1998, 2002, 2004, 2006, 2011, 2013)");
-assert(gameButtons[0].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/alttp.png",
+  "The Legend of Zelda|A Link to the Past|Ocarina of Time|The Wind Waker|The Minish Cap|Twilight Princess|Skyward Sword|A Link Between Worlds",
+  "game tabs appear in release order (1986, 1991, 1998, 2002, 2004, 2006, 2011, 2013)");
+assert(gameButtons[0].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/zelda.png",
+  "The Legend of Zelda game tab shows its Zelda Dungeon nav icon");
+assert(gameButtons[1].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/alttp.png",
   "ALttP game tab shows its Zelda Dungeon nav icon");
-assert(gameButtons[1].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/oot.png",
+assert(gameButtons[2].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/oot.png",
   "Ocarina of Time game tab shows its Zelda Dungeon nav icon");
-assert(gameButtons[2].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/tww.png",
+assert(gameButtons[3].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/tww.png",
   "The Wind Waker game tab shows its Zelda Dungeon nav icon");
-assert(gameButtons[3].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/tmc.png",
+assert(gameButtons[4].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/tmc.png",
   "The Minish Cap game tab shows its Zelda Dungeon nav icon");
-assert(gameButtons[4].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/tp.png",
+assert(gameButtons[5].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/tp.png",
   "Twilight Princess game tab shows its Zelda Dungeon nav icon");
-assert(gameButtons[6].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/albw.png",
+assert(gameButtons[7].querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/albw.png",
   "A Link Between Worlds game tab shows its Zelda Dungeon nav icon");
 const collectionButtons = byId["collection-switch"].children;
 assert(collectionButtons.length === 3,
@@ -326,7 +347,7 @@ assert(byId["complete-banner"].hidden === true, "banner hidden after reset");
  * Switch to Twilight Princess                                          *
  * ------------------------------------------------------------------ */
 
-gameButtons[4].click(); // Twilight Princess
+gameButtons[5].click(); // Twilight Princess
 
 assert(byId["collection-switch"].children.length === 1 &&
   byId["collection-switch"].children[0].dataset.collection === "tp-heartpieces",
@@ -366,10 +387,10 @@ assert(JSON.parse(store[ALttp_KEY]).length === 0, "ALttP progress untouched by T
 byId["lightbox-close"].click();
 
 // Per-game isolation: back to ALttP shows 0, TP still shows 1
-gameButtons[0].click();
+gameButtons[1].click(); // A Link to the Past
 assert(cards().length === 24 && byId["count-collected"].textContent === "0",
   "switching back to ALttP shows its own (reset) progress");
-gameButtons[4].click(); // Twilight Princess (Minish Cap sits at index 3 now)
+gameButtons[5].click(); // Twilight Princess (Minish Cap sits at index 4 now)
 assert(cards().length === 45 && byId["count-collected"].textContent === "1",
   "switching back to TP restores its progress");
 
@@ -414,8 +435,8 @@ assert(byId["count-collected"].textContent === "1", "reload reads persisted TP p
 const UPGRADES_KEY = "zelda-tracker-collected:alttp-upgrades";
 // The reload restored TP; pick ALttP in the game row, then the Upgrades tab.
 const gameBtns = byId["game-switch"].children;
-assert(gameBtns.length === 7, "game row still offers all seven games after reload");
-gameBtns[0].click(); // A Link to the Past
+assert(gameBtns.length === 8, "game row still offers all eight games after reload");
+gameBtns[1].click(); // A Link to the Past
 const upgBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "alttp-upgrades");
 assert(upgBtn !== undefined, "collection switcher includes the upgrades tab");
 upgBtn.click();
@@ -625,7 +646,7 @@ assert(JSON.parse(store[UPGRADES_KEY]).length === 1 &&
   * ------------------------------------------------------------------ */
 
 const OOT_KEY = "zelda-tracker-collected:oot-heartpieces";
-gameBtns[1].click(); // Ocarina of Time
+gameBtns[2].click(); // Ocarina of Time
 
 assert(byId["collection-switch"].children.length === 4 &&
   byId["collection-switch"].children[0].dataset.collection === "oot-heartpieces" &&
@@ -989,8 +1010,8 @@ assert(cards().length === 45, "hashchange to #tp-heartpieces renders the Twiligh
 // Unknown ids fall back to the first game and the hash self-heals.
 locationStub.hash = "#not-a-game";
 windowHandlers.hashchange.forEach((fn) => fn());
-assert(cards().length === 24, "unknown hash falls back to the first game");
-assert(locationStub.hash === "#alttp-heartpieces", "unknown hash is normalised to the fallback selection");
+assert(cards().length === 8, "unknown hash falls back to the first game");
+assert(locationStub.hash === "#zelda-shards", "unknown hash is normalised to the fallback selection");
 
 // A fresh load with a hash wins over the remembered selection.
 store["zelda-tracker-game"] = "tp-heartpieces";
@@ -1058,7 +1079,7 @@ const SS_KEY = "zelda-tracker-collected:ss-heartpieces";
 
 // The section above left Twilight Princess open after its reload; re-read the
 // game row and pick The Wind Waker.
-const twwGameBtn = byId["game-switch"].children[2];
+const twwGameBtn = byId["game-switch"].children[3];
 assert(twwGameBtn.textContent === "The Wind Waker" &&
   twwGameBtn.querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/tww.png",
   "The Wind Waker game tab shows its label and nav icon");
@@ -1129,7 +1150,7 @@ assert(byId["count-collected"].textContent === "0", "reset clears TWW progress")
 
 // Switch to The Minish Cap
 const TMC_KEY = "zelda-tracker-collected:tmc-heartpieces";
-const tmcGameBtn = byId["game-switch"].children[3];
+const tmcGameBtn = byId["game-switch"].children[4];
 assert(tmcGameBtn.textContent === "The Minish Cap" &&
   tmcGameBtn.querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/tmc.png",
   "The Minish Cap game tab shows its label and nav icon");
@@ -1354,7 +1375,7 @@ assert(byId["lightbox-desc"].textContent.length > 50,
 byId["lightbox-close"].click();
 
 // Switch to Skyward Sword
-const ssGameBtn = byId["game-switch"].children[5];
+const ssGameBtn = byId["game-switch"].children[6];
 assert(ssGameBtn.textContent === "Skyward Sword" &&
   ssGameBtn.querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/ss.png",
   "Skyward Sword game tab shows its label and nav icon");
@@ -1421,7 +1442,7 @@ const ALBW_KEY = "zelda-tracker-collected:albw-heartpieces";
 const MAIAMAI_KEY = "zelda-tracker-collected:albw-maiamai";
 const ALBW_UPG_KEY = "zelda-tracker-collected:albw-upgrades";
 
-const albwGameBtn = byId["game-switch"].children[6];
+const albwGameBtn = byId["game-switch"].children[7];
 assert(albwGameBtn.textContent === "A Link Between Worlds" &&
   albwGameBtn.querySelectorAll(".game-icon")[0]?.getAttribute("src") === "assets/icons/albw.png",
   "A Link Between Worlds game tab shows its label and nav icon");
@@ -1640,7 +1661,7 @@ byId["lightbox-close"].click();
 // All / Collected / Remaining is view state: picking Remaining on one
 // collection and moving to another must keep Remaining picked, in the
 // same game and across game groups. Search and world filters still reset.
-byId["game-switch"].children[0].click(); // A Link to the Past -> Heart Pieces
+byId["game-switch"].children[1].click(); // A Link to the Past -> Heart Pieces
 assert(locationStub.hash === "#alttp-heartpieces", "game tab opens its first collection");
 
 statusBtns[2].click(); // Remaining
@@ -1671,7 +1692,7 @@ assert(cards().length === parseInt(byId["count-collected"].textContent, 10) &&
 
 // It also survives a game-group switch.
 statusBtns[2].click(); // Remaining again
-byId["game-switch"].children[1].click(); // Ocarina of Time -> Heart Pieces
+byId["game-switch"].children[2].click(); // Ocarina of Time -> Heart Pieces
 assert(statusBtns[2].classList.contains("active"),
   "Remaining survives the switch to another game");
 assert(cards().length === 36 - parseInt(byId["count-collected"].textContent, 10),
@@ -1680,6 +1701,141 @@ assert(cards().length === 36 - parseInt(byId["count-collected"].textContent, 10)
 // Tidy up: back to All.
 statusBtns[0].click();
 assert(cards().length === 36, "All filter restores the full OoT grid");
+
+/* ------------------------------------------------------------------ *
+ * The Legend of Zelda — the first game in the switcher                *
+ * ------------------------------------------------------------------ */
+
+byId["game-switch"].children[0].click(); // The Legend of Zelda
+
+assert(byId["active-game"].textContent === "The Legend of Zelda",
+  "the narrow-screen game name line names the first game");
+assert(logo.getAttribute("src") === "assets/titles/zelda.webp" &&
+  logo.alt === "The Legend of Zelda" && logo.hidden === false,
+  "header logo shows the original Legend of Zelda artwork");
+
+// Three collections in order: Triforce Shards, Items, Heart Containers
+const zeldaTabs = byId["collection-switch"].children;
+assert(zeldaTabs.length === 3 &&
+  zeldaTabs.map((b) => b.dataset.collection).join(",") ===
+    "zelda-shards,zelda-items,zelda-hearts",
+  "Zelda offers Triforce Shards + Items + Heart Containers in order");
+assert(zeldaTabs[0].classList.contains("active"),
+  "Triforce Shards tab active by default for Zelda");
+assert(zeldaTabs[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/triforce.png",
+  "Triforce Shards tab shows the full-Triforce emblem");
+assert(zeldaTabs[1].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/items.png",
+  "Items tab shows the items emblem");
+assert(zeldaTabs[2].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
+  "Heart Containers tab shows the heart-container emblem");
+
+// Plain-count collection: no heart row, no world filter
+assert(byId["heart-row"].hidden === true, "heart row hidden for a plain count collection");
+assert(byId["world-filter"].hidden === true, "world filter hidden for Zelda");
+
+// Triforce meter: stands in for the heart row on the shard collection —
+// one golden triangle, built from eight clipped fill bands, starting empty.
+const triforceBands = () => byId["triforce"].querySelectorAll(".triforce-band");
+assert(byId["triforce"].hidden === false, "Triforce meter shown for the shard collection");
+assert(triforceBands().length === 8, "Triforce meter built from 8 fill bands");
+assert(triforceBands().every((b) => !b.classList.contains("full")),
+  "Triforce meter starts fully unlit");
+
+// Triforce Shards grid: one shard per Level 1–8 dungeon
+assert(cards().length === 8, "grid renders the 8 Triforce Shards");
+assert(byId["result-count"].textContent === "Showing all 8 Triforce Shards",
+  "result count uses the Triforce Shards plural label");
+assert(byId["stats-total"].textContent === "/ 8", "stats total reads / 8");
+
+const shardThumb = cards()[0].querySelector(".card-thumb")
+  .children.find((c) => c.tagName === "IMG");
+assert(shardThumb.src === "assets/hearts/zelda-shards/Triforce-Shard-LoZ.png",
+  "shard card shows the shared wiki shard sprite");
+assert(shardThumb.classList.contains("pixelated"),
+  "shard sprite keeps its pixelated treatment");
+assert(cards()[0].querySelector(".card-loc").textContent === "Level 1: The Eagle",
+  "first shard card is labelled by its dungeon");
+
+// Shard lightbox: dungeon location, lore prose, no conditions section
+cards()[0].click();
+assert(byId["lightbox-location"].textContent === "Level 1: The Eagle",
+  "shard lightbox shows the dungeon location");
+assert(byId["lightbox-img"].classList.contains("sprite") &&
+  byId["lightbox-img"].classList.contains("pixelated"),
+  "shard lightbox art keeps the sprite treatment");
+assert(byId["lightbox-conds"].hidden === true,
+  "shard lightbox hides the empty conditions section");
+assert(byId["lightbox-desc"].textContent.includes("Triforce of Wisdom"),
+  "first shard carries the Triforce-of-Wisdom lore");
+byId["lightbox-toggle"].click();
+assert(JSON.parse(store["zelda-tracker-collected:zelda-shards"]).includes(1),
+  "shard progress persists under its own key");
+assert(triforceBands()[0].classList.contains("full") &&
+  triforceBands().filter((b) => b.classList.contains("full")).length === 1,
+  "the first collected shard lights the Triforce's bottom band");
+byId["lightbox-close"].click();
+
+// Items collection: 25 collectibles, each tagged with its wiki section
+zeldaTabs[1].click();
+assert(byId["triforce"].hidden === true, "Triforce meter hidden outside the shard collection");
+assert(byId["heart-row"].hidden === true, "heart row stays hidden for the items collection");
+assert(cards().length === 25, "Items grid renders 25 collectibles");
+assert(byId["result-count"].textContent === "Showing all 25 items",
+  "result count uses the lowercase items plural");
+assert(cards().every((c) => {
+  const tags = c.querySelectorAll(".tag");
+  return tags.length === 1 &&
+    (tags[0].textContent === "Equipment" || tags[0].textContent === "Inventory" ||
+     tags[0].textContent === "Dungeon");
+}), "every item card carries an Equipment, Inventory or Dungeon category tag");
+
+// Heart Containers: 13 plain containers — boss drops, then First Quest secrets
+zeldaTabs[2].click();
+assert(cards().length === 13, "Heart Containers grid renders 13 containers");
+assert(byId["result-count"].textContent === "Showing all 13 heart containers",
+  "result count uses the heart containers plural label");
+
+// Heart row: Link's full health — the 3 hearts he starts the game with plus
+// the 13 collectible containers, laid out 8 across
+assert(byId["heart-row"].hidden === false && byId["heart-row"].children.length === 16,
+  "Zelda heart row renders 16 mini-hearts — 3 starting hearts plus 13 containers");
+assert(byId["heart-row"].style.gridTemplateColumns === "repeat(8, auto)",
+  "Zelda heart row lays out 8 hearts per row");
+
+const zeldaRow = byId["heart-row"].children;
+assert([0, 1, 2].every((i) => zeldaRow[i].classList.contains("full")) &&
+  zeldaRow.slice(3).every((h) => !h.classList.contains("full")),
+  "the 3 starting hearts are lit and every container heart starts dark");
+
+const heartThumb = cards()[0].querySelector(".card-thumb")
+  .children.find((c) => c.tagName === "IMG");
+assert(heartThumb.src === "assets/hearts/zelda-hearts/Heart-Container-LoZ-Art.png",
+  "container card shows the shared wiki artwork");
+assert(!heartThumb.classList.contains("pixelated"),
+  "container artwork skips the pixelated treatment");
+assert(cards()[0].querySelector(".card-loc").textContent === "Level 1: The Eagle",
+  "first container is the Level 1 boss drop");
+cards()[0].click();
+assert(byId["lightbox-conds"].hidden === true,
+  "boss container lightbox hides the conditions section");
+byId["lightbox-close"].click();
+
+// Secret heart #9: the wiki's First Quest caption and condition
+assert(cards()[8].querySelector(".card-loc").textContent === "Southeast Sea",
+  "first secret container keeps its wiki location caption");
+assert(cards()[8].querySelector(".card-cond").textContent === "Acquire Bombs",
+  "secret container card shows its condition text");
+cards()[8].click();
+assert(byId["lightbox-conds"].children[0]?.textContent === "Acquire Bombs",
+  "secret container lightbox lists the wiki condition");
+byId["lightbox-close"].click();
+
+// Collecting a container lights the next heart in the row; the 3 starting
+// hearts stay lit underneath
+cards()[0].querySelector(".card-heart").click();
+assert(zeldaRow[3].classList.contains("full") &&
+  !zeldaRow[4].classList.contains("full"),
+  "collecting a container lights the next heart in the row");
 
 if (failures) { console.error(`\n${failures} failure(s)`); process.exit(1); }
 console.log("\nAll DOM tests passed.");

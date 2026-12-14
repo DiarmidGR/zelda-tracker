@@ -4,7 +4,7 @@ Extract collectibles from the saved Zelda Dungeon wiki pages in source/
 into frontend/assets/js/data.js (as window.ZELDA_GAMES), and copy the
 images into frontend/assets/hearts/<game-id>/.
 
-Nine page layouts are supported (per-game "parser" setting):
+Ten page layouts are supported (per-game "parser" setting):
   - "gallery"      — heart-piece pages: one <li class="gallerybox"> per piece
                      with "Location: ... Conditions: ... Heart Piece #N: ..." text.
                      Only boxes inside the page's "Locations" section count, so
@@ -54,6 +54,11 @@ Nine page layouts are supported (per-game "parser" setting):
                      wikitable row per upgrade; the "Upgraded" artwork cell is
                      the card image, with a configured fallback for the rows
                      the wiki leaves as No_Image.
+   - "defined"      — collections the wiki never lists as a gallery (the
+                     original Legend of Zelda's Triforce Shards and Heart
+                     Containers): the piece data lives in the GAMES config
+                     and one shared artwork file sits loose in source/,
+                     copied into the collection's assets for every card.
 
 Run from the repo root:
     python3 scripts/extract_data.py
@@ -145,12 +150,296 @@ WORLD_LABELS = {
 # for the collectibles ("heart pieces" vs "upgrades").
 #
 # List order drives the switcher: game tabs appear in first-appearance order,
-# so keep the games in release order (ALttP 1991, Ocarina of Time 1998,
-# Wind Waker 2002, The Minish Cap 2004, Twilight Princess 2006,
-# Skyward Sword 2011). Within a
-# game, an Items collection must follow the Upgrades collection it syncs
-# with — extraction registers sync targets before parsing items.
+# so keep the games in release order (The Legend of Zelda 1986, A Link to
+# the Past 1991, Ocarina of Time 1998, Wind Waker 2002, The Minish Cap 2004,
+# Twilight Princess 2006, Skyward Sword 2011, A Link Between Worlds 2013).
+# Within a game, an Items collection must follow the Upgrades collection it
+# syncs with — extraction registers sync targets before parsing items.
 GAMES = [
+    {
+        "id": "zelda-shards",
+        # The original Legend of Zelda (1986) opens the switcher — the first
+        # game in the series — with its three collections in the order
+        # Triforce Shards, Items, Heart Containers. Collections are grouped
+        # under a game for the two-tier switcher: "game_id" selects the game
+        # tab, "game_title" its label.
+        "game_id": "zelda",
+        "game_title": "The Legend of Zelda",
+        # Defined collection: the wiki has no shard gallery to parse, so the
+        # pieces live in this config and one shared sprite sits loose in
+        # source/, copied into the collection's assets for every card.
+        "parser": "defined",
+        "art": "Triforce-Shard-LoZ.png",
+        # The shard sprite is flat NES-style art, so cards keep it crisp.
+        "pixelated": True,
+        "title": "The Legend of Zelda — Triforce Shards",
+        # Title artwork shown in the header while this game is selected.
+        "title_logo": "assets/titles/zelda.webp",
+        # Emblem shown beside the game tab in the switcher — the wiki's
+        # game-nav icon for the original Legend of Zelda.
+        "nav_icon": "assets/icons/zelda.png",
+        # Full-Triforce emblem beside the Triforce Shards collection tab.
+        "collection_icon": "assets/icons/triforce.png",
+        # No saved page: the shard article supplies the collection lore and
+        # each piece links to its dungeon's own wiki page.
+        "source": "https://www.zeldadungeon.net/wiki/Triforce_Shard",
+        "pieces_per_container": None,
+        # No heart row — this collection tracks the Triforce of Wisdom, which
+        # the app draws as a single golden triangle filling up instead.
+        "heart_row": False,
+        # Draw the progress as the Triforce: one golden triangle that fills up
+        # in eight pieces, one per shard, the way the menu fills it as Link
+        # gathers the Triforce of Wisdom.
+        "triforce": True,
+        "labels": {
+            "item": "Triforce Shard",
+            "itemPlural": "Triforce Shards",
+            "collection": "Triforce Shards",
+        },
+        "world": None,
+        # One shard per dungeon from Level 1 to Level 8, each labelled by
+        # its dungeon and guardian. Level 9: Death Mountain holds no shard —
+        # the eight fragments already form the Triforce of Wisdom by then.
+        "pieces": [
+            {
+                "location": "Level 1: The Eagle",
+                "url": "https://www.zeldadungeon.net/wiki/Level_1:_The_Eagle",
+                "description": "Zelda broke the Triforce of Wisdom into eight "
+                               "pieces and hid each of them in a different "
+                               "dungeon across Hyrule. Aquamentus guards the "
+                               "first shard in Level 1: The Eagle, and "
+                               "collecting a shard fully heals Link's hearts.",
+            },
+            {
+                "location": "Level 2: The Moon",
+                "url": "https://www.zeldadungeon.net/wiki/Level_2:_The_Moon",
+                "description": "Dodongo guards the second Triforce Shard in "
+                               "Level 2: The Moon, and returns as a mini-boss "
+                               "of Level 5: The Lizard and Level 7: The Demon.",
+            },
+            {
+                "location": "Level 3: The Manji",
+                "url": "https://www.zeldadungeon.net/wiki/Level_3:_The_Manji",
+                "description": "Manhandla is the third guardian of the "
+                               "Triforce Shard, encountered in Level 3: The "
+                               "Manji. It later appears as a mini-boss of "
+                               "Level 4: The Snake and Level 8: The Lion.",
+            },
+            {
+                "location": "Level 4: The Snake",
+                "url": "https://www.zeldadungeon.net/wiki/Level_4:_The_Snake",
+                "description": "Gleeok guards the fourth Triforce Shard in "
+                               "Level 4: The Snake, where the multi-headed "
+                               "dragon is fought with two heads for the first "
+                               "time.",
+            },
+            {
+                "location": "Level 5: The Lizard",
+                "url": "https://www.zeldadungeon.net/wiki/Level_5:_The_Lizard",
+                "description": "Digdogger is the guardian of the fifth "
+                               "Triforce Shard and the final boss of Level 5: "
+                               "The Lizard. Play the Recorder to shrink it "
+                               "before attacking.",
+            },
+            {
+                "location": "Level 6: The Dragon",
+                "url": "https://www.zeldadungeon.net/wiki/Level_6:_The_Dragon",
+                "description": "Gohma, the crab-like creature, is the final "
+                               "boss of Level 6: The Dragon and guards the "
+                               "sixth Triforce Shard. Shoot an Arrow into its "
+                               "eye to defeat it.",
+            },
+            {
+                "location": "Level 7: The Demon",
+                "url": "https://www.zeldadungeon.net/wiki/Level_7:_The_Demon",
+                "description": "Aquamentus returns to guard the seventh "
+                               "Triforce Shard in Level 7: The Demon.",
+            },
+            {
+                "location": "Level 8: The Lion",
+                "url": "https://www.zeldadungeon.net/wiki/Level_8:_The_Lion",
+                "description": "The boss of Level 8: The Lion is Gleeok, who "
+                               "guards the eighth Triforce Shard. With all "
+                               "eight fragments restored, Link forges the "
+                               "Triforce of Wisdom and heads into Death "
+                               "Mountain to destroy Ganon.",
+            },
+        ],
+    },
+    {
+        "id": "zelda-items",
+        "game_id": "zelda",
+        "game_title": "The Legend of Zelda",
+        "html_glob": "The Legend of Zelda Items*.html",
+        "parser": "items",
+        "title": "The Legend of Zelda — Items",
+        "title_logo": "assets/titles/zelda.webp",
+        "nav_icon": "assets/icons/zelda.png",
+        "collection_icon": "assets/icons/items.png",
+        "source": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items",
+        "pieces_per_container": None,
+        "heart_row": False,
+        "labels": {
+            "item": "item",
+            "itemPlural": "items",
+            "collection": "Items",
+        },
+        "world": None,
+        # Collectibles only. The Equipment list drops the consumables (Food,
+        # Life Potion, 2nd Potion), the Dungeon list drops the Triforce
+        # Fragment (the Shards collection covers it), and the page's
+        # Miscellaneous section is out of scope. The wiki's item sprites are
+        # smooth renders, so no pixel-art swap applies.
+        "tracked_sections": {
+            "Equipment": [
+                "Sword", "White Sword", "Magical Sword", "Wooden Shield",
+                "Magical Shield", "Boomerang", "Magical Boomerang", "Bomb",
+                "Bow", "Arrow", "Silver Arrow", "Candle", "Recorder",
+                "Letter", "Magical Rod",
+            ],
+            "Inventory": [
+                "Raft", "Book of Magic", "Blue Ring", "Red Ring",
+                "Stepladder", "Magical Key", "Power Bracelet",
+            ],
+            "Dungeon": ["Compass", "Dungeon Map", "Small Key"],
+        },
+    },
+    {
+        "id": "zelda-hearts",
+        "game_id": "zelda",
+        "game_title": "The Legend of Zelda",
+        # Defined collection: the wiki's Heart Containers page galleries the
+        # five secret containers only (the Second Quest renumbers them), so
+        # the eight boss containers are described from the dungeon pages here.
+        "parser": "defined",
+        "art": "Heart-Container-LoZ-Art.png",
+        # The container artwork is a smooth render, not pixel art.
+        "pixelated": False,
+        "title": "The Legend of Zelda — Heart Containers",
+        "title_logo": "assets/titles/zelda.webp",
+        "nav_icon": "assets/icons/zelda.png",
+        # Heart-container emblem beside the Heart Containers collection tab.
+        "collection_icon": "assets/icons/heartpiece.png",
+        "source": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers",
+        "pieces_per_container": None,
+        # Each container adds one heart on its own, so there are no sub-pieces
+        # to bundle — but the row still earns its keep: Link starts the game
+        # with three hearts, and the row shows his full sixteen-heart health
+        # filling up as the containers are collected.
+        "heart_row": True,
+        # Hearts Link carries from the outset. The heart row renders them
+        # first, always lit, ahead of the thirteen collectible containers.
+        "start_hearts": 3,
+        "labels": {
+            "item": "heart container",
+            "itemPlural": "heart containers",
+            "collection": "Heart Containers",
+        },
+        "world": None,
+        # The wiki counts 13 Heart Containers scattered across Hyrule:
+        # eight dropped by the Level 1–8 bosses, five hidden in secret
+        # First Quest locations. Captions are the First Quest ones — the
+        # Second Quest renumbers the same five.
+        "pieces": [
+            {
+                "location": "Level 1: The Eagle",
+                "url": "https://www.zeldadungeon.net/wiki/Level_1:_The_Eagle",
+                "description": "Defeat Aquamentus, the boss of Level 1: The "
+                               "Eagle, to claim its Heart Container.",
+            },
+            {
+                "location": "Level 2: The Moon",
+                "url": "https://www.zeldadungeon.net/wiki/Level_2:_The_Moon",
+                "description": "Defeat Dodongo, the boss of Level 2: The "
+                               "Moon, to claim its Heart Container.",
+            },
+            {
+                "location": "Level 3: The Manji",
+                "url": "https://www.zeldadungeon.net/wiki/Level_3:_The_Manji",
+                "description": "Defeat Manhandla, the boss of Level 3: The "
+                               "Manji, to claim its Heart Container.",
+            },
+            {
+                "location": "Level 4: The Snake",
+                "url": "https://www.zeldadungeon.net/wiki/Level_4:_The_Snake",
+                "description": "Defeat Gleeok, the boss of Level 4: The "
+                               "Snake, to claim its Heart Container.",
+            },
+            {
+                "location": "Level 5: The Lizard",
+                "url": "https://www.zeldadungeon.net/wiki/Level_5:_The_Lizard",
+                "description": "Defeat Digdogger, the boss of Level 5: The "
+                               "Lizard, to claim its Heart Container.",
+            },
+            {
+                "location": "Level 6: The Dragon",
+                "url": "https://www.zeldadungeon.net/wiki/Level_6:_The_Dragon",
+                "description": "Defeat Gohma, the boss of Level 6: The "
+                               "Dragon, to claim its Heart Container.",
+            },
+            {
+                "location": "Level 7: The Demon",
+                "url": "https://www.zeldadungeon.net/wiki/Level_7:_The_Demon",
+                "description": "Defeat Aquamentus, the boss of Level 7: The "
+                               "Demon, to claim its Heart Container.",
+            },
+            {
+                "location": "Level 8: The Lion",
+                "url": "https://www.zeldadungeon.net/wiki/Level_8:_The_Lion",
+                "description": "Defeat Gleeok, the boss of Level 8: The "
+                               "Lion, to claim its Heart Container.",
+            },
+            {
+                "location": "Southeast Sea",
+                "url": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
+                "conditionText": "Acquire Bombs",
+                "description": "From the start screen head right four screens "
+                               "and use a bomb on the wall to reveal a cave. "
+                               "Enter and claim the Heart Container. If you "
+                               "need bombs, head right four more screens and "
+                               "up one screen, enter the cave, and purchase "
+                               "some for 20 Rupees.",
+            },
+            {
+                "location": "One screen north of Level 2: The Moon",
+                "url": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
+                "conditionText": "Acquire Bombs",
+                "description": "From the start screen head right four screens, "
+                               "up five, and right one. Blast the right side "
+                               "of the large rock using a bomb to reveal this "
+                               "location. Inside you will find a Heart "
+                               "Container.",
+            },
+            {
+                "location": "One screen south of Level 1: The Eagle",
+                "url": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
+                "conditionText": "Acquire the Blue or Red Candle",
+                "description": "From the start screen head right one screen, "
+                               "up three, and left one. Burn the fifth bush "
+                               "from the right using the Candle to reveal a "
+                               "staircase. You can purchase the Blue Candle "
+                               "from many shops, or alternatively you can "
+                               "obtain the Red Candle in Level 7: The Demon.",
+            },
+            {
+                "location": "Northeastern Sea",
+                "url": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
+                "conditionText": "Acquire the Raft",
+                "description": "From the start screen head right eight "
+                               "screens, up four, and use the Raft to head up "
+                               "once more. Enter the cave here to claim the "
+                               "Heart Container.",
+            },
+            {
+                "location": "Eastern Sea",
+                "url": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
+                "conditionText": "Acquire the Stepladder",
+                "description": "From the start screen head right eight screens "
+                               "and up two. Use the stepladder to climb to the "
+                               "Heart Container in the sea.",
+            },
+        ],
+    },
     {
         "id": "alttp-heartpieces",
         # Collections are grouped under a game for the two-tier switcher:
@@ -1966,6 +2255,51 @@ def parse_bottles_pieces(cfg: dict, bottles_cfg: dict, files_dir: Path,
     return pieces
 
 
+def parse_defined_pieces(cfg: dict, hearts_dir: Path) -> list[dict]:
+    """Collections defined in the GAMES config rather than parsed from a page.
+
+    The original Legend of Zelda's Triforce Shards and Heart Containers have
+    no wiki gallery listing them, so their piece data lives directly in the
+    config and the wiki artwork for the collection sits as a loose file in
+    source/. That one artwork is copied into the collection's assets once and
+    shared by every card, the way the bottles sprite is.
+
+    Each config entry supplies the card location, the full wiki url it links
+    to (a dungeon page, or the gallery page plus its section anchor), and the
+    card prose; conditions and conditionText are optional and default empty.
+    """
+    art_src = SRC / cfg["art"]
+    if not art_src.exists():
+        sys.exit(f"{cfg['id']}: defined-collection artwork missing in source/: "
+                 f"{cfg['art']}")
+    dest_img = hearts_dir / art_src.name
+    shutil.copyfile(art_src, dest_img)
+    art_size = image_size(dest_img)
+    image_path = f"assets/hearts/{cfg['id']}/{dest_img.name}"
+
+    pieces = []
+    for n, entry in enumerate(cfg["pieces"], 1):
+        if not entry.get("description"):
+            sys.exit(f"{cfg['id']}: piece #{n} ({entry['location']!r}) has no "
+                     f"description — fix the config")
+        pieces.append({
+            "id": n,
+            "image": image_path,
+            "imageWidth": art_size[0] if art_size else None,
+            "imageHeight": art_size[1] if art_size else None,
+            "location": entry["location"],
+            "locationUrl": entry["url"],
+            "conditions": entry.get("conditions", []),
+            "conditionText": entry.get("conditionText", ""),
+            "world": None,
+            "category": entry.get("category"),
+            "description": entry["description"],
+            "sprite": True,
+            "pixelated": bool(cfg.get("pixelated", False)),
+        })
+    return pieces
+
+
 def parse_scroll_pieces(cfg: dict, raw: str, files_dir: Path,
                         hearts_dir: Path) -> list[dict]:
     """Tiger Scrolls page: one h2 section per Blade Brother technique.
@@ -2292,51 +2626,59 @@ def parse_skulltula_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Pat
 
 
 def extract_game(cfg: dict, registry: dict) -> dict:
-    html_files = sorted(SRC.glob(cfg["html_glob"]))
-    if len(html_files) != 1:
-        sys.exit(f"{cfg['id']}: expected 1 html file matching {cfg['html_glob']!r}, "
-                 f"found {len(html_files)}")
-    html_file = html_files[0]
-    files_dir = html_file.with_name(html_file.stem + "_files")
-    if not files_dir.is_dir():
-        sys.exit(f"{cfg['id']}: missing asset directory {files_dir.name}")
-
-    raw = html_file.read_text(encoding="utf-8")
+    parser = cfg.get("parser", "gallery")
     hearts_dir = ASSETS / "hearts" / cfg["id"]
     hearts_dir.mkdir(parents=True, exist_ok=True)
 
-    parser = cfg.get("parser", "gallery")
-    if parser == "gallery":
-        pieces = parse_gallery_pieces(cfg, raw, files_dir, hearts_dir)
-    elif parser == "sections":
-        pieces = parse_section_pieces(cfg, raw, files_dir, hearts_dir)
-    elif parser == "oot-sections":
-        pieces = parse_oot_pieces(cfg, raw, files_dir, hearts_dir)
-    elif parser == "skulltula-gallery":
-        pieces = parse_skulltula_pieces(cfg, raw, files_dir, hearts_dir)
-    elif parser == "albw-hp-table":
-        pieces = parse_albw_hp_pieces(cfg, raw, files_dir, hearts_dir)
-    elif parser == "albw-maiamai-gallery":
-        pieces = parse_albw_maiamai_pieces(cfg, raw, files_dir, hearts_dir)
-    elif parser == "albw-upgrades-table":
-        pieces = parse_albw_upgrade_pieces(cfg, raw, files_dir, hearts_dir)
-    elif parser == "items":
-        sync_cfg = cfg.get("sync_collection")
-        sync_pieces = registry[sync_cfg]["heartPieces"] if sync_cfg else []
-        pieces = parse_items_pieces(cfg, raw, files_dir, hearts_dir, sync_pieces)
-        # Some item collections append pieces sourced from a second page
-        # (the OoT and Minish Cap bottles come from the wiki's dedicated
-        # Bottles pages); the OoT artwork still comes from this page's saved
-        # icons, while the Minish Cap screenshots come from the Bottles
-        # page's own saved files.
-        bottles_cfg = cfg.get("bottles")
-        if bottles_cfg:
-            pieces.extend(parse_bottles_pieces(cfg, bottles_cfg, files_dir,
-                                               hearts_dir, len(pieces) + 1))
-    elif parser == "scrolls":
-        pieces = parse_scroll_pieces(cfg, raw, files_dir, hearts_dir)
+    # Defined collections carry their pieces in the GAMES config and their
+    # artwork as loose files in source/ — there is no saved wiki page to
+    # locate. Every other parser works from one saved page plus its asset
+    # directory, so the page guards below apply to those only.
+    if parser == "defined":
+        pieces = parse_defined_pieces(cfg, hearts_dir)
     else:
-        sys.exit(f"{cfg['id']}: unknown parser {parser!r}")
+        html_files = sorted(SRC.glob(cfg["html_glob"]))
+        if len(html_files) != 1:
+            sys.exit(f"{cfg['id']}: expected 1 html file matching {cfg['html_glob']!r}, "
+                     f"found {len(html_files)}")
+        html_file = html_files[0]
+        files_dir = html_file.with_name(html_file.stem + "_files")
+        if not files_dir.is_dir():
+            sys.exit(f"{cfg['id']}: missing asset directory {files_dir.name}")
+
+        raw = html_file.read_text(encoding="utf-8")
+
+        if parser == "gallery":
+            pieces = parse_gallery_pieces(cfg, raw, files_dir, hearts_dir)
+        elif parser == "sections":
+            pieces = parse_section_pieces(cfg, raw, files_dir, hearts_dir)
+        elif parser == "oot-sections":
+            pieces = parse_oot_pieces(cfg, raw, files_dir, hearts_dir)
+        elif parser == "skulltula-gallery":
+            pieces = parse_skulltula_pieces(cfg, raw, files_dir, hearts_dir)
+        elif parser == "albw-hp-table":
+            pieces = parse_albw_hp_pieces(cfg, raw, files_dir, hearts_dir)
+        elif parser == "albw-maiamai-gallery":
+            pieces = parse_albw_maiamai_pieces(cfg, raw, files_dir, hearts_dir)
+        elif parser == "albw-upgrades-table":
+            pieces = parse_albw_upgrade_pieces(cfg, raw, files_dir, hearts_dir)
+        elif parser == "items":
+            sync_cfg = cfg.get("sync_collection")
+            sync_pieces = registry[sync_cfg]["heartPieces"] if sync_cfg else []
+            pieces = parse_items_pieces(cfg, raw, files_dir, hearts_dir, sync_pieces)
+            # Some item collections append pieces sourced from a second page
+            # (the OoT and Minish Cap bottles come from the wiki's dedicated
+            # Bottles pages); the OoT artwork still comes from this page's saved
+            # icons, while the Minish Cap screenshots come from the Bottles
+            # page's own saved files.
+            bottles_cfg = cfg.get("bottles")
+            if bottles_cfg:
+                pieces.extend(parse_bottles_pieces(cfg, bottles_cfg, files_dir,
+                                                   hearts_dir, len(pieces) + 1))
+        elif parser == "scrolls":
+            pieces = parse_scroll_pieces(cfg, raw, files_dir, hearts_dir)
+        else:
+            sys.exit(f"{cfg['id']}: unknown parser {parser!r}")
 
     # Smooth artwork icons yield to the gallery page's pixel sprites.
     apply_pixel_icons(cfg, pieces)
@@ -2411,6 +2753,18 @@ def extract_game(cfg: dict, registry: dict) -> dict:
     # counts them as collected from the start and refuses to toggle them off.
     if default_ids:
         game["defaultIds"] = default_ids
+
+    # Emitted only where Link starts the game with hearts of his own (the
+    # original Legend of Zelda: 3). The heart row renders those first, always
+    # lit, ahead of the collectible pieces — the collection itself still
+    # counts only what the player can earn.
+    if cfg.get("start_hearts"):
+        game["startHearts"] = cfg["start_hearts"]
+
+    # Emitted only for the Triforce of Wisdom collection: the app swaps the
+    # heart row for a single golden triangle that fills up piece by piece.
+    if cfg.get("triforce"):
+        game["triforce"] = True
 
     # World-tag labels for the filter, ordered by first appearance so the
     # app can relabel its two world buttons from this map (ALttP: Light World

@@ -449,6 +449,7 @@
   var elHeader = $("site-header");
   var elActiveGame = $("active-game");
   var elHeartRow = $("heart-row");
+  var elTriforce = $("triforce");
   var elCount = $("count-collected");
   var elStatsTotal = $("stats-total");
   var elStatsLabel = $("stats-label");
@@ -533,25 +534,90 @@
     return span;
   }
 
-  // Heart row: one little heart per piece, filled as you collect. The column
-  // count is chosen to divide the piece count evenly (fewest rows first,
-  // capped at 12 so the row stays inside the stats panel), so every row comes
-  // out full and the tracker reads as a deliberate heart grid rather than a
-  // ragged wrap. If nothing divides evenly, 12 columns is a sane fallback.
+  // Heart row: one little heart per piece, filled as you collect. Where Link
+  // starts the game with hearts of his own (game.startHearts — the original
+  // Legend of Zelda gives him 3), those come first and stay lit, so the row
+  // reads as his full health rather than only his haul. The column count is
+  // chosen to divide the heart count evenly (fewest rows first, capped at 12
+  // so the row stays inside the stats panel), so every row comes out full and
+  // the tracker reads as a deliberate heart grid rather than a ragged wrap.
+  // If nothing divides evenly, 12 columns is a sane fallback.
   function buildHeartRow() {
     elHeartRow.textContent = "";
+    var total = heartCount();
     var cols = 12;
     for (var c = 12; c >= 4; c--) {
-      if (PIECES.length % c === 0) { cols = c; break; }
+      if (total % c === 0) { cols = c; break; }
     }
     elHeartRow.style.gridTemplateColumns = "repeat(" + cols + ", auto)";
-    for (var i = 0; i < PIECES.length; i++) {
+    for (var i = 0; i < total; i++) {
       var span = document.createElement("span");
       span.className = "mini-heart";
       span.setAttribute("aria-hidden", "true");
       span.textContent = "\u2665"; // ♥
       elHeartRow.appendChild(span);
     }
+  }
+
+  // Hearts the row renders: the collectible pieces plus any hearts Link
+  // starts the game with (game.startHearts, e.g. the original Legend of
+  // Zelda's 3). Collections without heart containers never render the row,
+  // so the extra hearts only ever apply where heartRow is on.
+  function heartCount() {
+    return PIECES.length + (game.startHearts || 0);
+  }
+
+  // The Triforce of Wisdom meter: a single golden triangle that fills up in
+  // eight pieces, one per shard, the way the menu fills it as Link gathers
+  // the Triforce of Wisdom. The silhouette is the classic Triforce — three
+  // triangles meeting corner-to-corner — and eight horizontal bands clipped
+  // to it fill bottom-up, each band one collected shard. Only the collection
+  // that carries the triforce flag ever shows it.
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  // The outline as three triangles sharing corners: apex (36,2), base corners
+  // (4,58) and (68,58), and the edge midpoints (20,30), (52,30), (36,58)
+  // where the arms meet. Non-overlapping, so one path fills the whole shape.
+  var TRIFORCE_PATH = "M36 2 L52 30 L20 30 Z" +
+                      " M20 30 L4 58 L36 58 Z" +
+                      " M52 30 L36 58 L68 58 Z";
+
+  function buildTriforce() {
+    elTriforce.textContent = "";
+
+    // Clip the fill bands to the silhouette so each band shows only the
+    // Triforce part of its slice — the middle bands wrap around the empty
+    // centre and the bottom ones split into the two legs.
+    var defs = document.createElementNS(SVG_NS, "defs");
+    var clip = document.createElementNS(SVG_NS, "clipPath");
+    clip.setAttribute("id", "triforce-clip");
+    var clipShape = document.createElementNS(SVG_NS, "path");
+    clipShape.setAttribute("d", TRIFORCE_PATH);
+    clip.appendChild(clipShape);
+    defs.appendChild(clip);
+    elTriforce.appendChild(defs);
+
+    // The dim, empty Triforce silhouette underneath the gold fill.
+    var base = document.createElementNS(SVG_NS, "path");
+    base.setAttribute("class", "triforce-base");
+    base.setAttribute("d", TRIFORCE_PATH);
+    elTriforce.appendChild(base);
+
+    // Eight bands, bottom slice first: band 0 is the base and fills with the
+    // first shard, band 7 the apex and fills with the eighth.
+    var group = document.createElementNS(SVG_NS, "g");
+    group.setAttribute("clip-path", "url(#triforce-clip)");
+    for (var i = 0; i < 8; i++) {
+      var band = document.createElementNS(SVG_NS, "rect");
+      band.setAttribute("class", "triforce-band");
+      band.setAttribute("data-band", String(i));
+      band.setAttribute("x", "-2");
+      band.setAttribute("y", String(51 - 7 * i)); // 58 is the base, 7 per band
+      band.setAttribute("width", "76");
+      band.setAttribute("height", "7");
+      band.setAttribute("aria-hidden", "true");
+      group.appendChild(band);
+    }
+    elTriforce.appendChild(group);
   }
 
   // Accessible label for the quick-toggle heart button on a card.
@@ -766,9 +832,21 @@
     elProgressBar.setAttribute("aria-valuetext",
       count + " of " + total + " " + LBL.itemPlural + " collected (" + pct + "%)");
 
+    // The row's first hearts are the ones Link started with (game.startHearts)
+    // — always lit — and the rest fill with the collected pieces, so a
+    // collection without starting hearts still fills from index 0.
     var hearts = elHeartRow.children;
+    var startHearts = game.startHearts || 0;
     for (var i = 0; i < hearts.length; i++) {
-      hearts[i].classList.toggle("full", i < count);
+      hearts[i].classList.toggle("full", i < startHearts + count);
+    }
+
+    // The Triforce meter fills bottom-up: band i (0 = the base slice) lights
+    // with the i-th collected shard. Collections without the meter have no
+    // bands, so this is a no-op everywhere else.
+    var bands = elTriforce.querySelectorAll(".triforce-band");
+    for (var b = 0; b < bands.length; b++) {
+      bands[b].classList.toggle("full", b < count);
     }
 
     elStatsLabel.textContent = LBL.collection;
@@ -1119,8 +1197,12 @@
         });
       }
     }
-    // The mini heart tracker is only meaningful for heart-piece collections.
+    // The mini heart tracker is only meaningful for heart-piece collections,
+    // and the Triforce meter only for the Triforce of Wisdom collection.
+    // The meter is an SVG element, which has no .hidden property (that is
+    // HTMLElement-only), so toggle the attribute directly.
     elHeartRow.hidden = !game.heartRow;
+    elTriforce.toggleAttribute("hidden", !game.triforce);
     elGrid.setAttribute("aria-label", LBL.collection);
     elSearch.setAttribute("aria-label", "Search " + LBL.itemPlural);
   }
@@ -1211,6 +1293,7 @@
     syncFilterButtons();
     applyGameChrome();
     buildHeartRow();
+    buildTriforce();
     renderStats();
     renderGrid();
   }

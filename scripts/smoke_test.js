@@ -38,7 +38,7 @@ new Function("window", fs.readFileSync(path.join(web, "assets/js/data.js"), "utf
 const games = window.ZELDA_GAMES;
 if (!Array.isArray(games) || games.length < 2) fail("window.ZELDA_GAMES missing or malformed");
 
-const expectedCounts = { "alttp-heartpieces": 24, "tp-heartpieces": 45, "oot-heartpieces": 36, "alttp-upgrades": 18, "oot-skulltulas": 100, "oot-items": 55, "tww-heartpieces": 44, "tmc-heartpieces": 44, "tmc-items": 26, "tmc-scrolls": 8, "ss-heartpieces": 24, "albw-heartpieces": 28, "albw-maiamai": 100, "albw-upgrades": 20, "albw-items": 12 };
+const expectedCounts = { "zelda-shards": 8, "zelda-items": 25, "zelda-hearts": 13, "alttp-heartpieces": 24, "tp-heartpieces": 45, "oot-heartpieces": 36, "alttp-upgrades": 18, "oot-skulltulas": 100, "oot-items": 55, "tww-heartpieces": 44, "tmc-heartpieces": 44, "tmc-items": 26, "tmc-scrolls": 8, "ss-heartpieces": 24, "albw-heartpieces": 28, "albw-maiamai": 100, "albw-upgrades": 20, "albw-items": 12 };
 const gameIds = new Set();
 const groupTitles = new Map();
 const groupIcons = new Map();
@@ -51,13 +51,33 @@ for (const g of games || []) {
     "heartRow", "gameId", "gameTitle", "labels", "heartPieces"]) {
     if (!(f in g)) fail(`game ${g.id}: missing field "${f}"`);
   }
-  const expectedGameId = { "alttp-heartpieces": "alttp", "tp-heartpieces": "tp", "oot-heartpieces": "oot", "alttp-upgrades": "alttp", "oot-skulltulas": "oot", "oot-items": "oot", "tww-heartpieces": "tww", "tmc-heartpieces": "tmc", "tmc-items": "tmc", "tmc-scrolls": "tmc", "ss-heartpieces": "ss", "albw-heartpieces": "albw", "albw-maiamai": "albw", "albw-upgrades": "albw", "albw-items": "albw" };
+  const expectedGameId = { "zelda-shards": "zelda", "zelda-items": "zelda", "zelda-hearts": "zelda", "alttp-heartpieces": "alttp", "tp-heartpieces": "tp", "oot-heartpieces": "oot", "alttp-upgrades": "alttp", "oot-skulltulas": "oot", "oot-items": "oot", "tww-heartpieces": "tww", "tmc-heartpieces": "tmc", "tmc-items": "tmc", "tmc-scrolls": "tmc", "ss-heartpieces": "ss", "albw-heartpieces": "albw", "albw-maiamai": "albw", "albw-upgrades": "albw", "albw-items": "albw" };
   if (expectedGameId[g.id] !== undefined && g.gameId !== expectedGameId[g.id]) {
     fail(`game ${g.id}: expected game group "${expectedGameId[g.id]}", got "${g.gameId}"`);
   }
-  const expectedHeartRow = { "alttp-heartpieces": true, "tp-heartpieces": true, "oot-heartpieces": true, "alttp-upgrades": false, "oot-skulltulas": false, "oot-items": false, "tww-heartpieces": true, "tmc-heartpieces": true, "tmc-items": false, "tmc-scrolls": false, "ss-heartpieces": true, "albw-heartpieces": true, "albw-maiamai": false, "albw-upgrades": false, "albw-items": false };
+  const expectedHeartRow = { "zelda-shards": false, "zelda-items": false, "zelda-hearts": true, "alttp-heartpieces": true, "tp-heartpieces": true, "oot-heartpieces": true, "alttp-upgrades": false, "oot-skulltulas": false, "oot-items": false, "tww-heartpieces": true, "tmc-heartpieces": true, "tmc-items": false, "tmc-scrolls": false, "ss-heartpieces": true, "albw-heartpieces": true, "albw-maiamai": false, "albw-upgrades": false, "albw-items": false };
   if (expectedHeartRow[g.id] !== undefined && g.heartRow !== expectedHeartRow[g.id]) {
     fail(`game ${g.id}: expected heartRow ${expectedHeartRow[g.id]}, got ${g.heartRow}`);
+  }
+  // Hearts Link starts the game with (the original Legend of Zelda: 3). Only
+  // those collections declare startHearts; the heart row renders them first,
+  // always lit, ahead of the collectible pieces.
+  const expectedStartHearts = { "zelda-hearts": 3 };
+  if (expectedStartHearts[g.id] !== undefined) {
+    if (g.startHearts !== expectedStartHearts[g.id]) {
+      fail(`game ${g.id}: expected startHearts ${expectedStartHearts[g.id]}, got ${g.startHearts}`);
+    }
+  } else if (g.startHearts !== undefined) {
+    fail(`game ${g.id}: unexpected startHearts ${g.startHearts}`);
+  }
+  // Only the Triforce of Wisdom collection swaps the heart row for the
+  // Triforce meter: one golden triangle that fills up piece by piece.
+  if (g.id === "zelda-shards") {
+    if (g.triforce !== true) {
+      fail(`game ${g.id}: expected triforce true, got ${g.triforce}`);
+    }
+  } else if (g.triforce !== undefined) {
+    fail(`game ${g.id}: unexpected triforce ${g.triforce}`);
   }
   const prevTitle = groupTitles.get(g.gameId);
   if (prevTitle && prevTitle !== g.gameTitle) {
@@ -94,7 +114,7 @@ for (const g of games || []) {
       fail(`game ${g.id}: missing label "${f}"`);
     }
   }
-  const expectedPer = { "alttp-heartpieces": 4, "tp-heartpieces": 5, "oot-heartpieces": 4, "alttp-upgrades": null, "oot-skulltulas": null, "oot-items": null, "tww-heartpieces": 4, "tmc-heartpieces": 4, "tmc-items": null, "tmc-scrolls": null, "ss-heartpieces": 4, "albw-heartpieces": 4, "albw-maiamai": null, "albw-upgrades": null, "albw-items": null };
+  const expectedPer = { "zelda-shards": null, "zelda-items": null, "zelda-hearts": null, "alttp-heartpieces": 4, "tp-heartpieces": 5, "oot-heartpieces": 4, "alttp-upgrades": null, "oot-skulltulas": null, "oot-items": null, "tww-heartpieces": 4, "tmc-heartpieces": 4, "tmc-items": null, "tmc-scrolls": null, "ss-heartpieces": 4, "albw-heartpieces": 4, "albw-maiamai": null, "albw-upgrades": null, "albw-items": null };
   if (expectedPer[g.id] !== undefined && g.piecesPerContainer !== expectedPer[g.id]) {
     fail(`game ${g.id}: expected ${expectedPer[g.id]} pieces per container, got ${g.piecesPerContainer}`);
   }
