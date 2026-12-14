@@ -157,12 +157,167 @@ WORLD_LABELS = {
 # syncs with — extraction registers sync targets before parsing items.
 GAMES = [
     {
-        "id": "zelda-shards",
+        "id": "zelda-hearts",
         # The original Legend of Zelda (1986) opens the switcher — the first
-        # game in the series — with its three collections in the order
-        # Triforce Shards, Items, Heart Containers. Collections are grouped
-        # under a game for the two-tier switcher: "game_id" selects the game
-        # tab, "game_title" its label.
+        # game in the series — with its three collections in the order Heart
+        # Containers, Triforce Shards, Items. Collections are grouped under a
+        # game for the two-tier switcher: "game_id" selects the game tab,
+        # "game_title" its label.
+        "game_id": "zelda",
+        "game_title": "The Legend of Zelda",
+        # Defined collection: the wiki's Heart Containers page galleries the
+        # five secret containers only (the Second Quest renumbers them), so
+        # the eight boss containers are described from the dungeon pages here.
+        "parser": "defined",
+        # Every card carries its own in-game shot instead of one shared
+        # emblem: the boss-fight screenshot from the piece's dungeon page for
+        # the eight boss drops, the wiki's First Quest location screenshot for
+        # the five secrets (the "art" keys on the pieces below). Full-bleed
+        # renders, not centred sprites.
+        "sprite": False,
+        # The shots are native NES captures, so the lightbox keeps their
+        # pixels crisp when it scales them up.
+        "pixelated": True,
+        "title": "The Legend of Zelda — Heart Containers",
+        "title_logo": "assets/titles/zelda.webp",
+        "nav_icon": "assets/icons/zelda.png",
+        # Heart-container emblem beside the Heart Containers collection tab.
+        "collection_icon": "assets/icons/heartpiece.png",
+        "source": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers",
+        "pieces_per_container": None,
+        # Each container adds one heart on its own, so there are no sub-pieces
+        # to bundle — but the row still earns its keep: Link starts the game
+        # with three hearts, and the row shows his full sixteen-heart health
+        # filling up as the containers are collected.
+        "heart_row": True,
+        # Hearts Link carries from the outset. The heart row renders them
+        # first, always lit, ahead of the thirteen collectible containers.
+        "start_hearts": 3,
+        "labels": {
+            "item": "heart container",
+            "itemPlural": "heart containers",
+            "collection": "Heart Containers",
+        },
+        "world": None,
+        # The wiki counts 13 Heart Containers scattered across Hyrule:
+        # eight dropped by the Level 1–8 bosses, five hidden in secret
+        # First Quest locations. Captions are the First Quest ones — the
+        # Second Quest renumbers the same five.
+        "pieces": [
+            {
+                "location": "Level 1: The Eagle",
+                "art": "Aquamentus-Eagle-LoZ.png",
+                "url": "https://www.zeldadungeon.net/wiki/Level_1:_The_Eagle",
+                "description": "Defeat Aquamentus, the boss of Level 1: The "
+                               "Eagle, to claim its Heart Container.",
+            },
+            {
+                "location": "Level 2: The Moon",
+                "art": "Dodongo-Moon-LoZ.png",
+                "url": "https://www.zeldadungeon.net/wiki/Level_2:_The_Moon",
+                "description": "Defeat Dodongo, the boss of Level 2: The "
+                               "Moon, to claim its Heart Container.",
+            },
+            {
+                "location": "Level 3: The Manji",
+                "art": "Manhandla-Manji-LoZ.png",
+                "url": "https://www.zeldadungeon.net/wiki/Level_3:_The_Manji",
+                "description": "Defeat Manhandla, the boss of Level 3: The "
+                               "Manji, to claim its Heart Container.",
+            },
+            {
+                "location": "Level 4: The Snake",
+                "art": "Gleeok-Snake-LoZ.png",
+                "url": "https://www.zeldadungeon.net/wiki/Level_4:_The_Snake",
+                "description": "Defeat Gleeok, the boss of Level 4: The "
+                               "Snake, to claim its Heart Container.",
+            },
+            {
+                "location": "Level 5: The Lizard",
+                "art": "Digdogger-Lizard-LoZ.png",
+                "url": "https://www.zeldadungeon.net/wiki/Level_5:_The_Lizard",
+                "description": "Defeat Digdogger, the boss of Level 5: The "
+                               "Lizard, to claim its Heart Container.",
+            },
+            {
+                "location": "Level 6: The Dragon",
+                "art": "Gohma-Dragon-LoZ.png",
+                "url": "https://www.zeldadungeon.net/wiki/Level_6:_The_Dragon",
+                "description": "Defeat Gohma, the boss of Level 6: The "
+                               "Dragon, to claim its Heart Container.",
+            },
+            {
+                "location": "Level 7: The Demon",
+                "art": "Aquamentus-Demon-LoZ.png",
+                "url": "https://www.zeldadungeon.net/wiki/Level_7:_The_Demon",
+                "description": "Defeat Aquamentus, the boss of Level 7: The "
+                               "Demon, to claim its Heart Container.",
+            },
+            {
+                "location": "Level 8: The Lion",
+                "art": "Gleeok-Lion-LoZ.png",
+                "url": "https://www.zeldadungeon.net/wiki/Level_8:_The_Lion",
+                "description": "Defeat Gleeok, the boss of Level 8: The "
+                               "Lion, to claim its Heart Container.",
+            },
+            {
+                "location": "Southeast Sea",
+                "art": "LoZ_HC_001.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
+                "conditionText": "Acquire Bombs",
+                "description": "From the start screen head right four screens "
+                               "and use a bomb on the wall to reveal a cave. "
+                               "Enter and claim the Heart Container. If you "
+                               "need bombs, head right four more screens and "
+                               "up one screen, enter the cave, and purchase "
+                               "some for 20 Rupees.",
+            },
+            {
+                "location": "One screen north of Level 2: The Moon",
+                "art": "LoZ_HC_002.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
+                "conditionText": "Acquire Bombs",
+                "description": "From the start screen head right four screens, "
+                               "up five, and right one. Blast the right side "
+                               "of the large rock using a bomb to reveal this "
+                               "location. Inside you will find a Heart "
+                               "Container.",
+            },
+            {
+                "location": "One screen south of Level 1: The Eagle",
+                "art": "LoZ_HC_003.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
+                "conditionText": "Acquire the Blue or Red Candle",
+                "description": "From the start screen head right one screen, "
+                               "up three, and left one. Burn the fifth bush "
+                               "from the right using the Candle to reveal a "
+                               "staircase. You can purchase the Blue Candle "
+                               "from many shops, or alternatively you can "
+                               "obtain the Red Candle in Level 7: The Demon.",
+            },
+            {
+                "location": "Northeastern Sea",
+                "art": "LoZ_HC_004.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
+                "conditionText": "Acquire the Raft",
+                "description": "From the start screen head right eight "
+                               "screens, up four, and use the Raft to head up "
+                               "once more. Enter the cave here to claim the "
+                               "Heart Container.",
+            },
+            {
+                "location": "Eastern Sea",
+                "art": "LoZ_HC_005.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
+                "conditionText": "Acquire the Stepladder",
+                "description": "From the start screen head right eight screens "
+                               "and up two. Use the stepladder to climb to the "
+                               "Heart Container in the sea.",
+            },
+        ],
+    },
+    {
+        "id": "zelda-shards",
         "game_id": "zelda",
         "game_title": "The Legend of Zelda",
         # Defined collection: the wiki has no shard gallery to parse, so the
@@ -303,142 +458,11 @@ GAMES = [
             ],
             "Dungeon": ["Compass", "Dungeon Map", "Small Key"],
         },
-    },
-    {
-        "id": "zelda-hearts",
-        "game_id": "zelda",
-        "game_title": "The Legend of Zelda",
-        # Defined collection: the wiki's Heart Containers page galleries the
-        # five secret containers only (the Second Quest renumbers them), so
-        # the eight boss containers are described from the dungeon pages here.
-        "parser": "defined",
-        "art": "Heart-Container-LoZ-Art.png",
-        # The container artwork is a smooth render, not pixel art.
-        "pixelated": False,
-        "title": "The Legend of Zelda — Heart Containers",
-        "title_logo": "assets/titles/zelda.webp",
-        "nav_icon": "assets/icons/zelda.png",
-        # Heart-container emblem beside the Heart Containers collection tab.
-        "collection_icon": "assets/icons/heartpiece.png",
-        "source": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers",
-        "pieces_per_container": None,
-        # Each container adds one heart on its own, so there are no sub-pieces
-        # to bundle — but the row still earns its keep: Link starts the game
-        # with three hearts, and the row shows his full sixteen-heart health
-        # filling up as the containers are collected.
-        "heart_row": True,
-        # Hearts Link carries from the outset. The heart row renders them
-        # first, always lit, ahead of the thirteen collectible containers.
-        "start_hearts": 3,
-        "labels": {
-            "item": "heart container",
-            "itemPlural": "heart containers",
-            "collection": "Heart Containers",
-        },
-        "world": None,
-        # The wiki counts 13 Heart Containers scattered across Hyrule:
-        # eight dropped by the Level 1–8 bosses, five hidden in secret
-        # First Quest locations. Captions are the First Quest ones — the
-        # Second Quest renumbers the same five.
-        "pieces": [
-            {
-                "location": "Level 1: The Eagle",
-                "url": "https://www.zeldadungeon.net/wiki/Level_1:_The_Eagle",
-                "description": "Defeat Aquamentus, the boss of Level 1: The "
-                               "Eagle, to claim its Heart Container.",
-            },
-            {
-                "location": "Level 2: The Moon",
-                "url": "https://www.zeldadungeon.net/wiki/Level_2:_The_Moon",
-                "description": "Defeat Dodongo, the boss of Level 2: The "
-                               "Moon, to claim its Heart Container.",
-            },
-            {
-                "location": "Level 3: The Manji",
-                "url": "https://www.zeldadungeon.net/wiki/Level_3:_The_Manji",
-                "description": "Defeat Manhandla, the boss of Level 3: The "
-                               "Manji, to claim its Heart Container.",
-            },
-            {
-                "location": "Level 4: The Snake",
-                "url": "https://www.zeldadungeon.net/wiki/Level_4:_The_Snake",
-                "description": "Defeat Gleeok, the boss of Level 4: The "
-                               "Snake, to claim its Heart Container.",
-            },
-            {
-                "location": "Level 5: The Lizard",
-                "url": "https://www.zeldadungeon.net/wiki/Level_5:_The_Lizard",
-                "description": "Defeat Digdogger, the boss of Level 5: The "
-                               "Lizard, to claim its Heart Container.",
-            },
-            {
-                "location": "Level 6: The Dragon",
-                "url": "https://www.zeldadungeon.net/wiki/Level_6:_The_Dragon",
-                "description": "Defeat Gohma, the boss of Level 6: The "
-                               "Dragon, to claim its Heart Container.",
-            },
-            {
-                "location": "Level 7: The Demon",
-                "url": "https://www.zeldadungeon.net/wiki/Level_7:_The_Demon",
-                "description": "Defeat Aquamentus, the boss of Level 7: The "
-                               "Demon, to claim its Heart Container.",
-            },
-            {
-                "location": "Level 8: The Lion",
-                "url": "https://www.zeldadungeon.net/wiki/Level_8:_The_Lion",
-                "description": "Defeat Gleeok, the boss of Level 8: The "
-                               "Lion, to claim its Heart Container.",
-            },
-            {
-                "location": "Southeast Sea",
-                "url": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
-                "conditionText": "Acquire Bombs",
-                "description": "From the start screen head right four screens "
-                               "and use a bomb on the wall to reveal a cave. "
-                               "Enter and claim the Heart Container. If you "
-                               "need bombs, head right four more screens and "
-                               "up one screen, enter the cave, and purchase "
-                               "some for 20 Rupees.",
-            },
-            {
-                "location": "One screen north of Level 2: The Moon",
-                "url": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
-                "conditionText": "Acquire Bombs",
-                "description": "From the start screen head right four screens, "
-                               "up five, and right one. Blast the right side "
-                               "of the large rock using a bomb to reveal this "
-                               "location. Inside you will find a Heart "
-                               "Container.",
-            },
-            {
-                "location": "One screen south of Level 1: The Eagle",
-                "url": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
-                "conditionText": "Acquire the Blue or Red Candle",
-                "description": "From the start screen head right one screen, "
-                               "up three, and left one. Burn the fifth bush "
-                               "from the right using the Candle to reveal a "
-                               "staircase. You can purchase the Blue Candle "
-                               "from many shops, or alternatively you can "
-                               "obtain the Red Candle in Level 7: The Demon.",
-            },
-            {
-                "location": "Northeastern Sea",
-                "url": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
-                "conditionText": "Acquire the Raft",
-                "description": "From the start screen head right eight "
-                               "screens, up four, and use the Raft to head up "
-                               "once more. Enter the cave here to claim the "
-                               "Heart Container.",
-            },
-            {
-                "location": "Eastern Sea",
-                "url": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
-                "conditionText": "Acquire the Stepladder",
-                "description": "From the start screen head right eight screens "
-                               "and up two. Use the stepladder to climb to the "
-                               "Heart Container in the sea.",
-            },
-        ],
+        # Arrow and the Dungeon consumables stay in the tracked lists so they
+        # keep their id slots, but untracked drops them from the grid — an
+        # outright removal would shift every later id and remap saved
+        # progress onto the wrong piece.
+        "untracked": ["Arrow", "Compass", "Dungeon Map", "Small Key"],
     },
     {
         "id": "alttp-heartpieces",
@@ -1162,6 +1186,10 @@ GAMES = [
                 "Tornado Rod",
             ],
         },
+        # The Bow of Light's wiki icon is a 32px thumbnail — half the size of
+        # every other sprite on the card grid — so the card uses the larger
+        # render of the same art, loose in source/.
+        "art_overrides": {"Bow of Light": "Bow-of-light.png"},
         # The whole collection shares one section heading, so an "Items"
         # category tag would repeat the collection name on every card.
         "category_overrides": {"Items": None},
@@ -1613,7 +1641,16 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
     (exact, or through cfg["sync_aliases"] for singular/plural variants). A
     matched item reuses the paired piece's already-extracted sprite instead of
     copying a second copy of the image, and gains a "sync" reference so the
-    app can keep the two collections' progress in step."""
+    app can keep the two collections' progress in step.
+
+    cfg["untracked"] names tracked items that stay in the id sequence but are
+    never emitted: dropping a tracked item outright would shift every id after
+    it and remap saved progress onto the wrong piece, so a removed item keeps
+    its slot and simply produces no card.
+
+    cfg["art_overrides"] maps item headings to a loose artwork file in
+    source/ that replaces the page's figure — for items whose wiki icon is
+    too small next to the collection's larger renders."""
     start = raw.find('<div class="mw-content-ltr mw-parser-output"')
     if start == -1:
         sys.exit(f"{cfg['id']}: no parser-output div found — is this the right saved page?")
@@ -1675,10 +1712,17 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
     starts = [h["pos"] for h in heads]
     aliases = cfg.get("sync_aliases", {})
     rename = cfg.get("rename", {})
+    untracked = set(cfg.get("untracked", []))
     found = []
     produced: set[tuple[str, str]] = set()
     seen_slugs: set[str] = set()
+    next_id = 1
     for it in items:
+        if it["name"] in untracked:
+            # Counted for the id sequence, never emitted: the slot keeps the
+            # ids of every later item exactly where saved progress expects.
+            next_id += 1
+            continue
         after = [p for p in starts if p > it["end"]]
         chunk = body[it["end"]:after[0] if after else len(body)]
 
@@ -1695,7 +1739,12 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
             candidates.append(src_name)
         ns2 = [n for n in candidates if "OOTNS2" in n]
         src_name = ns2[0] if ns2 else (candidates[0] if candidates else None)
-        src_img = files_dir / src_name if src_name else None
+        # cfg["art_overrides"] swaps an item's artwork for a loose file in
+        # source/: the wiki's Bow of Light icon is a 32px thumbnail while the
+        # rest of the list carries ~800px renders, so a larger render of the
+        # same art sits loose in source/ and overrides the page's figure.
+        override = cfg.get("art_overrides", {}).get(it["name"])
+        src_img = SRC / override if override else (files_dir / src_name if src_name else None)
         if src_img is None or not src_img.exists():
             print(f"WARN: {cfg['id']}: image not saved locally for {it['name']!r}",
                   file=sys.stderr)
@@ -1742,7 +1791,7 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
             height = size[1] if size else None
 
         piece = {
-            "id": 0,  # assigned in page order once every item is kept
+            "id": next_id,
             "image": image,
             "imageWidth": width,
             "imageHeight": height,
@@ -1758,21 +1807,21 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
         }
         if partner:
             piece["sync"] = {"collection": cfg["sync_collection"], "id": partner["id"]}
+        next_id += 1
         found.append(piece)
 
     # Every tracked heading must have produced a piece; a skipped one means a
-    # broken image or description on the saved page.
+    # broken image or description on the saved page. Untracked names are
+    # excluded — they keep their id slot but never become cards.
     if cfg.get("tracked_sections"):
         wanted = {(section, name) for section, names in cfg["tracked_sections"].items()
-                  for name in names}
+                  for name in names if name not in untracked}
         missed = sorted(wanted - produced)
         if missed:
             sys.exit(f"{cfg['id']}: tracked item(s) produced no piece "
                      f"(missing image or description): "
                      f"{', '.join(f'{cat}/{name}' for cat, name in missed)}")
 
-    for n, piece in enumerate(found, start=1):
-        piece["id"] = n
     return found
 
 
@@ -2260,28 +2309,39 @@ def parse_defined_pieces(cfg: dict, hearts_dir: Path) -> list[dict]:
 
     The original Legend of Zelda's Triforce Shards and Heart Containers have
     no wiki gallery listing them, so their piece data lives directly in the
-    config and the wiki artwork for the collection sits as a loose file in
-    source/. That one artwork is copied into the collection's assets once and
-    shared by every card, the way the bottles sprite is.
+    config and the artwork sits as a loose file (or files) in source/. A
+    collection-level "art" is copied once and shared by every card, the way
+    the bottles sprite is; a piece-level "art" overrides it, the way the
+    Heart Containers give each card its own in-game shot.
 
     Each config entry supplies the card location, the full wiki url it links
     to (a dungeon page, or the gallery page plus its section anchor), and the
-    card prose; conditions and conditionText are optional and default empty.
+    card prose; conditions, conditionText and per-piece art are optional and
+    default empty / to the collection's art.
     """
-    art_src = SRC / cfg["art"]
-    if not art_src.exists():
-        sys.exit(f"{cfg['id']}: defined-collection artwork missing in source/: "
-                 f"{cfg['art']}")
-    dest_img = hearts_dir / art_src.name
-    shutil.copyfile(art_src, dest_img)
-    art_size = image_size(dest_img)
-    image_path = f"assets/hearts/{cfg['id']}/{dest_img.name}"
+    def card_art(name: str) -> tuple[str, tuple]:
+        """Copy one artwork file from source/ into the collection's assets."""
+        art_src = SRC / name
+        if not art_src.exists():
+            sys.exit(f"{cfg['id']}: defined-collection artwork missing in "
+                     f"source/: {name}")
+        dest_img = hearts_dir / name
+        shutil.copyfile(art_src, dest_img)
+        return f"assets/hearts/{cfg['id']}/{name}", image_size(dest_img)
 
+    copied: dict[str, tuple[str, tuple]] = {}
     pieces = []
     for n, entry in enumerate(cfg["pieces"], 1):
         if not entry.get("description"):
             sys.exit(f"{cfg['id']}: piece #{n} ({entry['location']!r}) has no "
                      f"description — fix the config")
+        art_name = entry.get("art") or cfg.get("art")
+        if not art_name:
+            sys.exit(f"{cfg['id']}: piece #{n} ({entry['location']!r}) carries "
+                     f"no artwork — fix the config")
+        if art_name not in copied:
+            copied[art_name] = card_art(art_name)
+        image_path, art_size = copied[art_name]
         pieces.append({
             "id": n,
             "image": image_path,
@@ -2294,7 +2354,7 @@ def parse_defined_pieces(cfg: dict, hearts_dir: Path) -> list[dict]:
             "world": None,
             "category": entry.get("category"),
             "description": entry["description"],
-            "sprite": True,
+            "sprite": bool(cfg.get("sprite", True)),
             "pixelated": bool(cfg.get("pixelated", False)),
         })
     return pieces

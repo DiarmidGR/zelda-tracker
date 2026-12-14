@@ -38,7 +38,7 @@ new Function("window", fs.readFileSync(path.join(web, "assets/js/data.js"), "utf
 const games = window.ZELDA_GAMES;
 if (!Array.isArray(games) || games.length < 2) fail("window.ZELDA_GAMES missing or malformed");
 
-const expectedCounts = { "zelda-shards": 8, "zelda-items": 25, "zelda-hearts": 13, "alttp-heartpieces": 24, "tp-heartpieces": 45, "oot-heartpieces": 36, "alttp-upgrades": 18, "oot-skulltulas": 100, "oot-items": 55, "tww-heartpieces": 44, "tmc-heartpieces": 44, "tmc-items": 26, "tmc-scrolls": 8, "ss-heartpieces": 24, "albw-heartpieces": 28, "albw-maiamai": 100, "albw-upgrades": 20, "albw-items": 12 };
+const expectedCounts = { "zelda-shards": 8, "zelda-items": 21, "zelda-hearts": 13, "alttp-heartpieces": 24, "tp-heartpieces": 45, "oot-heartpieces": 36, "alttp-upgrades": 18, "oot-skulltulas": 100, "oot-items": 55, "tww-heartpieces": 44, "tmc-heartpieces": 44, "tmc-items": 26, "tmc-scrolls": 8, "ss-heartpieces": 24, "albw-heartpieces": 28, "albw-maiamai": 100, "albw-upgrades": 20, "albw-items": 12 };
 const gameIds = new Set();
 const groupTitles = new Map();
 const groupIcons = new Map();

@@ -1010,8 +1010,8 @@ assert(cards().length === 45, "hashchange to #tp-heartpieces renders the Twiligh
 // Unknown ids fall back to the first game and the hash self-heals.
 locationStub.hash = "#not-a-game";
 windowHandlers.hashchange.forEach((fn) => fn());
-assert(cards().length === 8, "unknown hash falls back to the first game");
-assert(locationStub.hash === "#zelda-shards", "unknown hash is normalised to the fallback selection");
+assert(cards().length === 13, "unknown hash falls back to the first game");
+assert(locationStub.hash === "#zelda-hearts", "unknown hash is normalised to the fallback selection");
 
 // A fresh load with a hash wins over the remembered selection.
 store["zelda-tracker-game"] = "tp-heartpieces";
@@ -1714,27 +1714,79 @@ assert(logo.getAttribute("src") === "assets/titles/zelda.webp" &&
   logo.alt === "The Legend of Zelda" && logo.hidden === false,
   "header logo shows the original Legend of Zelda artwork");
 
-// Three collections in order: Triforce Shards, Items, Heart Containers
+// Three collections in order: Heart Containers, Triforce Shards, Items
 const zeldaTabs = byId["collection-switch"].children;
 assert(zeldaTabs.length === 3 &&
   zeldaTabs.map((b) => b.dataset.collection).join(",") ===
-    "zelda-shards,zelda-items,zelda-hearts",
-  "Zelda offers Triforce Shards + Items + Heart Containers in order");
+    "zelda-hearts,zelda-shards,zelda-items",
+  "Zelda offers Heart Containers + Triforce Shards + Items in order");
 assert(zeldaTabs[0].classList.contains("active"),
-  "Triforce Shards tab active by default for Zelda");
-assert(zeldaTabs[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/triforce.png",
-  "Triforce Shards tab shows the full-Triforce emblem");
-assert(zeldaTabs[1].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/items.png",
-  "Items tab shows the items emblem");
-assert(zeldaTabs[2].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
+  "Heart Containers tab active by default for Zelda");
+assert(zeldaTabs[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
   "Heart Containers tab shows the heart-container emblem");
+assert(zeldaTabs[1].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/triforce.png",
+  "Triforce Shards tab shows the full-Triforce emblem");
+assert(zeldaTabs[2].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/items.png",
+  "Items tab shows the items emblem");
 
-// Plain-count collection: no heart row, no world filter
-assert(byId["heart-row"].hidden === true, "heart row hidden for a plain count collection");
+// Heart Containers: the default collection — 13 plain containers, boss drops
+// then First Quest secrets
+assert(cards().length === 13, "Heart Containers grid renders 13 containers");
+assert(byId["result-count"].textContent === "Showing all 13 heart containers",
+  "result count uses the heart containers plural label");
 assert(byId["world-filter"].hidden === true, "world filter hidden for Zelda");
+assert(byId["triforce"].hidden === true, "Triforce meter hidden outside the shard collection");
+
+// Heart row: Link's full health — the 3 hearts he starts the game with plus
+// the 13 collectible containers, laid out 8 across
+assert(byId["heart-row"].hidden === false && byId["heart-row"].children.length === 16,
+  "Zelda heart row renders 16 mini-hearts — 3 starting hearts plus 13 containers");
+assert(byId["heart-row"].style.gridTemplateColumns === "repeat(8, auto)",
+  "Zelda heart row lays out 8 hearts per row");
+
+const zeldaRow = byId["heart-row"].children;
+assert([0, 1, 2].every((i) => zeldaRow[i].classList.contains("full")) &&
+  zeldaRow.slice(3).every((h) => !h.classList.contains("full")),
+  "the 3 starting hearts are lit and every container heart starts dark");
+
+// Boss cards carry their dungeon's boss-fight screenshot — a full-bleed
+// NES capture, not the old shared emblem and not a centred sprite
+const heartThumb = cards()[0].querySelector(".card-thumb")
+  .children.find((c) => c.tagName === "IMG");
+assert(heartThumb.src === "assets/hearts/zelda-hearts/Aquamentus-Eagle-LoZ.png",
+  "first container card shows its dungeon's boss-fight screenshot");
+assert(!cards()[0].querySelector(".card-thumb").classList.contains("sprite"),
+  "container screenshots render full-bleed, not as centred sprites");
+assert(heartThumb.classList.contains("pixelated"),
+  "NES container screenshots keep the pixelated treatment");
+assert(cards()[0].querySelector(".card-loc").textContent === "Level 1: The Eagle",
+  "first container is the Level 1 boss drop");
+cards()[0].click();
+assert(byId["lightbox-conds"].hidden === true,
+  "boss container lightbox hides the conditions section");
+byId["lightbox-close"].click();
+
+// Secret heart #9: the wiki's First Quest caption and condition
+assert(cards()[8].querySelector(".card-loc").textContent === "Southeast Sea",
+  "first secret container keeps its wiki location caption");
+assert(cards()[8].querySelector(".card-cond").textContent === "Acquire Bombs",
+  "secret container card shows its condition text");
+cards()[8].click();
+assert(byId["lightbox-conds"].children[0]?.textContent === "Acquire Bombs",
+  "secret container lightbox lists the wiki condition");
+byId["lightbox-close"].click();
+
+// Collecting a container lights the next heart in the row; the 3 starting
+// hearts stay lit underneath
+cards()[0].querySelector(".card-heart").click();
+assert(zeldaRow[3].classList.contains("full") &&
+  !zeldaRow[4].classList.contains("full"),
+  "collecting a container lights the next heart in the row");
 
 // Triforce meter: stands in for the heart row on the shard collection —
 // one golden triangle, built from eight clipped fill bands, starting empty.
+zeldaTabs[1].click();
+assert(byId["heart-row"].hidden === true, "heart row hidden for the shard collection");
 const triforceBands = () => byId["triforce"].querySelectorAll(".triforce-band");
 assert(byId["triforce"].hidden === false, "Triforce meter shown for the shard collection");
 assert(triforceBands().length === 8, "Triforce meter built from 8 fill bands");
@@ -1775,67 +1827,19 @@ assert(triforceBands()[0].classList.contains("full") &&
   "the first collected shard lights the Triforce's bottom band");
 byId["lightbox-close"].click();
 
-// Items collection: 25 collectibles, each tagged with its wiki section
-zeldaTabs[1].click();
+// Items collection: 21 collectibles — Arrow and the Dungeon consumables are
+// untracked — each tagged with its wiki section
+zeldaTabs[2].click();
 assert(byId["triforce"].hidden === true, "Triforce meter hidden outside the shard collection");
 assert(byId["heart-row"].hidden === true, "heart row stays hidden for the items collection");
-assert(cards().length === 25, "Items grid renders 25 collectibles");
-assert(byId["result-count"].textContent === "Showing all 25 items",
+assert(cards().length === 21, "Items grid renders 21 collectibles");
+assert(byId["result-count"].textContent === "Showing all 21 items",
   "result count uses the lowercase items plural");
 assert(cards().every((c) => {
   const tags = c.querySelectorAll(".tag");
   return tags.length === 1 &&
-    (tags[0].textContent === "Equipment" || tags[0].textContent === "Inventory" ||
-     tags[0].textContent === "Dungeon");
-}), "every item card carries an Equipment, Inventory or Dungeon category tag");
-
-// Heart Containers: 13 plain containers — boss drops, then First Quest secrets
-zeldaTabs[2].click();
-assert(cards().length === 13, "Heart Containers grid renders 13 containers");
-assert(byId["result-count"].textContent === "Showing all 13 heart containers",
-  "result count uses the heart containers plural label");
-
-// Heart row: Link's full health — the 3 hearts he starts the game with plus
-// the 13 collectible containers, laid out 8 across
-assert(byId["heart-row"].hidden === false && byId["heart-row"].children.length === 16,
-  "Zelda heart row renders 16 mini-hearts — 3 starting hearts plus 13 containers");
-assert(byId["heart-row"].style.gridTemplateColumns === "repeat(8, auto)",
-  "Zelda heart row lays out 8 hearts per row");
-
-const zeldaRow = byId["heart-row"].children;
-assert([0, 1, 2].every((i) => zeldaRow[i].classList.contains("full")) &&
-  zeldaRow.slice(3).every((h) => !h.classList.contains("full")),
-  "the 3 starting hearts are lit and every container heart starts dark");
-
-const heartThumb = cards()[0].querySelector(".card-thumb")
-  .children.find((c) => c.tagName === "IMG");
-assert(heartThumb.src === "assets/hearts/zelda-hearts/Heart-Container-LoZ-Art.png",
-  "container card shows the shared wiki artwork");
-assert(!heartThumb.classList.contains("pixelated"),
-  "container artwork skips the pixelated treatment");
-assert(cards()[0].querySelector(".card-loc").textContent === "Level 1: The Eagle",
-  "first container is the Level 1 boss drop");
-cards()[0].click();
-assert(byId["lightbox-conds"].hidden === true,
-  "boss container lightbox hides the conditions section");
-byId["lightbox-close"].click();
-
-// Secret heart #9: the wiki's First Quest caption and condition
-assert(cards()[8].querySelector(".card-loc").textContent === "Southeast Sea",
-  "first secret container keeps its wiki location caption");
-assert(cards()[8].querySelector(".card-cond").textContent === "Acquire Bombs",
-  "secret container card shows its condition text");
-cards()[8].click();
-assert(byId["lightbox-conds"].children[0]?.textContent === "Acquire Bombs",
-  "secret container lightbox lists the wiki condition");
-byId["lightbox-close"].click();
-
-// Collecting a container lights the next heart in the row; the 3 starting
-// hearts stay lit underneath
-cards()[0].querySelector(".card-heart").click();
-assert(zeldaRow[3].classList.contains("full") &&
-  !zeldaRow[4].classList.contains("full"),
-  "collecting a container lights the next heart in the row");
+    (tags[0].textContent === "Equipment" || tags[0].textContent === "Inventory");
+}), "every item card carries an Equipment or Inventory category tag");
 
 if (failures) { console.error(`\n${failures} failure(s)`); process.exit(1); }
 console.log("\nAll DOM tests passed.");
