@@ -154,6 +154,59 @@
     });
   }
 
+  // Pieces that derive their collected state from another collection's
+  // total carry a "countSync" reference (ALBW's Great Spin Attack unlocks
+  // once all 100 Maiamai are collected). The state is computed from the
+  // referenced collection — never stored or toggled by hand — so the UI
+  // explains the lock instead of offering a control.
+  function countSyncInfo(piece) {
+    var ref = piece && piece.countSync;
+    if (!ref) return null;
+    var g = findGame(ref.collection);
+    if (!g) return null;
+    return { game: g, count: ref.count };
+  }
+
+  // How many of a collection's pieces are collected, read from its store.
+  // Saves always write the store before anything derives from it, so the
+  // store is the single source of truth here.
+  function countCollectedIn(g) {
+    var stored = readStore(g);
+    var valid = {};
+    g.heartPieces.forEach(function (p) { valid[p.id] = true; });
+    var n = 0;
+    stored.forEach(function (id) { if (valid[id] === true) n++; });
+    return n;
+  }
+
+  function countSyncMet(piece) {
+    var info = countSyncInfo(piece);
+    if (!info) return false;
+    return countCollectedIn(info.game) >= info.count;
+  }
+
+  // Mirror a just-saved collection onto the derived state of every
+  // count-synced piece anywhere that points at it: collecting the 100th
+  // Maiamai marks Great Spin Attack collected in the Upgrades store, and
+  // falling back below the threshold clears it again. Derived pieces are
+  // never hand-toggled, so the mirror only ever writes the derived value.
+  function mirrorCountSources(saved) {
+    GAMES.forEach(function (g) {
+      if (g.id === saved.id) return;
+      var store = null;
+      var changed = false;
+      g.heartPieces.forEach(function (p) {
+        var ref = p.countSync;
+        if (!ref || ref.collection !== saved.id) return;
+        if (store === null) store = readStore(g);
+        if (countCollectedIn(saved) >= ref.count) store.add(p.id);
+        else store.delete(p.id);
+        changed = true;
+      });
+      if (changed) writeStore(g, store);
+    });
+  }
+
   function loadCollected(g) {
     var kept = new Set();
     try {
@@ -173,6 +226,15 @@
       if (!partner || kept.has(p.id)) return;
       if (readStore(partner.game).has(partner.piece.id)) kept.add(p.id);
     });
+    // Count-synced pieces derive from the referenced collection's total
+    // rather than from this store: collected exactly when that collection
+    // has reached the threshold, and removed when it has not — however the
+    // store may have been written before the pairing existed.
+    g.heartPieces.forEach(function (p) {
+      if (!p.countSync) return;
+      if (countSyncMet(p)) kept.add(p.id);
+      else kept.delete(p.id);
+    });
     // Pieces given by default count as collected no matter what the store
     // holds — the store only ever carries progress the player made, so old
     // saves and exports alike pick the defaults up from here.
@@ -183,6 +245,7 @@
   function saveCollected() {
     writeStore(game, collected);
     mirrorSyncedIds(collected);
+    mirrorCountSources(game); // derived pieces follow the just-saved collection's total
     queueSyncDiff(); // no-op for guests; queues the deltas a signed-in visitor just made
     flushQueue();
     updateCollectionCounts();
@@ -432,13 +495,16 @@
     return Math.round((count / total) * 100);
   }
 
-  // Light/dark world tag; shared by the card and lightbox renderers.
-  // Returns null for games without a world dimension.
+  // World tag; shared by the card and lightbox renderers. The label comes
+  // from the game's "worlds" map (Light World / Dark World for ALttP,
+  // Hyrule / Lorule for ALBW); games without a world dimension return null.
   function worldTag(piece) {
     if (!piece.world) return null;
     var span = document.createElement("span");
     span.className = "tag " + piece.world;
-    span.textContent = piece.world === "light" ? "Light World" : "Dark World";
+    var worlds = game.worlds || {};
+    span.textContent = worlds[piece.world] ||
+      (piece.world === "light" ? "Light World" : "Dark World");
     return span;
   }
 
@@ -556,10 +622,11 @@
 
     // Quick-toggle heart in the corner: marks the piece collected without
     // opening the lightbox. stopPropagation keeps the card's own click
-    // (open details) from firing. Given-by-default pieces get no heart at
-    // all — they can never be toggled, so the control would be a dead
-    // affordance; the card still reads collected through its state classes.
-    if (!defaultIds.has(piece.id)) {
+    // (open details) from firing. Given-by-default and count-synced pieces
+    // get no heart at all — they can never be toggled, so the control would
+    // be a dead affordance; the card still reads its state through the
+    // collected class and aria-label.
+    if (!defaultIds.has(piece.id) && !piece.countSync) {
       var heart = document.createElement("button");
       heart.type = "button";
       heart.className = "card-heart";
@@ -714,6 +781,9 @@
   function togglePiece(id) {
     // Given-by-default pieces are fixed: always collected, never toggleable.
     if (defaultIds.has(id)) return;
+    // Count-synced pieces derive from another collection's total — there is
+    // nothing to toggle here; the referenced collection decides.
+    if (pieceById.get(id) && pieceById.get(id).countSync) return;
     if (collected.has(id)) collected.delete(id);
     else collected.add(id);
     saveCollected();
@@ -802,7 +872,20 @@
   function updateLightboxToggle() {
     var isCollected = collected.has(lightboxPiece.id);
     var isDefault = defaultIds.has(lightboxPiece.id);
+    var sync = countSyncInfo(lightboxPiece);
     // Given-by-default pieces state the fact instead of offering an action.
+    // Count-synced pieces explain their lock the same way: the referenced
+    // collection decides, so the button reads "Locked — collect N …" until
+    // the total is reached and "Collected — all N …" once it is.
+    if (sync) {
+      var plural = (sync.game.labels && sync.game.labels.itemPlural) || "items";
+      elLbToggle.textContent = isCollected
+        ? "\u2713 Collected \u2014 all " + sync.count + " " + plural
+        : "\u2661 Locked \u2014 collect " + sync.count + " " + plural;
+      elLbToggle.setAttribute("aria-pressed", String(isCollected));
+      elLbToggle.setAttribute("aria-disabled", "true");
+      return;
+    }
     elLbToggle.textContent = isDefault
       ? "\u2713 Collected \u2014 given by default"
       : (isCollected
@@ -1019,6 +1102,23 @@
     elCompleteText.textContent =
       "All " + total + " " + LBL.collection + " collected \u2014 every last one is yours!";
     elWorldFilter.hidden = !hasWorld;
+    // Relabel the two world buttons from the game's worlds map: they are
+    // static markup (Light World / Dark World), and a game that splits its
+    // pieces across differently named worlds (ALBW: Hyrule / Lorule) takes
+    // the map's values in order. Without a worlds map the buttons keep the
+    // light/dark labels — and where there are no worlds at all the filter
+    // is hidden, so their labels never matter.
+    if (hasWorld) {
+      var values = game.worlds ? Object.keys(game.worlds) : ["light", "dark"];
+      var sides = worldButtons.filter(function (b) { return b.dataset.world !== "all"; });
+      if (values.length === sides.length) {
+        sides.forEach(function (b, i) {
+          b.dataset.world = values[i];
+          b.textContent = (game.worlds && game.worlds[values[i]]) ||
+            (values[i] === "light" ? "Light World" : "Dark World");
+        });
+      }
+    }
     // The mini heart tracker is only meaningful for heart-piece collections.
     elHeartRow.hidden = !game.heartRow;
     elGrid.setAttribute("aria-label", LBL.collection);
@@ -1141,7 +1241,12 @@
   });
 
   elBtnAll.addEventListener("click", function () {
-    PIECES.forEach(function (p) { collected.add(p.id); });
+    PIECES.forEach(function (p) {
+      // Count-synced pieces derive from another collection's total and are
+      // never marked by hand — "mark all" skips them, exactly like the
+      // per-piece toggle refuses them.
+      if (!p.countSync) collected.add(p.id);
+    });
     saveCollected();
     renderStats();
     renderGrid();
