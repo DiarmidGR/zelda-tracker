@@ -4,12 +4,18 @@ Extract collectibles from the saved Zelda Dungeon wiki pages in source/
 into frontend/assets/js/data.js (as window.ZELDA_GAMES), and copy the
 images into frontend/assets/hearts/<game-id>/.
 
-Ten page layouts are supported (per-game "parser" setting):
+Eleven page layouts are supported (per-game "parser" setting):
   - "gallery"      — heart-piece pages: one <li class="gallerybox"> per piece
                      with "Location: ... Conditions: ... Heart Piece #N: ..." text.
                      Only boxes inside the page's "Locations" section count, so
                      map galleries that reuse the heart image naming (Skyward
                      Sword's "Location Maps") never collide with piece ids.
+  - "poe-gallery"  — the Twilight Princess Poe Souls page: one
+                     <li class="gallerybox"> per Imp Poe soul under the
+                     "Poe Soul Locations" gallery, captioned "Location: ...
+                     Conditions: ... Poe Soul #N: ...". The page's later
+                     "Location Maps" gallery reuses the soul numbering, so
+                     only boxes between the two h2 headings count.
   - "sections"     — the Upgrades page: each upgrade is an h2/h3 heading followed
                      by a sprite <figure> and description paragraphs
   - "oot-sections" — the OoT (Switch 2) heart-piece page: one h3 "Heart Piece
@@ -1562,7 +1568,9 @@ GAMES = [
         "id": "tp-heartpieces",
         "game_id": "tp",
         "game_title": "Twilight Princess",
-        "html_glob": "Twilight Princess*.html",
+        # Narrowed from "Twilight Princess*.html" once the Poe Souls page
+        # joined source/ — both pages start with the game's name.
+        "html_glob": "Twilight Princess Heart Pieces*.html",
         "parser": "gallery",
         "title": "Twilight Princess",
         "title_logo": "assets/titles/tp.webp",
@@ -1576,6 +1584,35 @@ GAMES = [
             "item": "heart piece",
             "itemPlural": "heart pieces",
             "collection": "Heart Pieces",
+        },
+        # Twilight Princess pieces are not split across two worlds; the game
+        # has no world filter dimension.
+        "world": None,
+    },
+    {
+        "id": "tp-poes",
+        "game_id": "tp",
+        "game_title": "Twilight Princess",
+        "html_glob": "Twilight Princess Poe Souls*.html",
+        "parser": "poe-gallery",
+        "title": "Twilight Princess — Poe Souls",
+        # Same game as the heart-pieces collection, so the header keeps the
+        # same title artwork and the switcher tab keeps the same emblem.
+        "title_logo": "assets/titles/tp.webp",
+        "nav_icon": "assets/icons/tp.png",
+        # Ghost-Poe emblem beside the Poe Souls collection tab — a Poe from
+        # the wiki, the same creature the Imp Poes are.
+        "collection_icon": "assets/icons/poe.png",
+        "source": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Poe_Souls",
+        # The 60 Imp Poe souls are not grouped into heart containers, so
+        # there is no pieces-per-container math for this collection.
+        "pieces_per_container": None,
+        # No heart-piece tracker for the Poe Souls list.
+        "heart_row": False,
+        "labels": {
+            "item": "Poe Soul",
+            "itemPlural": "Poe Souls",
+            "collection": "Poe Souls",
         },
         # Twilight Princess pieces are not split across two worlds; the game
         # has no world filter dimension.
@@ -2067,6 +2104,108 @@ def parse_gallery_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path)
             "conditionText": "" if conditions_raw.strip().lower() in ("none", "")
                              else conditions_raw,
             "world": world_map.get(piece_num) if world_map else None,
+            "category": None,
+            "description": description,
+        })
+
+    pieces.sort(key=lambda p: p["id"])
+    return pieces
+
+
+def parse_poe_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path) -> list[dict]:
+    """Twilight Princess Poe Souls page: one <li class="gallerybox"> per Imp
+    Poe soul under the "Poe Soul Locations" gallery, captioned "Location: ...
+    Conditions: ... Poe Soul #N: ...".
+
+    Like the heart-piece parser, only the piece gallery counts: the page's
+    later "Location Maps" section is a gallery of map thumbnails captioned
+    "Poe Soul #N" that reuse the soul numbering, so boxes outside the
+    "Poe Soul Locations" section are sliced away before parsing. Several
+    souls share one screenshot (e.g. PoeSoul3.jpg covers #3–5); each piece
+    still gets its own copy under the collection's hearts dir."""
+    loc = None
+    for m in re.finditer(r'<h2[^>]*>(.*?)</h2>', raw, re.S):
+        if strip_tags(m.group(1)).startswith("Poe Soul Locations"):
+            loc = m
+            break
+    if loc is None:
+        sys.exit(f"{cfg['id']}: no 'Poe Soul Locations' section found — "
+                 f"is this the right saved page?")
+    nxt = re.search(r'<h2[^>]*>', raw[loc.end():])
+    section = raw[loc.start():loc.end() + (nxt.start() if nxt else len(raw))]
+
+    boxes = re.findall(r'<li class="gallerybox".*?</li>', section, re.S)
+    if not boxes:
+        sys.exit(f"{cfg['id']}: no gallery boxes found — is this the right saved page?")
+
+    pieces = []
+    seen_nums: set[int] = set()
+    for box in boxes:
+        # The box's thumbnail image, e.g. 400px-PoeSoul1.jpg — resolve it
+        # inside the saved _files dir. The caption, not the file name, is
+        # what identifies the piece: shared screenshots (PoeSoul2728.jpg
+        # for #27 and #28) break one-file-per-piece.
+        img_m = re.search(r'<img[^>]+src="[^"]*?/([^"/]+\.(?:png|jpe?g))"', box, re.I)
+        gt_m = re.search(r'<div class="gallerytext".*?>(.*)</div></div></li>', box, re.S)
+        if not img_m or not gt_m:
+            continue
+
+        src_name = img_m.group(1)
+        text = strip_tags(gt_m.group(1))
+
+        src_img = files_dir / src_name
+        if not src_img.exists():
+            print(f"WARN: {cfg['id']}: image not saved locally: {src_name}",
+                  file=sys.stderr)
+            continue
+
+        m = re.match(
+            r"Location:\s*(.*?)\s*Conditions:\s*(.*?)\s*Poe Soul #(\d+):\s*(.*)$",
+            text,
+        )
+        if not m:
+            print(f"WARN: {cfg['id']}: could not parse box for image {src_name}",
+                  file=sys.stderr)
+            continue
+
+        location, conditions_raw, piece_num, description = m.groups()
+        piece_num = int(piece_num)
+        if piece_num in seen_nums:
+            sys.exit(f"{cfg['id']}: duplicate Poe Soul #{piece_num} — "
+                     f"fix the saved page")
+        seen_nums.add(piece_num)
+
+        # Location link: first anchor inside the Location paragraph. The Poe
+        # page stores relative /wiki/... hrefs, so absolutize them the way
+        # the A Link Between Worlds parser does.
+        loc_p = re.search(r"<b>Location</b>:\s*(.*?)</p>", box, re.S)
+        location_url = None
+        if loc_p:
+            a = re.search(r'<a[^>]+href="([^"]+)"', loc_p.group(1))
+            if a:
+                location_url = absolute_wiki_url(a.group(1))
+
+        ext = src_img.suffix.lower()
+        dest_img = hearts_dir / f"poe-{piece_num:02d}{ext}"
+        shutil.copyfile(src_img, dest_img)
+        size = image_size(dest_img)
+
+        conditions = parse_conditions(conditions_raw)
+        pieces.append({
+            "id": piece_num,
+            "image": f"assets/hearts/{cfg['id']}/poe-{piece_num:02d}{ext}",
+            "imageWidth": size[0] if size else None,
+            "imageHeight": size[1] if size else None,
+            "location": location,
+            "locationUrl": location_url,
+            "conditions": conditions,
+            # The wiki writes "None" for souls with no requirement; the UI
+            # reads an empty conditionText as "no conditions", so drop the
+            # placeholder instead of printing it on cards and in the lightbox.
+            "conditionText": "" if conditions_raw.strip().lower() in ("none", "")
+                             else conditions_raw,
+            # Twilight Princess has no world split.
+            "world": None,
             "category": None,
             "description": description,
         })
@@ -3391,6 +3530,8 @@ def extract_game(cfg: dict, registry: dict) -> dict:
 
         if parser == "gallery":
             pieces = parse_gallery_pieces(cfg, raw, files_dir, hearts_dir)
+        elif parser == "poe-gallery":
+            pieces = parse_poe_pieces(cfg, raw, files_dir, hearts_dir)
         elif parser == "sections":
             pieces = parse_section_pieces(cfg, raw, files_dir, hearts_dir)
         elif parser == "oot-sections":

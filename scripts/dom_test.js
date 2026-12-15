@@ -1,14 +1,15 @@
 // DOM smoke test: loads app.js against a minimal DOM shim and exercises
 // rendering, filtering, toggling, persistence, game switching, and
-// mark-all/reset across twenty-one of the twenty-five collections: the
+// mark-all/reset across twenty-two of the twenty-six collections: the
 // original Legend of Zelda's Heart Containers, Triforce Shards and Items,
 // the ALttP, OoT, TWW, Minish Cap, Twilight Princess and Skyward Sword
 // heart-piece lists, the ALttP, OoT, ALBW and Minish Cap Upgrades and
 // Items lists (including the progress sync between the paired
 // Upgrades/Items collections and the Maiamai-derived Great Spin Attack),
-// the OoT Gold Skulltulas, the Minish Cap Tiger Scrolls and the ALBW
-// Maiamai. The four remaining Wind Waker tabs — Triforce Shards, Treasure
-// Charts, Items and Upgrades — are covered by their switcher assertions.
+// the OoT Gold Skulltulas, the Twilight Princess Poe Souls, the Minish Cap
+// Tiger Scrolls and the ALBW Maiamai. The four remaining Wind Waker tabs —
+// Triforce Shards, Treasure Charts, Items and Upgrades — are covered by
+// their switcher assertions.
 // Also covered: URL-hash selection mirroring, the status filter surviving
 // collection and game switches, the fixed site title, and the pre-rename
 // collection-id migration.
@@ -351,11 +352,14 @@ assert(byId["complete-banner"].hidden === true, "banner hidden after reset");
 
 gameButtons[5].click(); // Twilight Princess
 
-assert(byId["collection-switch"].children.length === 1 &&
-  byId["collection-switch"].children[0].dataset.collection === "tp-heartpieces",
-  "TP collection switcher shows only the Heart Pieces tab");
+assert(byId["collection-switch"].children.length === 2 &&
+  byId["collection-switch"].children[0].dataset.collection === "tp-heartpieces" &&
+  byId["collection-switch"].children[1].dataset.collection === "tp-poes",
+  "TP collection switcher shows Heart Pieces + Poe Souls tabs");
 assert(byId["collection-switch"].children[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
   "TP Heart Pieces tab shows the heart-container emblem");
+assert(byId["collection-switch"].children[1].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/poe.png",
+  "TP Poe Souls tab shows the ghost-Poe emblem");
 
 assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker across game switches");
 assert(logo.getAttribute("src") === "assets/titles/tp.webp", "header logo switches to TP artwork");
@@ -429,6 +433,97 @@ assert(store["zelda-tracker-collected"] === undefined, "legacy storage key remov
 assert(store["zelda-tracker-game"] === "tp-heartpieces", "reload restores last selected game");
 assert(cards().length === 45, "reload renders TP grid");
 assert(byId["count-collected"].textContent === "1", "reload reads persisted TP progress");
+
+/* ------------------------------------------------------------------ *
+ * Twilight Princess — Poe Souls                                       *
+ * ------------------------------------------------------------------ */
+
+// The 60 Imp Poe souls live on their own wiki page (a single gallery of
+// screenshots captioned with location, conditions and walkthrough text).
+// The collection pairs with nothing, so its toggle touches no other store.
+const TP_POES_KEY = "zelda-tracker-collected:tp-poes";
+const poeBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "tp-poes");
+assert(poeBtn !== undefined && poeBtn.querySelector(".tab-label").textContent === "Poe Souls",
+  "TP collection switcher offers the Poe Souls tab");
+assert(poeBtn.querySelector(".tab-count").textContent === "0/60",
+  "the Poe Souls tab counts zero of sixty");
+poeBtn.click();
+
+assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker for the Poe Souls");
+assert(logo.getAttribute("src") === "assets/titles/tp.webp",
+  "header logo keeps TP artwork for its Poe Souls tab");
+assert(cards().length === 60, "Poe Souls grid renders 60 cards");
+assert(byId["heart-row"].hidden === true, "heart-row tracker hidden for the Poe Souls");
+assert(byId["stats-total"].textContent === "/ 60", "Poe Souls stats total reads / 60");
+assert(byId["stats-label"].textContent === "Poe Souls", "stats label switches to Poe Souls");
+assert(byId["result-count"].textContent.includes("Poe Souls"), "result count says Poe Souls");
+assert(byId["world-filter"].hidden === true, "world filter hidden for the Poe Souls");
+assert(store["zelda-tracker-game"] === "tp-poes", "Poe Souls game persisted to localStorage");
+
+// No given-by-default pieces: every soul is fought for, so progress starts
+// at 0 and every card carries its heart toggle.
+assert(byId["count-collected"].textContent === "0", "Poe Souls start with nothing collected");
+assert(cards().every((c) => c.querySelector(".card-heart") !== null),
+  "every Poe Soul card carries a heart toggle");
+assert(byId["stats-note"].textContent === "Nothing collected yet \u2014 get going!",
+  "Poe Souls note at zero progress invites you to get going");
+
+// Lightbox: soul #1 has no conditions; the shared screenshots mean several
+// souls show the same location shot.
+cards()[0].click();
+assert(byId["lightbox-location"].textContent === "Jovani's House",
+  "Poe Souls lightbox shows the soul's location");
+assert(byId["lightbox-num"].textContent === "#01 of 60",
+  "Poe Souls lightbox number uses the 60-piece total");
+assert(byId["lightbox-img"].src === "assets/hearts/tp-poes/poe-01.jpg",
+  "Poe Souls lightbox shows the soul screenshot");
+assert(byId["lightbox-conds"].hidden === true,
+  "soul #1 has no conditions, so no conditions list is shown");
+assert(byId["lightbox-desc"].textContent.length > 50,
+  "Poe Souls lightbox shows the walkthrough text as description");
+byId["lightbox-toggle"].click();
+assert(JSON.parse(store[TP_POES_KEY]).includes(1), "Poe Soul progress persisted under its own key");
+assert(JSON.parse(store[TP_KEY]).length === 1,
+  "Poe Souls toggle leaves the TP heart-pieces store untouched");
+assert(byId["collection-switch"].children
+  .find((b) => b.dataset.collection === "tp-heartpieces")
+  .querySelector(".tab-count").textContent === "1/45",
+  "the Heart Pieces tab count stays truthful from its own store");
+
+// No heart-container math: a plain progress note instead
+assert(byId["stats-note"].textContent.includes("1 of 60 collected"),
+  "Poe Souls progress note is a plain count (no heart containers)");
+
+// Search within the Poe Souls: the Castle Town souls are the only hit set
+byId["search"].value = "castle town";
+byId["search"].dispatch("input");
+assert(cards().length === 3,
+  "Poe Souls search \"castle town\" finds the three Castle Town souls");
+byId["search"].value = "";
+byId["search"].dispatch("input");
+
+// A conditioned soul shows its wiki requirement in the lightbox
+cards()[2].click(); // soul #3 needs the Master Sword
+assert(byId["lightbox-conds"].hidden === false &&
+  byId["lightbox-conds"].children.length === 1,
+  "soul #3 shows its single Master Sword condition");
+byId["lightbox-close"].click();
+
+// Mark all and reset on the Poe Souls
+byId["btn-all"].click();
+assert(byId["count-collected"].textContent === "60", "mark-all sets the Poe Souls count to 60");
+assert(byId["stats-note"].textContent === "100% done",
+  "Poe Souls note at full progress just says 100% done");
+assert(byId["complete-banner"].hidden === false, "completion banner appears at 60/60 Poe Souls");
+assert(byId["complete-text"].textContent.includes("Poe Souls"),
+  "completion banner uses the Poe Souls collection name");
+assert(byId["collection-switch"].children.find((b) => b.dataset.collection === "tp-poes")
+  .querySelector(".tab-count").textContent === "60/60",
+  "the Poe Souls tab count reaches 60/60");
+byId["btn-reset"].click();
+assert(byId["count-collected"].textContent === "0", "reset clears the Poe Souls progress");
+assert(!confirms[confirms.length - 1].includes("given by default"),
+  "the Poe Souls reset warning has no given-by-default pieces to keep");
 
 /* ------------------------------------------------------------------ *
   * Switch to A Link to the Past — Upgrades                            *

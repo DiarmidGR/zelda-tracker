@@ -9841,6 +9841,922 @@ window.ZELDA_GAMES = [
     ]
   },
   {
+    "id": "tp-poes",
+    "title": "Twilight Princess — Poe Souls",
+    "titleLogo": "assets/titles/tp.webp",
+    "navIcon": "assets/icons/tp.png",
+    "collectionIcon": "assets/icons/poe.png",
+    "piecesPerContainer": null,
+    "heartRow": false,
+    "gameId": "tp",
+    "gameTitle": "Twilight Princess",
+    "labels": {
+      "item": "Poe Soul",
+      "itemPlural": "Poe Souls",
+      "collection": "Poe Souls"
+    },
+    "heartPieces": [
+      {
+        "id": 1,
+        "image": "assets/hearts/tp-poes/poe-01.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Jovani's House",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Jovani%27s_House",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "Found on the way to the Castle Town Sewers, hovering above a mountain of gold."
+      },
+      {
+        "id": 2,
+        "image": "assets/hearts/tp-poes/poe-02.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Sacred Grove",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Sacred_Grove",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "In the area where Link fought Skull Kid, there's a boulder. Blow it up with a Bomb and kill the Imp Poe."
+      },
+      {
+        "id": 3,
+        "image": "assets/hearts/tp-poes/poe-03.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Lake Hylia Cavern",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_Cavern",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "In one of the rooms with a Lantern in the center, near the beginning."
+      },
+      {
+        "id": 4,
+        "image": "assets/hearts/tp-poes/poe-04.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Lake Hylia Cavern",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_Cavern",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "In one of the rooms with a Lantern in the center, near the end."
+      },
+      {
+        "id": 5,
+        "image": "assets/hearts/tp-poes/poe-05.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Lake Hylia Cavern",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_Cavern",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "In the final room, where there is a Piece of Heart and this Imp Poe."
+      },
+      {
+        "id": 6,
+        "image": "assets/hearts/tp-poes/poe-06.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Lake Hylia",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_(The_Minish_Cap)",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "At the bottom of the high tower to the east (Wii) or west (GCN/HD), only at night."
+      },
+      {
+        "id": 7,
+        "image": "assets/hearts/tp-poes/poe-07.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Lake Hylia",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_(The_Minish_Cap)",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "In the southernmost area there will be a Poe hovering around at night."
+      },
+      {
+        "id": 8,
+        "image": "assets/hearts/tp-poes/poe-08.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Lake Hylia",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_(The_Minish_Cap)",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "On the small island in the far west (Wii) or east (GCN/HD), and only at night."
+      },
+      {
+        "id": 9,
+        "image": "assets/hearts/tp-poes/poe-09.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Lake Hylia",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_(The_Minish_Cap)",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "Use Falbi's Flight-by-Fowl and immediately do a complete U-turn. There is a platform located under the game that has a Poe at night."
+      },
+      {
+        "id": 10,
+        "image": "assets/hearts/tp-poes/poe-10.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Isle of Riches",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Isle_of_Riches",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "Use Falbi's Flight-by-Fowl and fly to the square island beside Fyer's Cannon, called the Isle of Riches. On the second platform from the bottom there is a Poe at night."
+      },
+      {
+        "id": 11,
+        "image": "assets/hearts/tp-poes/poe-11.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Upper Zora's River",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Upper_Zora%27s_River",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "Where the river forks is a chunk of land in between it. Swim over there at night to find an Imp Poe."
+      },
+      {
+        "id": 12,
+        "image": "assets/hearts/tp-poes/poe-12.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Zora's Domain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Zora%27s_Domain_(Twilight_Princess)",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "From the water, swim over to the chunk of land to the west (Wii) or east (GCN/HD) and follow it to the end to find a Poe at night."
+      },
+      {
+        "id": 13,
+        "image": "assets/hearts/tp-poes/poe-13.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Zora's Domain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Zora%27s_Domain_(Twilight_Princess)",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "On the east (Wii) or west (GCN/HD) side there is a ledge where Link can use Midna's Jump to reach a higher ledge. Follow the path and there will be a Poe in the path."
+      },
+      {
+        "id": 14,
+        "image": "assets/hearts/tp-poes/poe-14.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Graveyard",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Graveyard_(Twilight_Princess)",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "Push the first tombstone on the left (Wii) or right (GCN/HD) and the Poe will appear at night."
+      },
+      {
+        "id": 15,
+        "image": "assets/hearts/tp-poes/poe-15.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Graveyard",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Graveyard_(Twilight_Princess)",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "In the middle of the graveyard at night."
+      },
+      {
+        "id": 16,
+        "image": "assets/hearts/tp-poes/poe-16.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Kakariko Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(Twilight_Princess)",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "Hovering around the destroyed Storehouse above the Bomb Shop."
+      },
+      {
+        "id": 17,
+        "image": "assets/hearts/tp-poes/poe-17.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Kakariko Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(Twilight_Princess)",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "Follow the ramp up from the Storehouse and beside the Lookout Tower will be a Poe at night."
+      },
+      {
+        "id": 18,
+        "image": "assets/hearts/tp-poes/poe-18.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Death Mountain",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Death_Mountain",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "On the way up the mountain there will be a Goron who will offer to give Link a ride up the cliff. Accept but instead of aiming up, aim to the right. Climb up and there will be a Poe floating around at night."
+      },
+      {
+        "id": 19,
+        "image": "assets/hearts/tp-poes/poe-19.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Kakariko Gorge Cavern",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Gorge_Cavern",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "In the deepest room of the Cavern there is a Poe, at night or day. In the Wii version go left, left, right, right; in the GCN and HD versions, it is right, right, left, left."
+      },
+      {
+        "id": 20,
+        "image": "assets/hearts/tp-poes/poe-20.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Kakariko Gorge",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Gorge",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "Beside the tree on the raised platform in the middle of the area. Only around at night."
+      },
+      {
+        "id": 21,
+        "image": "assets/hearts/tp-poes/poe-21.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Hyrule Field",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Field_(Twilight_Princess)",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "In the portion of Hyrule Field found in the Faron Province, right in the middle area at night."
+      },
+      {
+        "id": 22,
+        "image": "assets/hearts/tp-poes/poe-22.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "South of the Great Bridge of Hylia",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Great_Bridge_of_Hylia",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "In the area north of the Great Bridge of Hylia, there are some boulders high above that can be destroyed with a Bomb Arrow. Behind them will be a series of Clawshot targets. Follow the path of them which will lead to a Poe at night."
+      },
+      {
+        "id": 23,
+        "image": "assets/hearts/tp-poes/poe-23.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Hyrule Field",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Field_(Twilight_Princess)#Outside_of_Castle_Town",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "In the east (Wii) or west (GCN/HD) area of Hyrule Field, at the southern section with all the ruins, there will be a Poe at night."
+      },
+      {
+        "id": 24,
+        "image": "assets/hearts/tp-poes/poe-24.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Hyrule Field",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Field_(Twilight_Princess)#South_of_Castle_Town",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "In the area south of Castle Town, there will be a Poe on the flight of stairs there at night."
+      },
+      {
+        "id": 25,
+        "image": "assets/hearts/tp-poes/poe-25.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Sacred Grove",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Sacred_Grove",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "Exit Castle Town on the west (Wii) or east (GCN/HD) side and there will be a Poe on the bridge at night."
+      },
+      {
+        "id": 26,
+        "image": "assets/hearts/tp-poes/poe-26.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Faron Woods",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Faron_Woods_(Twilight_Princess)",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "In the area with the purple fog, follow Midna as a Wolf with the special jump and continue until reaching an area that is circular. At night, there is a Poe hovering around."
+      },
+      {
+        "id": 27,
+        "image": "assets/hearts/tp-poes/poe-27.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Hyrule Field",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Field_(Twilight_Princess)#North_of_Castle_Town",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "After entering North Hyrule Field from East Hyrule Field (Wii) or West Hyrule Field (GCN/HD), keep going straight and soon enough Link will come across a circle of grass that is bare in the middle. Use Wolf Link's senses to find a spot he can dig through. Inside, there will be Deku Babas and two Imp Poes."
+      },
+      {
+        "id": 28,
+        "image": "assets/hearts/tp-poes/poe-28.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Hyrule Field",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Field_(Twilight_Princess)#North_of_Castle_Town",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "The second Poe Soul from the grotto described in Poe Soul #27"
+      },
+      {
+        "id": 29,
+        "image": "assets/hearts/tp-poes/poe-29.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Hyrule Field",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Field_(Twilight_Princess)#North_of_Castle_Town",
+        "conditions": [
+          "After obtaining the Master Sword"
+        ],
+        "conditionText": "After obtaining the Master Sword",
+        "world": null,
+        "category": null,
+        "description": "In North Hyrule Field on the bridge in the center at night."
+      },
+      {
+        "id": 30,
+        "image": "assets/hearts/tp-poes/poe-30.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Gerudo Desert",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Gerudo_Desert",
+        "conditions": [
+          "After reaching the Gerudo Desert"
+        ],
+        "conditionText": "After reaching the Gerudo Desert",
+        "world": null,
+        "category": null,
+        "description": "As soon as Link enters the Desert, turn to the south and run over to the small rock platform. Around this area will be a Poe at night."
+      },
+      {
+        "id": 31,
+        "image": "assets/hearts/tp-poes/poe-31.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Gerudo Desert",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Gerudo_Desert",
+        "conditions": [
+          "After reaching the Gerudo Desert"
+        ],
+        "conditionText": "After reaching the Gerudo Desert",
+        "world": null,
+        "category": null,
+        "description": "In the far northwest (Wii) or northeast (GCN/HD) there will be a Peahat tree-thing that Link can Clawshot up to. Turn right and run all the way to the area that has three skulls in a circle on the floor. At night there will be a Poe floating about."
+      },
+      {
+        "id": 32,
+        "image": "assets/hearts/tp-poes/poe-32.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Gerudo Desert",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Gerudo_Desert",
+        "conditions": [
+          "After reaching the Gerudo Desert"
+        ],
+        "conditionText": "After reaching the Gerudo Desert",
+        "world": null,
+        "category": null,
+        "description": "In between the three skulls from the location of Poe Soul #31 is an underground cave. Inside there are two Imp Poes."
+      },
+      {
+        "id": 33,
+        "image": "assets/hearts/tp-poes/poe-33.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Gerudo Desert",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Gerudo_Desert",
+        "conditions": [
+          "After reaching the Gerudo Desert"
+        ],
+        "conditionText": "After reaching the Gerudo Desert",
+        "world": null,
+        "category": null,
+        "description": "In between the three skulls from the location of Poe Soul #31 is an underground cave. Inside there are two Imp Poes."
+      },
+      {
+        "id": 34,
+        "image": "assets/hearts/tp-poes/poe-34.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Gerudo Mesa",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Gerudo_Mesa",
+        "conditions": [
+          "After reaching the Gerudo Desert"
+        ],
+        "conditionText": "After reaching the Gerudo Desert",
+        "world": null,
+        "category": null,
+        "description": "After warping to this area, there will be a Poe high above at night."
+      },
+      {
+        "id": 35,
+        "image": "assets/hearts/tp-poes/poe-35.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Gerudo Desert",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Gerudo_Desert",
+        "conditions": [
+          "After reaching the Gerudo Desert"
+        ],
+        "conditionText": "After reaching the Gerudo Desert",
+        "world": null,
+        "category": null,
+        "description": "Right before entering the next area of the Desert at the far north spot, turn right (Wii) or left (GCN/HD) and follow the path. At the end will be a Poe lingering at night."
+      },
+      {
+        "id": 36,
+        "image": "assets/hearts/tp-poes/poe-36.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Bulblin Fortress",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Bulblin_Fortress",
+        "conditions": [
+          "After defeating King Bulblin in the Bulblin Fortress"
+        ],
+        "conditionText": "After defeating King Bulblin in the Bulblin Fortress",
+        "world": null,
+        "category": null,
+        "description": "After defeating King Bulblin and escaping from the flaming area, Link can find a Poe at night where he fought King Bulblin."
+      },
+      {
+        "id": 37,
+        "image": "assets/hearts/tp-poes/poe-37.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Outside Arbiter's Grounds",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Arbiter%27s_Grounds",
+        "conditions": [
+          "After defeating King Bulblin in the Bulblin Fortress"
+        ],
+        "conditionText": "After defeating King Bulblin in the Bulblin Fortress",
+        "world": null,
+        "category": null,
+        "description": "In the area just outside of the Arbiter's Grounds, there is a Poe on the side corridor beside the door."
+      },
+      {
+        "id": 38,
+        "image": "assets/hearts/tp-poes/poe-38.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Arbiter's Grounds",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Arbiter%27s_Grounds",
+        "conditions": [
+          "After reaching the Arbiter's Grounds"
+        ],
+        "conditionText": "After reaching the Arbiter's Grounds",
+        "world": null,
+        "category": null,
+        "description": "Poe #38 is one of four required Poe Souls in the game, and can be found inside of the Arbiter's Grounds. Sniff the Poe Scent in order to track down its location. For more information, check out the Walkthrough."
+      },
+      {
+        "id": 39,
+        "image": "assets/hearts/tp-poes/poe-39.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Arbiter's Grounds",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Arbiter%27s_Grounds",
+        "conditions": [
+          "After reaching the Arbiter's Grounds"
+        ],
+        "conditionText": "After reaching the Arbiter's Grounds",
+        "world": null,
+        "category": null,
+        "description": "Poe #39 is one of four required Poe Souls in the game, and can be found inside of the Arbiter's Grounds. Sniff the Poe Scent in order to track down its location. For more information, check out the Walkthrough."
+      },
+      {
+        "id": 40,
+        "image": "assets/hearts/tp-poes/poe-40.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Arbiter's Grounds",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Arbiter%27s_Grounds",
+        "conditions": [
+          "After reaching the Arbiter's Grounds"
+        ],
+        "conditionText": "After reaching the Arbiter's Grounds",
+        "world": null,
+        "category": null,
+        "description": "Poe #40 is one of four required Poe Souls in the game, and can be found inside of the Arbiter's Grounds. Sniff the Poe Scent in order to track down its location. For more information, check out the Walkthrough."
+      },
+      {
+        "id": 41,
+        "image": "assets/hearts/tp-poes/poe-41.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Arbiter's Grounds",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Arbiter%27s_Grounds",
+        "conditions": [
+          "After reaching the Arbiter's Grounds"
+        ],
+        "conditionText": "After reaching the Arbiter's Grounds",
+        "world": null,
+        "category": null,
+        "description": "Poe #41 is one of four required Poe Souls in the game, and can be found inside of the Arbiter's Grounds. Sniff the Poe Scent in order to track down its location. For more information, check out the Walkthrough."
+      },
+      {
+        "id": 42,
+        "image": "assets/hearts/tp-poes/poe-42.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Snowpeak",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak",
+        "conditions": [
+          "After obtaining the Reekfish Scent"
+        ],
+        "conditionText": "After obtaining the Reekfish Scent",
+        "world": null,
+        "category": null,
+        "description": "On the way up Snowpeak, Link will pass through two large rocks that are close together. Directly on the other side to the right is a Poe, only at night."
+      },
+      {
+        "id": 43,
+        "image": "assets/hearts/tp-poes/poe-43.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Snowpeak",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak",
+        "conditions": [
+          "After obtaining the Reekfish Scent"
+        ],
+        "conditionText": "After obtaining the Reekfish Scent",
+        "world": null,
+        "category": null,
+        "description": "While following the Reekfish Scent, there will come a time when the smell goes up a cliff. Link must turn right (Wii) or left (GCN/HD) and follow the ramp that leads back to the trail. At the top of the ramp, turn right (Wii) or left (GCN/HD) and follow the path to a Poe hovering beside a lone tree, only at night."
+      },
+      {
+        "id": 44,
+        "image": "assets/hearts/tp-poes/poe-44.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Snowpeak",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak",
+        "conditions": [
+          "After obtaining the Reekfish Scent"
+        ],
+        "conditionText": "After obtaining the Reekfish Scent",
+        "world": null,
+        "category": null,
+        "description": "Following the Reekfish Scent will eventually lead to a fork in the road. Turn left (Wii) or right (GCN/HD) and there will be a Poe hanging out on the first tree in the area."
+      },
+      {
+        "id": 45,
+        "image": "assets/hearts/tp-poes/poe-45.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Outside Snowpeak Ruins",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak_Ruins",
+        "conditions": [
+          "After obtaining the Reekfish Scent"
+        ],
+        "conditionText": "After obtaining the Reekfish Scent",
+        "world": null,
+        "category": null,
+        "description": "In the area just outside of the Snowpeak Ruins, there is a spiraling hill that Link can climb to the top of. At the top is a Poe at night."
+      },
+      {
+        "id": 46,
+        "image": "assets/hearts/tp-poes/poe-46.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Snowpeak Ruins",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak_Ruins",
+        "conditions": [
+          "After reaching the Snowpeak Ruins"
+        ],
+        "conditionText": "After reaching the Snowpeak Ruins",
+        "world": null,
+        "category": null,
+        "description": "Floating in the center of the first room in the dungeon."
+      },
+      {
+        "id": 47,
+        "image": "assets/hearts/tp-poes/poe-47.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Snowpeak Ruins",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak_Ruins",
+        "conditions": [
+          "After obtaining the Ball and Chain"
+        ],
+        "conditionText": "After obtaining the Ball and Chain",
+        "world": null,
+        "category": null,
+        "description": "In the first room, there are armored statues that can be destroyed with the Ball and Chain. After one has been destroyed, an Imp Poe will appear."
+      },
+      {
+        "id": 48,
+        "image": "assets/hearts/tp-poes/poe-48.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Snowpeak Ruins",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak_Ruins",
+        "conditions": [
+          "After obtaining the Ball and Chain"
+        ],
+        "conditionText": "After obtaining the Ball and Chain",
+        "world": null,
+        "category": null,
+        "description": "In the room directly above the kitchen, there is a large wall of ice that when destroyed reveals a Poe hiding behind it."
+      },
+      {
+        "id": 49,
+        "image": "assets/hearts/tp-poes/poe-49.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Snowpeak Top",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak_Top",
+        "conditions": [
+          "After obtaining the Ball and Chain"
+        ],
+        "conditionText": "After obtaining the Ball and Chain",
+        "world": null,
+        "category": null,
+        "description": "After warping to the Snowpeak Top area, enter the cave to the north. Eventually Link will enter an area that has ice chunks on both sides. The one on the right (Wii) or left (GCN/HD) hides an Imp Poe."
+      },
+      {
+        "id": 50,
+        "image": "assets/hearts/tp-poes/poe-50.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Sacred Grove",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Sacred_Grove",
+        "conditions": [
+          "After completing the Snowpeak Ruins"
+        ],
+        "conditionText": "After completing the Snowpeak Ruins",
+        "world": null,
+        "category": null,
+        "description": "In the area that Link chases Skull Kid around, there is a spot where he can swim through a waterfall and climb a ledge which leads to an Imp Poe."
+      },
+      {
+        "id": 51,
+        "image": "assets/hearts/tp-poes/poe-51.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Sacred Grove",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Sacred_Grove",
+        "conditions": [
+          "After completing the Snowpeak Ruins"
+        ],
+        "conditionText": "After completing the Snowpeak Ruins",
+        "world": null,
+        "category": null,
+        "description": "In the area with the Pedestal of Time only at night."
+      },
+      {
+        "id": 52,
+        "image": "assets/hearts/tp-poes/poe-52.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Temple of Time",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Temple_of_Time_(Dungeon)",
+        "conditions": [
+          "After obtaining the Dominion Rod"
+        ],
+        "conditionText": "After obtaining the Dominion Rod",
+        "world": null,
+        "category": null,
+        "description": "On the seventh floor, put a ton of weight on the one side (by using the Dominion Rod to get more nearby metal jar things or putting the giant statue on one side). After doing so, stand on the other side so Link is higher than the pivot. Face the center of the room and Clawshot up to the target in the center of the ceiling. Walk over to the rails and use the Spinner to latch on to be taken over to high, southern platform. Kill the Imp Poe there."
+      },
+      {
+        "id": 53,
+        "image": "assets/hearts/tp-poes/poe-53.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Temple of Time",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Temple_of_Time_(Dungeon)",
+        "conditions": [
+          "After obtaining the Dominion Rod"
+        ],
+        "conditionText": "After obtaining the Dominion Rod",
+        "world": null,
+        "category": null,
+        "description": "Go to the large round room on the third floor, where there is a Poe behind a gate to the east (Wii) or west (GCN/HD). Use the Dominion Rod to move the little metal jars onto the switch that is behind the gate. Alternatively, while bringing the statue through the area, Link can use it to smash the gate with its hammer. Transform into a wolf and collect the Poe Soul."
+      },
+      {
+        "id": 54,
+        "image": "assets/hearts/tp-poes/poe-54.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Sacred Grove (Past)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Sacred_Grove",
+        "conditions": [
+          "After obtaining the Dominion Rod"
+        ],
+        "conditionText": "After obtaining the Dominion Rod",
+        "world": null,
+        "category": null,
+        "description": "In the past area of the Sacred Grove, there are two Owl Statues on either side of the staircase. One hides a Piece of Heart, and the other an Imp Poe."
+      },
+      {
+        "id": 55,
+        "image": "assets/hearts/tp-poes/poe-55.jpg",
+        "imageWidth": 400,
+        "imageHeight": 233,
+        "location": "Hidden Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Hidden_Village",
+        "conditions": [
+          "After clearing the Hidden Village"
+        ],
+        "conditionText": "After clearing the Hidden Village",
+        "world": null,
+        "category": null,
+        "description": "In the Hidden Village on top of one of the balconies at night."
+      },
+      {
+        "id": 56,
+        "image": "assets/hearts/tp-poes/poe-56.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "City in the Sky",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/City_in_the_Sky",
+        "conditions": [
+          "After obtaining the Double Clawshots"
+        ],
+        "conditionText": "After obtaining the Double Clawshots",
+        "world": null,
+        "category": null,
+        "description": "In the room with all the moving Peahats, there is a small island to west (Wii) or east (GCN/HD) that houses an Imp Poe."
+      },
+      {
+        "id": 57,
+        "image": "assets/hearts/tp-poes/poe-57.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "City in the Sky",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/City_in_the_Sky",
+        "conditions": [
+          "After obtaining the Double Clawshots"
+        ],
+        "conditionText": "After obtaining the Double Clawshots",
+        "world": null,
+        "category": null,
+        "description": "In the outdoor room above the main room of the dungeon, there is a platform on the west (Wii) or east (GCN/HD) side that has a chest and an Imp Poe floating around."
+      },
+      {
+        "id": 58,
+        "image": "assets/hearts/tp-poes/poe-58.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Cave of Ordeals",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Cave_of_Ordeals",
+        "conditions": [
+          "After obtaining the Spinner"
+        ],
+        "conditionText": "After obtaining the Spinner",
+        "world": null,
+        "category": null,
+        "description": "On the 17th floor."
+      },
+      {
+        "id": 59,
+        "image": "assets/hearts/tp-poes/poe-59.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Cave of Ordeals",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Cave_of_Ordeals",
+        "conditions": [
+          "After obtaining the Dominion Rod"
+        ],
+        "conditionText": "After obtaining the Dominion Rod",
+        "world": null,
+        "category": null,
+        "description": "On the 33rd floor."
+      },
+      {
+        "id": 60,
+        "image": "assets/hearts/tp-poes/poe-60.jpg",
+        "imageWidth": 400,
+        "imageHeight": 231,
+        "location": "Cave of Ordeals",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Cave_of_Ordeals",
+        "conditions": [
+          "After obtaining the Double Clawshots"
+        ],
+        "conditionText": "After obtaining the Double Clawshots",
+        "world": null,
+        "category": null,
+        "description": "On the 44th floor."
+      }
+    ]
+  },
+  {
     "id": "ss-heartpieces",
     "title": "Skyward Sword",
     "titleLogo": "assets/titles/ss.webp",
