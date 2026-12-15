@@ -38,7 +38,7 @@ new Function("window", fs.readFileSync(path.join(web, "assets/js/data.js"), "utf
 const games = window.ZELDA_GAMES;
 if (!Array.isArray(games) || games.length < 2) fail("window.ZELDA_GAMES missing or malformed");
 
-const expectedCounts = { "zelda-shards": 8, "zelda-items": 21, "zelda-hearts": 13, "alttp-heartpieces": 24, "tp-heartpieces": 45, "oot-heartpieces": 36, "alttp-upgrades": 18, "oot-skulltulas": 100, "oot-items": 55, "tww-heartpieces": 44, "tww-items": 47, "tww-shards": 8, "tww-charts": 46, "tww-upgrades": 12, "tmc-heartpieces": 44, "tmc-items": 26, "tmc-scrolls": 8, "ss-heartpieces": 24, "albw-heartpieces": 28, "albw-maiamai": 100, "albw-upgrades": 20, "albw-items": 12 };
+const expectedCounts = { "zelda-shards": 8, "zelda-items": 21, "zelda-hearts": 13, "alttp-heartpieces": 24, "tp-heartpieces": 45, "oot-heartpieces": 36, "alttp-upgrades": 18, "oot-skulltulas": 100, "oot-items": 55, "tww-heartpieces": 44, "tww-items": 47, "tww-shards": 8, "tww-charts": 46, "tww-upgrades": 12, "tmc-heartpieces": 44, "tmc-items": 26, "tmc-scrolls": 8, "tmc-upgrades": 12, "ss-heartpieces": 24, "albw-heartpieces": 28, "albw-maiamai": 100, "albw-upgrades": 20, "albw-items": 12 };
 const gameIds = new Set();
 const groupTitles = new Map();
 const groupIcons = new Map();
@@ -51,11 +51,11 @@ for (const g of games || []) {
     "heartRow", "gameId", "gameTitle", "labels", "heartPieces"]) {
     if (!(f in g)) fail(`game ${g.id}: missing field "${f}"`);
   }
-  const expectedGameId = { "zelda-shards": "zelda", "zelda-items": "zelda", "zelda-hearts": "zelda", "alttp-heartpieces": "alttp", "tp-heartpieces": "tp", "oot-heartpieces": "oot", "alttp-upgrades": "alttp", "oot-skulltulas": "oot", "oot-items": "oot", "tww-heartpieces": "tww", "tww-items": "tww", "tww-shards": "tww", "tww-charts": "tww", "tww-upgrades": "tww", "tmc-heartpieces": "tmc", "tmc-items": "tmc", "tmc-scrolls": "tmc", "ss-heartpieces": "ss", "albw-heartpieces": "albw", "albw-maiamai": "albw", "albw-upgrades": "albw", "albw-items": "albw" };
+  const expectedGameId = { "zelda-shards": "zelda", "zelda-items": "zelda", "zelda-hearts": "zelda", "alttp-heartpieces": "alttp", "tp-heartpieces": "tp", "oot-heartpieces": "oot", "alttp-upgrades": "alttp", "oot-skulltulas": "oot", "oot-items": "oot", "tww-heartpieces": "tww", "tww-items": "tww", "tww-shards": "tww", "tww-charts": "tww", "tww-upgrades": "tww", "tmc-heartpieces": "tmc", "tmc-items": "tmc", "tmc-scrolls": "tmc", "tmc-upgrades": "tmc", "ss-heartpieces": "ss", "albw-heartpieces": "albw", "albw-maiamai": "albw", "albw-upgrades": "albw", "albw-items": "albw" };
   if (expectedGameId[g.id] !== undefined && g.gameId !== expectedGameId[g.id]) {
     fail(`game ${g.id}: expected game group "${expectedGameId[g.id]}", got "${g.gameId}"`);
   }
-  const expectedHeartRow = { "zelda-shards": false, "zelda-items": false, "zelda-hearts": true, "alttp-heartpieces": true, "tp-heartpieces": true, "oot-heartpieces": true, "alttp-upgrades": false, "oot-skulltulas": false, "oot-items": false, "tww-heartpieces": true, "tww-items": false, "tww-shards": false, "tww-charts": false, "tww-upgrades": false, "tmc-heartpieces": true, "tmc-items": false, "tmc-scrolls": false, "ss-heartpieces": true, "albw-heartpieces": true, "albw-maiamai": false, "albw-upgrades": false, "albw-items": false };
+  const expectedHeartRow = { "zelda-shards": false, "zelda-items": false, "zelda-hearts": true, "alttp-heartpieces": true, "tp-heartpieces": true, "oot-heartpieces": true, "alttp-upgrades": false, "oot-skulltulas": false, "oot-items": false, "tww-heartpieces": true, "tww-items": false, "tww-shards": false, "tww-charts": false, "tww-upgrades": false, "tmc-heartpieces": true, "tmc-items": false, "tmc-scrolls": false, "tmc-upgrades": false, "ss-heartpieces": true, "albw-heartpieces": true, "albw-maiamai": false, "albw-upgrades": false, "albw-items": false };
   if (expectedHeartRow[g.id] !== undefined && g.heartRow !== expectedHeartRow[g.id]) {
     fail(`game ${g.id}: expected heartRow ${expectedHeartRow[g.id]}, got ${g.heartRow}`);
   }

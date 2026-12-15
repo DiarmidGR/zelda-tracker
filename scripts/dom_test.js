@@ -1,14 +1,16 @@
 // DOM smoke test: loads app.js against a minimal DOM shim and exercises
 // rendering, filtering, toggling, persistence, game switching, and
-// mark-all/reset for all thirteen collections (the original Legend of
-// Zelda's Triforce Shards, Items and Heart Containers, four heart-piece
-// games, the ALttP upgrades list, the ALttP items list — including the
-// progress sync between the paired Upgrades/Items collections — the OoT
-// Gold Skulltulas list, the OoT items list, whose five overlapping pieces
-// sync with the OoT Upgrades tab, and The Wind Waker, The Minish Cap and
-// Skyward Sword heart pieces),
-// plus URL-hash selection mirroring, the status filter surviving collection
-// and game switches, the fixed site title, and the pre-rename
+// mark-all/reset across twenty-one of the twenty-five collections: the
+// original Legend of Zelda's Heart Containers, Triforce Shards and Items,
+// the ALttP, OoT, TWW, Minish Cap, Twilight Princess and Skyward Sword
+// heart-piece lists, the ALttP, OoT, ALBW and Minish Cap Upgrades and
+// Items lists (including the progress sync between the paired
+// Upgrades/Items collections and the Maiamai-derived Great Spin Attack),
+// the OoT Gold Skulltulas, the Minish Cap Tiger Scrolls and the ALBW
+// Maiamai. The four remaining Wind Waker tabs — Triforce Shards, Treasure
+// Charts, Items and Upgrades — are covered by their switcher assertions.
+// Also covered: URL-hash selection mirroring, the status filter surviving
+// collection and game switches, the fixed site title, and the pre-rename
 // collection-id migration.
 const fs = require("fs");
 const path = require("path");
@@ -1159,13 +1161,14 @@ assert(tmcGameBtn.textContent === "The Minish Cap" &&
   "The Minish Cap game tab shows its label and nav icon");
 tmcGameBtn.click();
 
-assert(byId["collection-switch"].children.length === 3 &&
-  byId["collection-switch"].children[0].dataset.collection === "tmc-heartpieces" &&
-  byId["collection-switch"].children[1].dataset.collection === "tmc-items" &&
-  byId["collection-switch"].children[2].dataset.collection === "tmc-scrolls",
-  "TMC collection switcher offers the Heart Pieces, Items and Tiger Scrolls tabs");
+assert(byId["collection-switch"].children.length === 4 &&
+  byId["collection-switch"].children.map((c) => c.dataset.collection).join(",") ===
+    "tmc-heartpieces,tmc-scrolls,tmc-upgrades,tmc-items",
+  "TMC collection switcher shows the four Minish Cap tabs");
 assert(byId["collection-switch"].children[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
   "TMC Heart Pieces tab shows the heart-container emblem");
+assert(byId["collection-switch"].children[2].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/upgrades.png",
+  "TMC Upgrades tab shows the pouch emblem");
 
 assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker for The Minish Cap");
 assert(logo.getAttribute("src") === "assets/titles/tmc.webp", "header logo switches to TMC artwork");
@@ -1226,9 +1229,10 @@ assert(byId["complete-banner"].hidden === false, "completion banner appears at 4
 byId["btn-reset"].click();
 assert(byId["count-collected"].textContent === "0", "reset clears TMC progress");
 
-// The Minish Cap wiki folds equipment and inventory into one Items page
-// (there is no separate Upgrades page), so TMC pairs its Heart Pieces tab
-// with an Items tab covering the Equipment and Inventory sections.
+// The Minish Cap wiki folds equipment and inventory into one Items page.
+// Its Bomb Bag, Wallet and Quiver galleries are image-only sections that the
+// Upgrades tab covers; the Items tab here carries the Equipment and
+// Inventory sections the Upgrades tab leaves out.
 const TMC_ITEMS_KEY = "zelda-tracker-collected:tmc-items";
 const tmcItemsBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "tmc-items");
 assert(tmcItemsBtn !== undefined && tmcItemsBtn.querySelector(".tab-label").textContent === "Items",
@@ -1320,8 +1324,9 @@ assert(byId["lightbox-location"].textContent === "Trilby Highlands Bottle",
   "the bottle lightbox names the bottle");
 byId["lightbox-close"].click();
 
-// Progress lives under its own key and mirrors nothing: there is no
-// Upgrades tab to pair these items against.
+// Progress lives under its own key and mirrors nothing: the Upgrades tab
+// covers the Bomb Bag, Wallet and Quiver galleries this Items list leaves
+// out, so the two collections share no pieces.
 const tmcItemHeart = cards()[0].querySelector(".card-heart");
 tmcItemHeart.click();
 assert(byId["count-collected"].textContent === "1", "toggling Smith's Sword collects it");
@@ -1338,7 +1343,7 @@ assert(byId["complete-text"].textContent.includes("Items"),
 byId["btn-reset"].click();
 assert(byId["count-collected"].textContent === "0", "reset clears TMC items progress");
 
-// Tiger Scrolls: the Minish Cap's third collection tab — eight Blade Brother
+// Tiger Scrolls: the Minish Cap's second collection tab — eight Blade Brother
 // techniques. Cards carry each scroll's custom icon; the lightbox shows the
 // per-scroll banner with the required-items / get-from / location lines.
 const tmcScrollsBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "tmc-scrolls");
@@ -1376,6 +1381,107 @@ assert(byId["lightbox-conds"].children.length === 3 &&
 assert(byId["lightbox-desc"].textContent.length > 50,
   "the scroll lightbox shows the technique description");
 byId["lightbox-close"].click();
+
+/* ------------------------------------------------------------------ *
+  * The Minish Cap — Upgrades                                         *
+  * ------------------------------------------------------------------ */
+
+// The wiki has no Minish Cap Upgrades page: the twelve pieces come from the
+// Items page's Wallet, Quiver and Bomb Bag galleries, four tiers each. The
+// Upgrades tab covers exactly the galleries the Items tab leaves out, so
+// the two collections share no pieces and mirror nothing.
+const TMC_UPG_KEY = "zelda-tracker-collected:tmc-upgrades";
+const tmcUpgBtn = byId["collection-switch"].children.find((b) => b.dataset.collection === "tmc-upgrades");
+assert(tmcUpgBtn !== undefined && tmcUpgBtn.querySelector(".tab-label").textContent === "Upgrades",
+  "TMC collection switcher offers the Upgrades tab");
+assert(tmcUpgBtn.querySelector(".tab-count").textContent === "0/12",
+  "the Upgrades tab counts zero of twelve");
+tmcUpgBtn.click();
+
+assert(document.title === "Zelda Tracker", "site title stays Zelda Tracker for TMC upgrades");
+assert(logo.getAttribute("src") === "assets/titles/tmc.webp",
+  "header logo keeps TMC artwork for its Upgrades tab");
+assert(cards().length === 12, "TMC upgrades grid renders 12 cards");
+assert(byId["heart-row"].hidden === true, "heart-row tracker hidden for TMC upgrades");
+assert(byId["stats-total"].textContent === "/ 12", "TMC upgrades stats total reads / 12");
+assert(byId["stats-label"].textContent === "Upgrades", "stats label switches to Upgrades");
+assert(byId["result-count"].textContent.includes("upgrades"), "result count says upgrades");
+assert(byId["world-filter"].hidden === true, "world filter hidden for TMC upgrades");
+assert(store["zelda-tracker-game"] === "tmc-upgrades", "TMC upgrades game persisted to localStorage");
+
+// No given-by-default pieces: the wallet, quiver and bomb bag all start
+// empty, so progress starts at 0 and every card carries its heart toggle.
+assert(byId["count-collected"].textContent === "0", "TMC upgrades start with nothing collected");
+assert(cards().every((c) => c.querySelector(".card-heart") !== null),
+  "every TMC upgrade card carries a heart toggle");
+
+// Wallet, Quiver, Bomb Bag — base plus three upgrade tiers each, in gallery
+// order, matching the wiki's Items page galleries.
+assert(cards().map((c) => c.querySelector(".card-loc").textContent).join("|") ===
+  "Wallet|Wallet (First Upgrade)|Wallet (Second Upgrade)|Wallet (Third Upgrade)|" +
+  "Quiver|Quiver (First Upgrade)|Quiver (Second Upgrade)|Quiver (Third Upgrade)|" +
+  "Bomb Bag|Bomb Bag (First Upgrade)|Bomb Bag (Second Upgrade)|Bomb Bag (Third Upgrade)",
+  "the twelve upgrades are the wallet, quiver and bomb bag galleries in order");
+
+// Every card carries exactly one category tag: Wallet, Quiver or Bomb Bag.
+assert(cards().every((c) => {
+  const tags = c.querySelectorAll(".tag");
+  return tags.length === 1 &&
+    (tags[0].textContent === "Wallet" || tags[0].textContent === "Quiver" ||
+     tags[0].textContent === "Bomb Bag");
+}), "every TMC upgrade card carries a Wallet, Quiver or Bomb Bag category tag");
+
+// GBA pixel art: the centred sprite layout with crisp pixelated edges, like
+// the items list.
+assert(cards().every((c) => {
+  const thumb = c.querySelector(".card-thumb");
+  const img = thumb.children.find((ch) => ch.tagName === "IMG");
+  return thumb.classList.contains("sprite") && img.classList.contains("pixelated");
+}), "TMC upgrade thumbnails are pixel art in the centred sprite layout");
+
+// Lightbox: upgrade name, pixelated sprite, description, no conditions.
+cards()[0].click();
+assert(byId["lightbox-location"].textContent === "Wallet",
+  "TMC upgrades lightbox shows the upgrade name");
+assert(byId["lightbox-num"].textContent === "#01 of 12",
+  "TMC upgrades lightbox number uses the 12-piece total");
+assert(byId["lightbox-img"].classList.contains("sprite") &&
+  byId["lightbox-img"].classList.contains("pixelated"),
+  "TMC upgrades lightbox image is pixel art in the sprite layout");
+assert(byId["lightbox-img"].src === "assets/hearts/tmc-upgrades/WalletMC.png",
+  "TMC upgrades lightbox shows the wallet sprite");
+assert(byId["lightbox-conds"].hidden === true, "TMC upgrades lightbox hides the conditions list");
+assert(byId["lightbox-desc"].textContent.length > 50,
+  "TMC upgrades lightbox shows a description");
+byId["lightbox-toggle"].click();
+assert(JSON.parse(store[TMC_UPG_KEY]).includes(1), "TMC upgrade progress persisted under its own key");
+assert(JSON.parse(store[TMC_ITEMS_KEY]).length === 0,
+  "TMC upgrades toggle leaves the items store untouched");
+
+// No heart-container math: a plain progress note instead
+assert(byId["stats-note"].textContent.includes("1 of 12 collected"),
+  "TMC upgrades progress note is a plain count (no heart containers)");
+
+// Search within TMC upgrades: the wallet family is the only "wallet" hit set
+byId["search"].value = "wallet";
+byId["search"].dispatch("input");
+assert(cards().length === 4,
+  "TMC upgrades search \"wallet\" finds the wallet and its three upgrades");
+byId["search"].value = "";
+byId["search"].dispatch("input");
+
+// Mark all and reset on TMC upgrades
+byId["btn-all"].click();
+assert(byId["count-collected"].textContent === "12", "mark-all sets TMC upgrades count to 12");
+assert(byId["stats-note"].textContent === "100% done",
+  "TMC upgrades note at full progress just says 100% done");
+assert(byId["complete-banner"].hidden === false, "completion banner appears at 12/12 upgrades");
+assert(byId["complete-text"].textContent.includes("Upgrades"),
+  "completion banner uses the upgrades collection name");
+byId["btn-reset"].click();
+assert(byId["count-collected"].textContent === "0", "reset clears TMC upgrades progress");
+assert(!confirms[confirms.length - 1].includes("given by default"),
+  "the TMC upgrades reset warning has no given-by-default pieces to keep");
 
 // Switch to Skyward Sword
 const ssGameBtn = byId["game-switch"].children[6];

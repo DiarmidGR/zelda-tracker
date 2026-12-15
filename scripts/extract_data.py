@@ -1267,6 +1267,210 @@ GAMES = [
         "skip_boxes": ["Full Heart Container"],
     },
     {
+        "id": "tmc-scrolls",
+        "game_id": "tmc",
+        "game_title": "The Minish Cap",
+        "html_glob": "Tiger Scroll*.html",
+        "parser": "scrolls",
+        "title": "The Minish Cap — Tiger Scrolls",
+        # Same game as the heart-pieces, items and upgrades collections, so the header
+        # keeps the same title artwork and switcher emblem.
+        "title_logo": "assets/titles/tmc.webp",
+        "nav_icon": "assets/icons/tmc.png",
+        # Rolled-scroll emblem beside the Tiger Scrolls collection tab —
+        # the wiki's Tiger Scrolls infobox sprite, saved as-is.
+        "collection_icon": "assets/icons/scroll.png",
+        "source": "https://www.zeldadungeon.net/wiki/Tiger_Scroll",
+        # Scrolls are not grouped into heart containers.
+        "pieces_per_container": None,
+        # No heart-piece tracker for scroll-style collections.
+        "heart_row": False,
+        "labels": {
+            "item": "tiger scroll",
+            "itemPlural": "tiger scrolls",
+            "collection": "Tiger Scrolls",
+        },
+        "world": None,
+    },
+    {
+        "id": "tmc-upgrades",
+        "game_id": "tmc",
+        "game_title": "The Minish Cap",
+        # Defined collection: the wiki has no Minish Cap Upgrades page — the
+        # Items page carries the wallet, quiver and bomb bag galleries — so
+        # the twelve pieces live in this config with artwork from those
+        # galleries.
+        "parser": "defined",
+        "title": "The Minish Cap — Upgrades",
+        # Same game as the other Minish Cap collections, so the header keeps
+        # the same title artwork and switcher emblem.
+        "title_logo": "assets/titles/tmc.webp",
+        "nav_icon": "assets/icons/tmc.png",
+        # Pouch emblem beside the Upgrades collection tab — the same emblem
+        # the OoT, ALttP and ALBW upgrade lists use.
+        "collection_icon": "assets/icons/upgrades.png",
+        "source": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items",
+        # Upgrades are not grouped into heart containers, so there is no
+        # pieces-per-container math for this collection.
+        "pieces_per_container": None,
+        # No heart-piece tracker for upgrade-style collections.
+        "heart_row": False,
+        "labels": {
+            "item": "upgrade",
+            "itemPlural": "upgrades",
+            "collection": "Upgrades",
+        },
+        # The Minish Cap has no light/dark world split.
+        "world": None,
+        # The wiki renders each wallet, quiver and bomb bag tier as its own
+        # gallery box on the Items page. The art is GBA pixel art, so the
+        # sprite lists keep the pixelated treatment — crisp edges, like the
+        # TMC items list.
+        "sprite": True,
+        "pixelated": True,
+        "pieces": [
+            {
+                "location": "Wallet",
+                "art": "WalletMC.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Wallet",
+                "category": "Wallet",
+                "description": "Link's wallet holds up to 100 rupees at the "
+                               "start of the game. Three upgrades raise its "
+                               "capacity one step at a time — to 300, then "
+                               "500, and finally the maximum of 999 rupees.",
+            },
+            {
+                "location": "Wallet (First Upgrade)",
+                "art": "WalletMC2.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Wallet",
+                "category": "Wallet",
+                "description": "One of three wallet upgrades, bought from "
+                               "Stockwell's Shop in Hyrule Town for 80 rupees. "
+                               "Each upgrade raises the wallet's capacity one "
+                               "step rather than to a fixed amount, so the "
+                               "rupees Link can carry depend on how many "
+                               "upgrades he has already obtained.",
+            },
+            {
+                "location": "Wallet (Second Upgrade)",
+                "art": "WalletMC3.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Wallet",
+                "category": "Wallet",
+                "description": "One of three wallet upgrades, granted by the "
+                               "Great Butterfly Fairy in her fountain hidden "
+                               "in the Minish Woods. Use the Cane of Pacci on "
+                               "the hole in the far northeast of Eastern Hills "
+                               "to reach her, then promise to give her all of "
+                               "Link's rupees and she will upgrade the wallet "
+                               "without payment.",
+            },
+            {
+                "location": "Wallet (Third Upgrade)",
+                "art": "WalletMC4.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Wallet",
+                "category": "Wallet",
+                "description": "The last of three wallet upgrades, found by "
+                               "fusing kinstones with Mayor Hagen in Hyrule "
+                               "Town. The fusion drains the pond at Lon Lon "
+                               "Ranch, revealing a staircase and a grotto "
+                               "whose chest upgrades the wallet.",
+            },
+            {
+                "location": "Quiver",
+                "art": "Quivermc.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Quiver",
+                "category": "Quiver",
+                "description": "Link carries up to 30 arrows from the moment "
+                               "he obtains the Bow — no quiver item comes with "
+                               "it. Three upgrades raise that capacity one step "
+                               "at a time — to 50, then 70, and finally the "
+                               "maximum of 99 arrows.",
+            },
+            {
+                "location": "Quiver (First Upgrade)",
+                "art": "Quivermc2.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Quiver",
+                "category": "Quiver",
+                "description": "One of three quiver upgrades, bought from "
+                               "Stockwell's Shop in Hyrule Town for 600 rupees. "
+                               "Each upgrade raises the quiver's capacity one "
+                               "step rather than to a fixed amount, so the "
+                               "arrows Link can carry depend on how many "
+                               "upgrades he has already obtained.",
+            },
+            {
+                "location": "Quiver (Second Upgrade)",
+                "art": "Quivermc3.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Quiver",
+                "category": "Quiver",
+                "description": "One of three quiver upgrades, found by fusing "
+                               "kinstones with a Forest Minish in a crack in "
+                               "the ground at the Wind Ruins. The fusion causes "
+                               "a beanstalk to grow; Link climbs it to reach a "
+                               "chest that upgrades the quiver.",
+            },
+            {
+                "location": "Quiver (Third Upgrade)",
+                "art": "Quivermc4.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Quiver",
+                "category": "Quiver",
+                "description": "The last of three quiver upgrades, granted by "
+                               "the Great Dragonfly Fairy in Royal Valley. Bomb "
+                               "open the wall between the two short fences near "
+                               "the valley entrance to reach her cave, then "
+                               "answer her five riddles correctly — no, no, yes, "
+                               "no, no.",
+            },
+            {
+                "location": "Bomb Bag",
+                "art": "Bomb-Bagmc.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Bomb_Bag",
+                "category": "Bomb Bag",
+                "description": "Belari, the Minish who lives west of Minish "
+                               "Village, gives Link the Bomb Bag after he "
+                               "completes the Deepwood Shrine; it holds up to 10 "
+                               "bombs. Three upgrades raise that capacity one "
+                               "step at a time — to 30, then 50, and finally the "
+                               "maximum of 99 bombs.",
+            },
+            {
+                "location": "Bomb Bag (First Upgrade)",
+                "art": "Bomb-Bagmc2.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Bomb_Bag",
+                "category": "Bomb Bag",
+                "description": "One of three bomb bag upgrades, bought from "
+                               "Stockwell's Shop in Hyrule Town for 600 rupees — "
+                               "though it is not sold in the European version of "
+                               "the game. Each upgrade raises the bomb bag's "
+                               "capacity one step rather than to a fixed amount, "
+                               "so the bombs Link can carry depend on how many "
+                               "upgrades he has already obtained.",
+            },
+            {
+                "location": "Bomb Bag (Second Upgrade)",
+                "art": "Bomb_Bagmc3.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Bomb_Bag",
+                "category": "Bomb Bag",
+                "description": "One of three bomb bag upgrades, granted by the "
+                               "Great Mayfly Fairy at Mt. Crenel. While scaling "
+                               "Crenel Wall, bomb open the hole in the far-right "
+                               "wall by the 'no bomb throwing!' sign, then throw "
+                               "a bomb into her fountain and honestly answer "
+                               "'neither' when she asks which bomb you dropped.",
+            },
+            {
+                "location": "Bomb Bag (Third Upgrade)",
+                "art": "Bomb-Bagmc4.png",
+                "url": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Bomb_Bag",
+                "category": "Bomb Bag",
+                "description": "The last of three bomb bag upgrades, found by "
+                               "fusing kinstones with Belari after completing the "
+                               "Temple of Droplets. The fusion reveals a chest in "
+                               "the Wind Ruins that upgrades the bomb bag.",
+            },
+        ],
+    },
+    {
         "id": "tmc-items",
         "game_id": "tmc",
         "game_title": "The Minish Cap",
@@ -1302,10 +1506,12 @@ GAMES = [
         # Pick-up, and Dungeon Items sections stay out entirely, and within
         # the tracked sections only these exact wiki headings are kept — the
         # Bomb Bag, Wallet, Quiver and Light Arrow entries are image
-        # galleries with no prose, so they stay out too, and the generic
-        # Bottle entry is replaced by the four bottles the wiki tracks on its
-        # dedicated Bottles page (see the bottles block below). Every heading
-        # listed here must be found on the page or extraction fails loudly.
+        # galleries with no prose, so they stay out here too; the Upgrades
+        # collection covers the Bomb Bag, Wallet and Quiver galleries. The
+        # generic Bottle entry is replaced by the four bottles the wiki
+        # tracks on its dedicated Bottles page (see the bottles block below).
+        # Every heading listed here must be found on the page or extraction
+        # fails loudly.
         "tracked_sections": {
             "Equipment": [
                 "Smith's Sword", "Broken Picori Blade", "White Sword",
@@ -1346,36 +1552,11 @@ GAMES = [
                  "art": "MCBottle4.PNG"},
             ],
         },
-        # No sync collection: the wiki has no Minish Cap Upgrades page to
-        # pair these items against. Smith's Sword is the opening story
-        # gift (Master Smith hands it over), not worn from the outset, so
-        # it is earned progress rather than given by default.
-    },
-    {
-        "id": "tmc-scrolls",
-        "game_id": "tmc",
-        "game_title": "The Minish Cap",
-        "html_glob": "Tiger Scroll*.html",
-        "parser": "scrolls",
-        "title": "The Minish Cap — Tiger Scrolls",
-        # Same game as the heart-pieces and items collections, so the header
-        # keeps the same title artwork and switcher emblem.
-        "title_logo": "assets/titles/tmc.webp",
-        "nav_icon": "assets/icons/tmc.png",
-        # Rolled-scroll emblem beside the Tiger Scrolls collection tab —
-        # the wiki's Tiger Scrolls infobox sprite, saved as-is.
-        "collection_icon": "assets/icons/scroll.png",
-        "source": "https://www.zeldadungeon.net/wiki/Tiger_Scroll",
-        # Scrolls are not grouped into heart containers.
-        "pieces_per_container": None,
-        # No heart-piece tracker for scroll-style collections.
-        "heart_row": False,
-        "labels": {
-            "item": "tiger scroll",
-            "itemPlural": "tiger scrolls",
-            "collection": "Tiger Scrolls",
-        },
-        "world": None,
+        # No sync collection: the Upgrades tab covers the Bomb Bag, Wallet
+        # and Quiver galleries this Items list deliberately leaves out, so
+        # the two collections share no pieces to mirror. Smith's Sword is
+        # the opening story gift (Master Smith hands it over), not worn from
+        # the outset, so it is earned progress rather than given by default.
     },
     {
         "id": "tp-heartpieces",
