@@ -854,74 +854,6 @@ GAMES = [
         "world": None,
     },
     {
-        "id": "tww-items",
-        "game_id": "tww",
-        "game_title": "The Wind Waker",
-        "html_glob": "The Wind Waker Items*.html",
-        "parser": "items",
-        "title": "The Wind Waker — Items",
-        # Same game as the heart-pieces collection, so the header keeps the
-        # same title artwork and switcher emblem.
-        "title_logo": "assets/titles/tww.webp",
-        "nav_icon": "assets/icons/tww.png",
-        # Slingshot emblem beside the Items collection tab — the same emblem
-        # the OoT, Minish Cap and ALttP items lists use.
-        "collection_icon": "assets/icons/items.png",
-        "source": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items",
-        # Items are not grouped into heart containers.
-        "pieces_per_container": None,
-        "heart_row": False,
-        "labels": {
-            "item": "item",
-            "itemPlural": "items",
-            "collection": "Items",
-        },
-        # The Wind Waker has no light/dark world split.
-        "world": None,
-        # The Items page also lists Charts, Dungeon Items and the GCN Tingle
-        # Tuner items, which stay out; within a tracked section only the
-        # named headings are items — the Trading Sequence section's own
-        # header heading is not one of its twelve entries.
-        "tracked_sections": {
-            "Inventory/Equipment": [
-                "Hero's Sword", "Master Sword", "Hero's Shield", "Mirror Shield",
-                "Telescope", "Sail", "Swift Sail (HD only)", "Wind Waker",
-                "Grappling Hook", "Tingle Bottle (HD only)", "Picto Box",
-                "Deluxe Picto Box", "Power Bracelets", "Iron Boots",
-                "Magic Armor", "Boomerang", "Deku Leaf", "Hero's Bow",
-                "Fire & Ice Arrows", "Light Arrows", "Bomb", "Hookshot",
-                "Skull Hammer", "Spoils Bag", "Bait Bag", "Delivery Bag",
-                "Pirate's Charm", "Hero's Charm", "All-Purpose Bait",
-                "Hyoi Pear", "Complimentary ID", "Fill-Up Coupon",
-                "Cabana Deed",
-            ],
-            "Bottled Items": [
-                "Bottle", "Bottled Water", "Bottled Forest Water",
-                "Forest Firefly", "Bottled Fairy", "Elixir Soup", "Red Potion",
-                "Green Potion", "Blue Potion",
-            ],
-            "Goddess Pearls": ["Din's Pearl", "Farore's Pearl", "Nayru's Pearl"],
-            "Spoils": [
-                "Boko Baba Seed", "Red Chu Jelly", "Green Chu Jelly",
-                "Blue Chu Jelly", "Golden Feather", "Joy Pendant",
-                "Knight's Crest", "Skull Necklace",
-            ],
-            "Trading Sequence Items": [
-                "Town Flower", "Sea Flower", "Exotic Flower", "Pinwheel",
-                "Sickle Moon Flag", "Big Catch Flag", "Big Sale Flag",
-                "Hero's Flag", "Fountain Idol", "Skull Tower Idol",
-                "Postman Statue", "Shop Guru Statue",
-            ],
-            "Letters": [
-                "Note to Mom", "Father's Letter", "Maggie's Letter",
-                "Moblin's Letter",
-            ],
-        },
-        # Swift Sail (HD only) carries only a main-article hatnote, so a
-        # missing description is expected rather than an extraction error.
-        "optional_descriptions": True,
-    },
-    {
         "id": "tww-shards",
         "game_id": "tww",
         "game_title": "The Wind Waker",
@@ -986,6 +918,139 @@ GAMES = [
         "art": "Treasure_Chart_Artwork_(TWW).png",
     },
     {
+        "id": "tww-items",
+        "game_id": "tww",
+        "game_title": "The Wind Waker",
+        "html_glob": "The Wind Waker Items*.html",
+        "parser": "items",
+        "title": "The Wind Waker — Items",
+        # Same game as the heart-pieces collection, so the header keeps the
+        # same title artwork and switcher emblem.
+        "title_logo": "assets/titles/tww.webp",
+        "nav_icon": "assets/icons/tww.png",
+        # Slingshot emblem beside the Items collection tab — the same emblem
+        # the OoT, Minish Cap and ALttP items lists use.
+        "collection_icon": "assets/icons/items.png",
+        "source": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items",
+        # Items are not grouped into heart containers.
+        "pieces_per_container": None,
+        "heart_row": False,
+        "labels": {
+            "item": "item",
+            "itemPlural": "items",
+            "collection": "Items",
+        },
+        # The Wind Waker has no light/dark world split.
+        "world": None,
+        # The Items page also lists Charts, Dungeon Items and the GCN Tingle
+        # Tuner items, which stay out; within a tracked section only the
+        # named headings are items — the Trading Sequence section's own
+        # header heading is not one of its twelve entries.
+        "tracked_sections": {
+            "Inventory/Equipment": [
+                "Hero's Sword", "Master Sword", "Hero's Shield", "Mirror Shield",
+                "Telescope", "Sail", "Swift Sail (HD only)", "Wind Waker",
+                "Grappling Hook", "Tingle Bottle (HD only)", "Picto Box",
+                "Deluxe Picto Box", "Power Bracelets", "Iron Boots",
+                "Magic Armor", "Boomerang", "Deku Leaf", "Hero's Bow",
+                "Fire & Ice Arrows", "Light Arrows", "Bomb", "Hookshot",
+                "Skull Hammer", "Spoils Bag", "Bait Bag", "Delivery Bag",
+                "Pirate's Charm", "Hero's Charm", "All-Purpose Bait",
+                "Hyoi Pear", "Complimentary ID", "Fill-Up Coupon",
+                "Cabana Deed",
+            ],
+            "Bottled Items": [
+                "Bottle", "Bottled Water", "Bottled Forest Water",
+                "Forest Firefly", "Bottled Fairy", "Elixir Soup", "Red Potion",
+                "Green Potion", "Blue Potion",
+            ],
+            "Goddess Pearls": ["Din's Pearl", "Farore's Pearl", "Nayru's Pearl"],
+            "Spoils": [
+                "Boko Baba Seed", "Red Chu Jelly", "Green Chu Jelly",
+                "Blue Chu Jelly", "Golden Feather", "Joy Pendant",
+                "Knight's Crest", "Skull Necklace",
+            ],
+            "Trading Sequence Items": [
+                "Town Flower", "Sea Flower", "Exotic Flower", "Pinwheel",
+                "Sickle Moon Flag", "Big Catch Flag", "Big Sale Flag",
+                "Hero's Flag", "Fountain Idol", "Skull Tower Idol",
+                "Postman Statue", "Shop Guru Statue",
+            ],
+            "Letters": [
+                "Note to Mom", "Father's Letter", "Maggie's Letter",
+                "Moblin's Letter",
+            ],
+        },
+        # The letters, spoils, goddess pearls and the Bottled Items contents
+        # list, plus Hyoi Pear and All-Purpose Bait, are story, mail and
+        # misc entries rather than things tracked as found: they stay in the
+        # tracked lists so every later id keeps its slot, but untracked drops
+        # them from the grid. The four bottles actually found across the
+        # Great Sea are appended instead (see extra_pieces below).
+        "untracked": [
+            "Hyoi Pear", "All-Purpose Bait",
+            "Note to Mom", "Father's Letter", "Maggie's Letter",
+            "Moblin's Letter",
+            "Boko Baba Seed", "Red Chu Jelly", "Green Chu Jelly",
+            "Blue Chu Jelly", "Golden Feather", "Joy Pendant",
+            "Knight's Crest", "Skull Necklace",
+            "Din's Pearl", "Farore's Pearl", "Nayru's Pearl",
+            "Bottle", "Bottled Water", "Bottled Forest Water",
+            "Forest Firefly", "Bottled Fairy", "Elixir Soup",
+            "Red Potion", "Green Potion", "Blue Potion",
+        ],
+        # The four bottles found across the Great Sea live on the wiki's
+        # Bottles page rather than the Items page, so they are defined here
+        # with their own location links and prose; every card shares the
+        # wiki's empty-bottle render, copied once from source/.
+        "extra_art": "Bottle_(TWW).png",
+        "extra_image": "bottle.png",
+        "extra_category": "Bottles",
+        "extra_pieces": [
+            {
+                "name": "Bottle #1",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Bottles#Bottle_%231",
+                "description": (
+                    "Location: Dragon Roost Island. Speak with Medli in the "
+                    "shrine's circular chamber, help her reach the far ledge, "
+                    "and she hands over the first bottle — the only bottle "
+                    "the story must give you."
+                ),
+            },
+            {
+                "name": "Bottle #2",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Bottles#Bottle_%232",
+                "description": (
+                    "Location: Bomb Island. Follow Old Man Ho Ho's telescope "
+                    "to the submarine offshore, defeat the enemies inside and "
+                    "claim the second bottle."
+                ),
+            },
+            {
+                "name": "Bottle #3",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Bottles#Bottle_%233",
+                "description": (
+                    "Location: Rock Spire Isle. Beedle's Shop Ship sells the "
+                    "third bottle for 500 rupees once you can sail anywhere "
+                    "on the Great Sea."
+                ),
+            },
+            {
+                "name": "Bottle #4",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Bottles#Bottle_%234",
+                "description": (
+                    "Location: Windfall Island. After the Forsaken Fortress, "
+                    "follow Mila to Zunari's safe at night and answer every "
+                    "question with the first option to earn the fourth and "
+                    "final bottle."
+                ),
+            },
+        ],
+        # Swift Sail (HD only) carries only a main-article hatnote, so a
+        # missing description is expected rather than an extraction error.
+        "optional_descriptions": True,
+    },
+    {
         "id": "tww-upgrades",
         "game_id": "tww",
         "game_title": "The Wind Waker",
@@ -1014,14 +1079,18 @@ GAMES = [
         },
         # The Wind Waker has no light/dark world split.
         "world": None,
-        # The wiki renders art only for the wallet tiers and the magic-meter
-        # gauge (a 273×16 HUD sliver); the quivers, bomb bags and starting
-        # wallet have no artwork of their own. Their cards borrow adjacent
-        # Wind Waker art — the hero's bow for the starting quiver (it comes
-        # with the Bow & Arrow), fire & ice arrows for the quiver upgrades,
-        # a bomb for the bomb bags, and the first wallet tier for the
-        # starting wallet. The Wind Waker renders are smooth, not pixel art,
-        # so the sprite lists skip the pixelated treatment.
+        # The wiki renders art only for the wallet tiers; the quivers, bomb
+        # bags, starting wallet, magic meters and Hurricane Spin have no
+        # artwork of their own. Their cards borrow adjacent Wind Waker art —
+        # the hero's bow for the starting quiver (it comes with the Bow &
+        # Arrow), fire & ice arrows for the quiver upgrades, a bomb for the
+        # bomb bags, the first wallet tier for the starting wallet, and the
+        # magic jar model for both meters and the spin — the wiki's own
+        # magic-meter art is a 273×16 HUD gauge, a sliver beside the other
+        # renders. The wallet PNGs ship with an
+        # opaque black background, so source/ carries a transparent copy.
+        # The Wind Waker renders are smooth, not pixel art, so the sprite
+        # lists skip the pixelated treatment.
         "sprite": True,
         "pixelated": False,
         "pieces": [
@@ -1126,7 +1195,7 @@ GAMES = [
             },
             {
                 "location": "Original Magic Meter",
-                "art": "WW-Magic-Meter.png",
+                "art": "TWW_Magic_Jar_Model.png",
                 "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Original_Magic_Meter",
                 "category": "Magic Meter",
                 "description": "The magic meter Link receives after obtaining "
@@ -1139,7 +1208,7 @@ GAMES = [
             },
             {
                 "location": "Biggest Magic Meter",
-                "art": "WW-Magic-Meter.png",
+                "art": "TWW_Magic_Jar_Model.png",
                 "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Biggest_Magic_Meter",
                 "category": "Magic Meter",
                 "description": "The second and only magic meter upgrade, found "
@@ -1150,7 +1219,7 @@ GAMES = [
             },
             {
                 "location": "Hurricane Spin",
-                "art": "Hurricane-Spin-TWW.png",
+                "art": "TWW_Magic_Jar_Model.png",
                 "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Hurricane_Spin",
                 # The wiki gives the spin its own top-level section with no
                 # upgrade family beneath it, so the card carries no category
@@ -1961,7 +2030,14 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
 
     cfg["art_overrides"] maps item headings to a loose artwork file in
     source/ that replaces the page's figure — for items whose wiki icon is
-    too small next to the collection's larger renders."""
+    too small next to the collection's larger renders.
+
+    cfg["extra_pieces"] appends cards for items the saved page doesn't carry
+    (the Wind Waker's four Great Sea bottles come from the wiki's Bottles
+    article); they take the ids right after the tracked ones — untracked
+    drops keep their numbers, so saved progress stays put — and share the
+    render named by cfg["extra_art"], copied once under cfg["extra_image"]
+    and tagged with cfg["extra_category"]."""
     start = raw.find('<div class="mw-content-ltr mw-parser-output"')
     if start == -1:
         sys.exit(f"{cfg['id']}: no parser-output div found — is this the right saved page?")
@@ -2132,6 +2208,34 @@ def parse_items_pieces(cfg: dict, raw: str, files_dir: Path, hearts_dir: Path,
             sys.exit(f"{cfg['id']}: tracked item(s) produced no piece "
                      f"(missing image or description): "
                      f"{', '.join(f'{cat}/{name}' for cat, name in missed)}")
+
+    # Config-defined extra pieces: cards for items the saved page doesn't
+    # carry. They append after every tracked id slot and share one render.
+    if cfg.get("extra_pieces"):
+        art_src = SRC / cfg["extra_art"]
+        if not art_src.exists():
+            sys.exit(f"{cfg['id']}: extra artwork missing in source/: {cfg['extra_art']}")
+        dest_img = hearts_dir / cfg["extra_image"]
+        shutil.copyfile(art_src, dest_img)
+        size = image_size(dest_img)
+        image = f"assets/hearts/{cfg['id']}/{cfg['extra_image']}"
+        for extra in cfg["extra_pieces"]:
+            found.append({
+                "id": next_id,
+                "image": image,
+                "imageWidth": size[0] if size else None,
+                "imageHeight": size[1] if size else None,
+                "location": extra["name"],
+                "locationUrl": extra["url"],
+                "conditions": [],
+                "conditionText": "",
+                "world": None,
+                "category": cfg.get("extra_category"),
+                "description": extra["description"],
+                "sprite": True,
+                "pixelated": bool(cfg.get("pixel_art", False)),
+            })
+            next_id += 1
 
     return found
 

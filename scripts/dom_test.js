@@ -1087,7 +1087,7 @@ twwGameBtn.click();
 
 assert(byId["collection-switch"].children.length === 5 &&
   byId["collection-switch"].children.map((c) => c.dataset.collection).join(",") ===
-    "tww-heartpieces,tww-items,tww-shards,tww-charts,tww-upgrades",
+    "tww-heartpieces,tww-shards,tww-charts,tww-items,tww-upgrades",
   "TWW collection switcher shows the five Wind Waker tabs");
 assert(byId["collection-switch"].children[0].querySelectorAll(".collection-icon")[0]?.getAttribute("src") === "assets/icons/heartpiece.png",
   "TWW Heart Pieces tab shows the heart-container emblem");
