@@ -918,139 +918,6 @@ GAMES = [
         "art": "Treasure_Chart_Artwork_(TWW).png",
     },
     {
-        "id": "tww-items",
-        "game_id": "tww",
-        "game_title": "The Wind Waker",
-        "html_glob": "The Wind Waker Items*.html",
-        "parser": "items",
-        "title": "The Wind Waker — Items",
-        # Same game as the heart-pieces collection, so the header keeps the
-        # same title artwork and switcher emblem.
-        "title_logo": "assets/titles/tww.webp",
-        "nav_icon": "assets/icons/tww.png",
-        # Slingshot emblem beside the Items collection tab — the same emblem
-        # the OoT, Minish Cap and ALttP items lists use.
-        "collection_icon": "assets/icons/items.png",
-        "source": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items",
-        # Items are not grouped into heart containers.
-        "pieces_per_container": None,
-        "heart_row": False,
-        "labels": {
-            "item": "item",
-            "itemPlural": "items",
-            "collection": "Items",
-        },
-        # The Wind Waker has no light/dark world split.
-        "world": None,
-        # The Items page also lists Charts, Dungeon Items and the GCN Tingle
-        # Tuner items, which stay out; within a tracked section only the
-        # named headings are items — the Trading Sequence section's own
-        # header heading is not one of its twelve entries.
-        "tracked_sections": {
-            "Inventory/Equipment": [
-                "Hero's Sword", "Master Sword", "Hero's Shield", "Mirror Shield",
-                "Telescope", "Sail", "Swift Sail (HD only)", "Wind Waker",
-                "Grappling Hook", "Tingle Bottle (HD only)", "Picto Box",
-                "Deluxe Picto Box", "Power Bracelets", "Iron Boots",
-                "Magic Armor", "Boomerang", "Deku Leaf", "Hero's Bow",
-                "Fire & Ice Arrows", "Light Arrows", "Bomb", "Hookshot",
-                "Skull Hammer", "Spoils Bag", "Bait Bag", "Delivery Bag",
-                "Pirate's Charm", "Hero's Charm", "All-Purpose Bait",
-                "Hyoi Pear", "Complimentary ID", "Fill-Up Coupon",
-                "Cabana Deed",
-            ],
-            "Bottled Items": [
-                "Bottle", "Bottled Water", "Bottled Forest Water",
-                "Forest Firefly", "Bottled Fairy", "Elixir Soup", "Red Potion",
-                "Green Potion", "Blue Potion",
-            ],
-            "Goddess Pearls": ["Din's Pearl", "Farore's Pearl", "Nayru's Pearl"],
-            "Spoils": [
-                "Boko Baba Seed", "Red Chu Jelly", "Green Chu Jelly",
-                "Blue Chu Jelly", "Golden Feather", "Joy Pendant",
-                "Knight's Crest", "Skull Necklace",
-            ],
-            "Trading Sequence Items": [
-                "Town Flower", "Sea Flower", "Exotic Flower", "Pinwheel",
-                "Sickle Moon Flag", "Big Catch Flag", "Big Sale Flag",
-                "Hero's Flag", "Fountain Idol", "Skull Tower Idol",
-                "Postman Statue", "Shop Guru Statue",
-            ],
-            "Letters": [
-                "Note to Mom", "Father's Letter", "Maggie's Letter",
-                "Moblin's Letter",
-            ],
-        },
-        # The letters, spoils, goddess pearls and the Bottled Items contents
-        # list, plus Hyoi Pear and All-Purpose Bait, are story, mail and
-        # misc entries rather than things tracked as found: they stay in the
-        # tracked lists so every later id keeps its slot, but untracked drops
-        # them from the grid. The four bottles actually found across the
-        # Great Sea are appended instead (see extra_pieces below).
-        "untracked": [
-            "Hyoi Pear", "All-Purpose Bait",
-            "Note to Mom", "Father's Letter", "Maggie's Letter",
-            "Moblin's Letter",
-            "Boko Baba Seed", "Red Chu Jelly", "Green Chu Jelly",
-            "Blue Chu Jelly", "Golden Feather", "Joy Pendant",
-            "Knight's Crest", "Skull Necklace",
-            "Din's Pearl", "Farore's Pearl", "Nayru's Pearl",
-            "Bottle", "Bottled Water", "Bottled Forest Water",
-            "Forest Firefly", "Bottled Fairy", "Elixir Soup",
-            "Red Potion", "Green Potion", "Blue Potion",
-        ],
-        # The four bottles found across the Great Sea live on the wiki's
-        # Bottles page rather than the Items page, so they are defined here
-        # with their own location links and prose; every card shares the
-        # wiki's empty-bottle render, copied once from source/.
-        "extra_art": "Bottle_(TWW).png",
-        "extra_image": "bottle.png",
-        "extra_category": "Bottles",
-        "extra_pieces": [
-            {
-                "name": "Bottle #1",
-                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Bottles#Bottle_%231",
-                "description": (
-                    "Location: Dragon Roost Island. Speak with Medli in the "
-                    "shrine's circular chamber, help her reach the far ledge, "
-                    "and she hands over the first bottle — the only bottle "
-                    "the story must give you."
-                ),
-            },
-            {
-                "name": "Bottle #2",
-                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Bottles#Bottle_%232",
-                "description": (
-                    "Location: Bomb Island. Follow Old Man Ho Ho's telescope "
-                    "to the submarine offshore, defeat the enemies inside and "
-                    "claim the second bottle."
-                ),
-            },
-            {
-                "name": "Bottle #3",
-                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Bottles#Bottle_%233",
-                "description": (
-                    "Location: Rock Spire Isle. Beedle's Shop Ship sells the "
-                    "third bottle for 500 rupees once you can sail anywhere "
-                    "on the Great Sea."
-                ),
-            },
-            {
-                "name": "Bottle #4",
-                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Bottles#Bottle_%234",
-                "description": (
-                    "Location: Windfall Island. After the Forsaken Fortress, "
-                    "follow Mila to Zunari's safe at night and answer every "
-                    "question with the first option to earn the fourth and "
-                    "final bottle."
-                ),
-            },
-        ],
-        # Swift Sail (HD only) carries only a main-article hatnote, so a
-        # missing description is expected rather than an extraction error.
-        "optional_descriptions": True,
-    },
-    {
         "id": "tww-upgrades",
         "game_id": "tww",
         "game_title": "The Wind Waker",
@@ -1232,6 +1099,139 @@ GAMES = [
                                "lasts several seconds.",
             },
         ],
+    },
+    {
+        "id": "tww-items",
+        "game_id": "tww",
+        "game_title": "The Wind Waker",
+        "html_glob": "The Wind Waker Items*.html",
+        "parser": "items",
+        "title": "The Wind Waker — Items",
+        # Same game as the heart-pieces collection, so the header keeps the
+        # same title artwork and switcher emblem.
+        "title_logo": "assets/titles/tww.webp",
+        "nav_icon": "assets/icons/tww.png",
+        # Slingshot emblem beside the Items collection tab — the same emblem
+        # the OoT, Minish Cap and ALttP items lists use.
+        "collection_icon": "assets/icons/items.png",
+        "source": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items",
+        # Items are not grouped into heart containers.
+        "pieces_per_container": None,
+        "heart_row": False,
+        "labels": {
+            "item": "item",
+            "itemPlural": "items",
+            "collection": "Items",
+        },
+        # The Wind Waker has no light/dark world split.
+        "world": None,
+        # The Items page also lists Charts, Dungeon Items and the GCN Tingle
+        # Tuner items, which stay out; within a tracked section only the
+        # named headings are items — the Trading Sequence section's own
+        # header heading is not one of its twelve entries.
+        "tracked_sections": {
+            "Inventory/Equipment": [
+                "Hero's Sword", "Master Sword", "Hero's Shield", "Mirror Shield",
+                "Telescope", "Sail", "Swift Sail (HD only)", "Wind Waker",
+                "Grappling Hook", "Tingle Bottle (HD only)", "Picto Box",
+                "Deluxe Picto Box", "Power Bracelets", "Iron Boots",
+                "Magic Armor", "Boomerang", "Deku Leaf", "Hero's Bow",
+                "Fire & Ice Arrows", "Light Arrows", "Bomb", "Hookshot",
+                "Skull Hammer", "Spoils Bag", "Bait Bag", "Delivery Bag",
+                "Pirate's Charm", "Hero's Charm", "All-Purpose Bait",
+                "Hyoi Pear", "Complimentary ID", "Fill-Up Coupon",
+                "Cabana Deed",
+            ],
+            "Bottled Items": [
+                "Bottle", "Bottled Water", "Bottled Forest Water",
+                "Forest Firefly", "Bottled Fairy", "Elixir Soup", "Red Potion",
+                "Green Potion", "Blue Potion",
+            ],
+            "Goddess Pearls": ["Din's Pearl", "Farore's Pearl", "Nayru's Pearl"],
+            "Spoils": [
+                "Boko Baba Seed", "Red Chu Jelly", "Green Chu Jelly",
+                "Blue Chu Jelly", "Golden Feather", "Joy Pendant",
+                "Knight's Crest", "Skull Necklace",
+            ],
+            "Trading Sequence Items": [
+                "Town Flower", "Sea Flower", "Exotic Flower", "Pinwheel",
+                "Sickle Moon Flag", "Big Catch Flag", "Big Sale Flag",
+                "Hero's Flag", "Fountain Idol", "Skull Tower Idol",
+                "Postman Statue", "Shop Guru Statue",
+            ],
+            "Letters": [
+                "Note to Mom", "Father's Letter", "Maggie's Letter",
+                "Moblin's Letter",
+            ],
+        },
+        # The letters, spoils, goddess pearls and the Bottled Items contents
+        # list, plus Hyoi Pear and All-Purpose Bait, are story, mail and
+        # misc entries rather than things tracked as found: they stay in the
+        # tracked lists so every later id keeps its slot, but untracked drops
+        # them from the grid. The four bottles actually found across the
+        # Great Sea are appended instead (see extra_pieces below).
+        "untracked": [
+            "Hyoi Pear", "All-Purpose Bait",
+            "Note to Mom", "Father's Letter", "Maggie's Letter",
+            "Moblin's Letter",
+            "Boko Baba Seed", "Red Chu Jelly", "Green Chu Jelly",
+            "Blue Chu Jelly", "Golden Feather", "Joy Pendant",
+            "Knight's Crest", "Skull Necklace",
+            "Din's Pearl", "Farore's Pearl", "Nayru's Pearl",
+            "Bottle", "Bottled Water", "Bottled Forest Water",
+            "Forest Firefly", "Bottled Fairy", "Elixir Soup",
+            "Red Potion", "Green Potion", "Blue Potion",
+        ],
+        # The four bottles found across the Great Sea live on the wiki's
+        # Bottles page rather than the Items page, so they are defined here
+        # with their own location links and prose; every card shares the
+        # wiki's empty-bottle render, copied once from source/.
+        "extra_art": "Bottle_(TWW).png",
+        "extra_image": "bottle.png",
+        "extra_category": "Bottles",
+        "extra_pieces": [
+            {
+                "name": "Bottle #1",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Bottles#Bottle_%231",
+                "description": (
+                    "Location: Dragon Roost Island. Speak with Medli in the "
+                    "shrine's circular chamber, help her reach the far ledge, "
+                    "and she hands over the first bottle — the only bottle "
+                    "the story must give you."
+                ),
+            },
+            {
+                "name": "Bottle #2",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Bottles#Bottle_%232",
+                "description": (
+                    "Location: Bomb Island. Follow Old Man Ho Ho's telescope "
+                    "to the submarine offshore, defeat the enemies inside and "
+                    "claim the second bottle."
+                ),
+            },
+            {
+                "name": "Bottle #3",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Bottles#Bottle_%233",
+                "description": (
+                    "Location: Rock Spire Isle. Beedle's Shop Ship sells the "
+                    "third bottle for 500 rupees once you can sail anywhere "
+                    "on the Great Sea."
+                ),
+            },
+            {
+                "name": "Bottle #4",
+                "url": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Bottles#Bottle_%234",
+                "description": (
+                    "Location: Windfall Island. After the Forsaken Fortress, "
+                    "follow Mila to Zunari's safe at night and answer every "
+                    "question with the first option to earn the fourth and "
+                    "final bottle."
+                ),
+            },
+        ],
+        # Swift Sail (HD only) carries only a main-article hatnote, so a
+        # missing description is expected rather than an extraction error.
+        "optional_descriptions": True,
     },
     {
         "id": "tmc-heartpieces",
